@@ -132,6 +132,10 @@ export class LiveViewIntentHelper {
     const seq: number = LiveViewIntentHelper.courseSeq++;
 
     try {
+      const enabled: boolean = await liveViewManager.isLiveViewEnabled();
+      if (!enabled) {
+        return { ok: false, message: '请在系统设置 > 应用和元服务 > 实况窗中开启开关' };
+      }
       const clickAction = await LiveViewIntentHelper.buildScheduleWantAgent();
       const view: liveViewManager.LiveView = {
         id: COURSE_LIVE_VIEW_ID,
@@ -151,7 +155,7 @@ export class LiveViewIntentHelper {
           capsule: {
             type: liveViewManager.CapsuleType.CAPSULE_TYPE_TEXT,
             status: 1,
-            icon: '',
+            icon: 'mobile_campus_schedule.png',
             title: label,
             content: course.name + ' · ' + place,
             backgroundColor: '#FF97000C'
