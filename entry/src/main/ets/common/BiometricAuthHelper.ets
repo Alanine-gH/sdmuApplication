@@ -323,8 +323,8 @@ export class BiometricAuthHelper {
   private static buildTrustLevelOrder(preferredTrustLevel: userAuth.AuthTrustLevel): userAuth.AuthTrustLevel[] {
     const candidates: userAuth.AuthTrustLevel[] = [
       preferredTrustLevel,
-      userAuth.AuthTrustLevel.ATL2,
       userAuth.AuthTrustLevel.ATL3,
+      userAuth.AuthTrustLevel.ATL2,
       userAuth.AuthTrustLevel.ATL1
     ];
     const unique: userAuth.AuthTrustLevel[] = [];
@@ -395,79 +395,25 @@ export class BiometricAuthHelper {
     };
   }
 
-  /** 发起单次用户身份认证（内部先做 getAvailableStatus 探测并管理监听清理） */
-  public static authenticate(options: BiometricAuthOptions): Promise<BiometricAuthOutcome> {
-    BiometricAuthHelper.cancelActiveAuth();
-    const preferredLevel: userAuth.AuthTrustLevel = options.trustLevel ?? userAuth.AuthTrustLevel.ATL1;
-    const requestedTypes: userAuth.UserAuthType[] = options.authTypes && options.authTypes.length > 0
-      ? options.authTypes
-      : BiometricAuthHelper.checkCapability(preferredLevel).authTypes;
+  private static isInvalidParamOrTrustError(code: number): boolean {
+    return code === 401 ||
+      code === userAuth.UserAuthResultCode.INVALID_PARAMETERS ||
+      code === userAuth.UserAuthResultCode.TRUST_LEVEL_NOT_SUPPORT;
+  }
 
-    const trustCandidates: userAuth.AuthTrustLevel[] = BiometricAuthHelper.buildTrustLevelOrder(preferredLevel);
-    let selectedLevel: userAuth.AuthTrustLevel = preferredLevel;
-    let availableTypes: userAuth.UserAuthType[] = [];
-    let firstErrorCode: number = userAuth.UserAuthResultCode.TYPE_NOT_SUPPORT;
-
-    for (const level of trustCandidates) {
-      const matched: userAuth.UserAuthType[] = [];
-      for (const t of requestedTypes) {
-        try {
-          userAuth.getAvailableStatus(t, level);
-          matched.push(t);
-        } catch (err) {
-          const be = err as BusinessError;
-          if (typeof be.code === 'number') {
-            firstErrorCode = be.code;
-          }
-        }
-      }
-      if (matched.length > 0) {
-        availableTypes = matched;
-        selectedLevel = level;
-        break;
-      }
-    }
-
-    if (availableTypes.length === 0) {
-      return Promise.resolve(BiometricAuthHelper.mapAuthResultCode(firstErrorCode));
-    }
-
+  private static runSingleAuthAttempt(
+    authTypes: userAuth.UserAuthType[],
+    trustLevel: userAuth.AuthTrustLevel,
+    widgetParam: userAuth.WidgetParam
+  ): Promise<BiometricAuthOutcome> {
     return new Promise<BiometricAuthOutcome>((resolve) => {
       try {
         const authParam: userAuth.AuthParam = {
           challenge: BiometricAuthHelper.generateChallenge(16),
-          authType: availableTypes,
-          authTrustLevel: selectedLevel
+          authType: authTypes,
+          authTrustLevel: trustLevel
         };
-        const widgetParam: userAuth.WidgetParam = BiometricAuthHelper.buildWidgetParam(
-          options.title,
-          availableTypes,
-          options.navigationButtonText
-        );
-
-        let instance: userAuth.UserAuthInstance | null = null;
-        try {
-          instance = userAuth.getUserAuthInstance(authParam, widgetParam);
-        } catch (instErr) {
-          const beInst = instErr as BusinessError;
-          if (widgetParam.navigationButtonText && (beInst.code === 401 || beInst.code === 12500007)) {
-            const fallbackWidgetParam: userAuth.WidgetParam = { title: widgetParam.title };
-            instance = userAuth.getUserAuthInstance(authParam, fallbackWidgetParam);
-          } else {
-            const failCode: number = typeof beInst.code === 'number'
-              ? beInst.code
-              : userAuth.UserAuthResultCode.GENERAL_ERROR;
-            resolve(BiometricAuthHelper.mapAuthResultCode(failCode));
-            return;
-          }
-        }
-
-        if (instance === null) {
-          resolve(BiometricAuthHelper.mapAuthResultCode(userAuth.UserAuthResultCode.GENERAL_ERROR));
-          return;
-        }
-        const authInstance: userAuth.UserAuthInstance = instance;
-
+        const authInstance: userAuth.UserAuthInstance = userAuth.getUserAuthInstance(authParam, widgetParam);
         let settled: boolean = false;
         const callback: userAuth.IAuthCallback = {
           onResult: (result: userAuth.UserAuthResult): void => {
@@ -501,6 +447,90 @@ export class BiometricAuthHelper {
         resolve(BiometricAuthHelper.mapAuthResultCode(code));
       }
     });
+  }
+
+  /** 发起单次用户身份认证（内部先做 getAvailableStatus 探测并自动兼容参数回退） */
+  public static async authenticate(options: BiometricAuthOptions): Promise<BiometricAuthOutcome> {
+    BiometricAuthHelper.cancelActiveAuth();
+    const preferredLevel: userAuth.AuthTrustLevel = options.trustLevel ?? userAuth.AuthTrustLevel.ATL3;
+    const requestedTypes: userAuth.UserAuthType[] = options.authTypes && options.authTypes.length > 0
+      ? options.authTypes
+      : BiometricAuthHelper.checkCapability(preferredLevel).authTypes;
+
+    const trustCandidates: userAuth.AuthTrustLevel[] = BiometricAuthHelper.buildTrustLevelOrder(preferredLevel);
+    let selectedLevel: userAuth.AuthTrustLevel = preferredLevel;
+    let availableTypes: userAuth.UserAuthType[] = [];
+    let firstErrorCode: number = userAuth.UserAuthResultCode.TYPE_NOT_SUPPORT;
+
+    for (const level of trustCandidates) {
+      const matched: userAuth.UserAuthType[] = [];
+      for (const t of requestedTypes) {
+        try {
+          userAuth.getAvailableStatus(t, level);
+          matched.push(t);
+        } catch (err) {
+          const be = err as BusinessError;
+          if (typeof be.code === 'number') {
+            firstErrorCode = be.code;
+          }
+        }
+      }
+      if (matched.length > 0) {
+        availableTypes = matched;
+        selectedLevel = level;
+        break;
+      }
+    }
+
+    if (availableTypes.length === 0) {
+      return BiometricAuthHelper.mapAuthResultCode(firstErrorCode);
+    }
+
+    const primaryWidget: userAuth.WidgetParam = BiometricAuthHelper.buildWidgetParam(
+      options.title,
+      availableTypes,
+      options.navigationButtonText
+    );
+    const plainWidget: userAuth.WidgetParam = { title: primaryWidget.title };
+
+    let outcome: BiometricAuthOutcome = await BiometricAuthHelper.runSingleAuthAttempt(
+      availableTypes,
+      selectedLevel,
+      primaryWidget
+    );
+    if (!BiometricAuthHelper.isInvalidParamOrTrustError(outcome.code)) {
+      return outcome;
+    }
+
+    if (primaryWidget.navigationButtonText) {
+      outcome = await BiometricAuthHelper.runSingleAuthAttempt(availableTypes, selectedLevel, plainWidget);
+      if (!BiometricAuthHelper.isInvalidParamOrTrustError(outcome.code)) {
+        return outcome;
+      }
+    }
+
+    for (const level of trustCandidates) {
+      if (level !== selectedLevel) {
+        outcome = await BiometricAuthHelper.runSingleAuthAttempt(availableTypes, level, plainWidget);
+        if (!BiometricAuthHelper.isInvalidParamOrTrustError(outcome.code)) {
+          return outcome;
+        }
+      }
+    }
+
+    if (availableTypes.length > 1) {
+      for (const t of availableTypes) {
+        const workingLevel = BiometricAuthHelper.resolveWorkingTrustLevel(t, preferredLevel);
+        if (workingLevel !== null) {
+          outcome = await BiometricAuthHelper.runSingleAuthAttempt([t], workingLevel, plainWidget);
+          if (!BiometricAuthHelper.isInvalidParamOrTrustError(outcome.code)) {
+            return outcome;
+          }
+        }
+      }
+    }
+
+    return outcome;
   }
 
   /** 安全取消进行中的认证并清理回调订阅 */

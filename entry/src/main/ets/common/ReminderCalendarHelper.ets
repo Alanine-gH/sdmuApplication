@@ -409,6 +409,58 @@ export class ReminderCalendarHelper {
     } catch (err) {
       const be = err as BusinessError;
       const code: number = be.code ?? -1;
+      if (code === 1700002) {
+        try {
+          const valid: reminderAgentManager.ReminderInfo[] = await reminderAgentManager.getAllValidReminders();
+          if (valid.length > 0) {
+            await reminderAgentManager.cancelReminder(valid[0].reminderId);
+            const retryReq: reminderAgentManager.ReminderRequestCalendar = {
+              reminderType: reminderAgentManager.ReminderType.REMINDER_TYPE_CALENDAR,
+              dateTime: {
+                year: triggerDate.getFullYear(),
+                month: triggerDate.getMonth() + 1,
+                day: triggerDate.getDate(),
+                hour: triggerDate.getHours(),
+                minute: triggerDate.getMinutes(),
+                second: 0
+              },
+              title: title,
+              content: content,
+              snoozeTimes: 1,
+              timeInterval: 5 * 60
+            };
+            const retryId: number = await reminderAgentManager.publishReminder(retryReq);
+            return {
+              success: true,
+              reminderId: retryId,
+              permissionDenied: false,
+              message: '已清理最早旧提醒并设置系统提醒'
+            };
+          }
+        } catch {
+          // 忽略清理重试异常，继续走系统日历降级
+        }
+        if (context) {
+          const startMs: number = triggerDate.getTime() + 15 * 60 * 1000;
+          const calRes = await ReminderCalendarHelper.addCalendarEventWithResult(
+            context,
+            title,
+            content,
+            startMs,
+            startMs + 45 * 60 * 1000,
+            '',
+            [15]
+          );
+          if (calRes.success) {
+            return {
+              success: true,
+              reminderId: calRes.eventId,
+              permissionDenied: false,
+              message: '已通过系统日历设置开课前提醒'
+            };
+          }
+        }
+      }
       return {
         success: false,
         reminderId: -1,
