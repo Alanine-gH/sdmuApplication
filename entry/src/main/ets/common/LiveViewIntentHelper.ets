@@ -139,7 +139,7 @@ export class LiveViewIntentHelper {
       const clickAction = await LiveViewIntentHelper.buildScheduleWantAgent();
       const view: liveViewManager.LiveView = {
         id: COURSE_LIVE_VIEW_ID,
-        event: 'QUEUE',
+        event: 'SCHEDULE',
         sequence: seq,
         isMute: false,
         liveViewData: {
