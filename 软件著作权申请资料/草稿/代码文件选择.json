@@ -1,0 +1,2992 @@
+{
+  "project_root": "D:\\projects\\sdmuApplication",
+  "selection_required": true,
+  "model_selection_required": true,
+  "confirmation_required": true,
+  "user_confirmed": true,
+  "target_pages": 60,
+  "lines_per_page": 50,
+  "target_lines": 3000,
+  "estimated_selected_lines": 14444,
+  "estimated_selected_pages": 289,
+  "estimated_all_candidate_lines": 101474,
+  "estimated_all_candidate_pages": 2030,
+  "supplement_rule": "模型优先选择能体现软件核心功能和真实运行逻辑的源码；不足60页时再从其他相关源码中补充；候选源码仍不足时才生成全部代码材料。",
+  "confirmation_stage": "code-selection",
+  "next_action": "请由模型填写 草稿/代码文件选择.json 的抽取选择和选择理由，再让用户确认；确认后运行 confirm_stage.py --stage code-selection。",
+  "instructions": "The script only inventories source files. The model must choose selected/model_reason before user confirmation. Selected files are copied in full.",
+  "files": [
+    {
+      "path": "entry/src/main/ets/entryability/EntryAbility.ets",
+      "selected": true,
+      "line_count": 227,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "应用入口生命周期，含窗口尺寸监听与平板宽屏判断，是双端适配的入口逻辑"
+    },
+    {
+      "path": "entry/src/main/ets/pages/Index.ets",
+      "selected": true,
+      "line_count": 833,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": "应用主框架：底部四页签容器与校园应用宫格的分组数据、应用分发逻辑"
+    },
+    {
+      "path": "entry/src/main/ets/components/WMHTab.ets",
+      "selected": true,
+      "line_count": 381,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "微门户首页页签：轮播、通知公告与校园资讯列表"
+    },
+    {
+      "path": "entry/src/main/ets/components/ICampusTab.ets",
+      "selected": true,
+      "line_count": 387,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "校园应用页签：应用列表展示与常用应用逻辑"
+    },
+    {
+      "path": "entry/src/main/ets/components/IOfficeTab.ets",
+      "selected": true,
+      "line_count": 105,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "办公页签：消息与待办入口"
+    },
+    {
+      "path": "entry/src/main/ets/components/MineTab.ets",
+      "selected": true,
+      "line_count": 258,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "我的页签：个人信息与设置入口"
+    },
+    {
+      "path": "entry/src/main/ets/components/TitleBar.ets",
+      "selected": true,
+      "line_count": 153,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "通用标题栏组件，全应用复用"
+    },
+    {
+      "path": "entry/src/main/ets/components/ScheduleGrid.ets",
+      "selected": true,
+      "line_count": 272,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": "课表网格组件：课程格子的周次与节次渲染"
+    },
+    {
+      "path": "entry/src/main/ets/pages/LoginPage.ets",
+      "selected": true,
+      "line_count": 395,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": "账号密码登录页：协议勾选与登录校验"
+    },
+    {
+      "path": "entry/src/main/ets/pages/PhoneLoginPage.ets",
+      "selected": true,
+      "line_count": 502,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": "手机验证码登录页：获取验证码与协议勾选行"
+    },
+    {
+      "path": "entry/src/main/ets/pages/LightAppPage.ets",
+      "selected": true,
+      "line_count": 422,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": "轻应用跳板页：内嵌网页免登加载、加载状态与错误重试，是一卡通等服务的承载页"
+    },
+    {
+      "path": "entry/src/main/ets/pages/SchedulePage.ets",
+      "selected": true,
+      "line_count": 1406,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": "我的课表页：学期课表拉取与按周展示"
+    },
+    {
+      "path": "entry/src/main/ets/pages/AddCoursePage.ets",
+      "selected": true,
+      "line_count": 887,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": "自定义课程添加页：名称地点限长、单双周与节次选择校验"
+    },
+    {
+      "path": "entry/src/main/ets/pages/ContactPage.ets",
+      "selected": true,
+      "line_count": 1212,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": "校内通讯录页：部门分类与人员检索"
+    },
+    {
+      "path": "entry/src/main/ets/pages/ContactPersonalDetailPage.ets",
+      "selected": true,
+      "line_count": 1006,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": "联系人详情页：号码展示与保存到本地通讯录（含权限授权流程）"
+    },
+    {
+      "path": "entry/src/main/ets/pages/AppSearchPage.ets",
+      "selected": true,
+      "line_count": 609,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": "应用搜索页：宫格内应用关键词检索"
+    },
+    {
+      "path": "entry/src/main/ets/pages/MessageListPage.ets",
+      "selected": true,
+      "line_count": 1397,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": "消息列表页：校内通知消息的分页与已读状态"
+    },
+    {
+      "path": "entry/src/main/ets/pages/SchoolSituationPage.ets",
+      "selected": true,
+      "line_count": 212,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": "学校概况页：图文展示学校基本情况"
+    },
+    {
+      "path": "entry/src/main/ets/pages/SchoolSceneryPage.ets",
+      "selected": true,
+      "line_count": 473,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": "校园风光页：相册封面列表"
+    },
+    {
+      "path": "entry/src/main/ets/pages/BrowsePhotosPage.ets",
+      "selected": true,
+      "line_count": 392,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": "照片大图浏览页：逐张查看校园照片"
+    },
+    {
+      "path": "entry/src/main/ets/pages/SettingPage.ets",
+      "selected": true,
+      "line_count": 683,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": "设置页：隐私安全、缓存清理等设置项"
+    },
+    {
+      "path": "entry/src/main/ets/pages/FeedbackPage.ets",
+      "selected": true,
+      "line_count": 493,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": "意见反馈页：反馈提交与记录查看"
+    },
+    {
+      "path": "entry/src/main/ets/pages/AboutPage.ets",
+      "selected": true,
+      "line_count": 90,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": "关于页：版本号展示"
+    },
+    {
+      "path": "entry/src/main/ets/network/Api.ets",
+      "selected": true,
+      "line_count": 686,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "接口定义层：学校服务端点与参数模型的统一声明"
+    },
+    {
+      "path": "entry/src/main/ets/network/HttpClient.ets",
+      "selected": true,
+      "line_count": 963,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": "网络层：请求签名、免登票据与统一错误处理，支撑全部页面数据交互"
+    },
+    {
+      "path": "entry/src/main/ets/pages/AchievementDetailPage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/AppsSettingPage.ets",
+      "selected": false,
+      "line_count": 288,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/AppUpdatePage.ets",
+      "selected": false,
+      "line_count": 343,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/AppWidgetGuidePage.ets",
+      "selected": false,
+      "line_count": 81,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/AttendancePage.ets",
+      "selected": false,
+      "line_count": 1255,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/AttendancePersonalPage.ets",
+      "selected": false,
+      "line_count": 445,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/BannerDialogPage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/BindEmailPage.ets",
+      "selected": false,
+      "line_count": 76,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/BindPhonePage.ets",
+      "selected": false,
+      "line_count": 365,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/BookBorrowReportPage.ets",
+      "selected": false,
+      "line_count": 183,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/BreakfastPersonalPage.ets",
+      "selected": false,
+      "line_count": 130,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/BreakfastRankPage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/CampusAppFragmentPage.ets",
+      "selected": false,
+      "line_count": 117,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/CampusDateFragmentPage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/CampusFirstPage.ets",
+      "selected": false,
+      "line_count": 51,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/CarbonCopyListPage.ets",
+      "selected": false,
+      "line_count": 620,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/CardConsumeReportPage.ets",
+      "selected": false,
+      "line_count": 148,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/CenterDetailPage.ets",
+      "selected": false,
+      "line_count": 533,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ChangeNickNamePage.ets",
+      "selected": false,
+      "line_count": 145,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ChangeQqWechatPage.ets",
+      "selected": false,
+      "line_count": 200,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ChooseAcademyPage.ets",
+      "selected": false,
+      "line_count": 443,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ChooseCoursePage.ets",
+      "selected": false,
+      "line_count": 596,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ChooseSchoolPage.ets",
+      "selected": false,
+      "line_count": 394,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/CirculateReadPage.ets",
+      "selected": false,
+      "line_count": 335,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ClassmatesListPage.ets",
+      "selected": false,
+      "line_count": 237,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/CommonLaunchPage.ets",
+      "selected": false,
+      "line_count": 215,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ContactClassAddressBookPage.ets",
+      "selected": false,
+      "line_count": 368,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ContactSearchPage.ets",
+      "selected": false,
+      "line_count": 665,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ContactYellowListPage.ets",
+      "selected": false,
+      "line_count": 177,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ContactYellowPage.ets",
+      "selected": false,
+      "line_count": 367,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ContactYellowTypePage.ets",
+      "selected": false,
+      "line_count": 288,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/CourseDetailPage.ets",
+      "selected": false,
+      "line_count": 956,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/CustomTimetablePage.ets",
+      "selected": false,
+      "line_count": 873,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/DemoPage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/DepartmentListPage.ets",
+      "selected": false,
+      "line_count": 384,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/DocNumberPage.ets",
+      "selected": false,
+      "line_count": 371,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/DownloadAddressPage.ets",
+      "selected": false,
+      "line_count": 115,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/DownloadDialogPage.ets",
+      "selected": false,
+      "line_count": 344,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/EditCommonAppPage.ets",
+      "selected": false,
+      "line_count": 477,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/EditCommonAppSearchPage.ets",
+      "selected": false,
+      "line_count": 496,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/EditCoursePage.ets",
+      "selected": false,
+      "line_count": 945,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/EditTodoDetailPage.ets",
+      "selected": false,
+      "line_count": 1337,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/EmcMessageDetailPage.ets",
+      "selected": false,
+      "line_count": 202,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/EndisableServicePage.ets",
+      "selected": false,
+      "line_count": 34,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ExamAddListPage.ets",
+      "selected": false,
+      "line_count": 224,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ExamPage.ets",
+      "selected": false,
+      "line_count": 588,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/FeedbackRecordPage.ets",
+      "selected": false,
+      "line_count": 140,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/FileManagerPage.ets",
+      "selected": false,
+      "line_count": 461,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/FingerBindDevicePage.ets",
+      "selected": false,
+      "line_count": 201,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/FingerLoginPage.ets",
+      "selected": false,
+      "line_count": 259,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/FontSizePage.ets",
+      "selected": false,
+      "line_count": 129,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/FriendUserListPage.ets",
+      "selected": false,
+      "line_count": 210,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/GesturePwdSettingPage.ets",
+      "selected": false,
+      "line_count": 213,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/GesturePwdVerifyPage.ets",
+      "selected": false,
+      "line_count": 475,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/GradeRankPage.ets",
+      "selected": false,
+      "line_count": 154,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/HandleExamCoursePage.ets",
+      "selected": false,
+      "line_count": 503,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/HomeFunctionDialogPage.ets",
+      "selected": false,
+      "line_count": 98,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/InputEmailPage.ets",
+      "selected": false,
+      "line_count": 175,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/InputIdentifyCodeChangePage.ets",
+      "selected": false,
+      "line_count": 159,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/InputIdentifyCodePage.ets",
+      "selected": false,
+      "line_count": 310,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/InputPhonePage.ets",
+      "selected": false,
+      "line_count": 360,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/InspectionNewPage.ets",
+      "selected": false,
+      "line_count": 223,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/InspectionPage.ets",
+      "selected": false,
+      "line_count": 659,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/InspectionRankPage.ets",
+      "selected": false,
+      "line_count": 156,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/InspectionRecordPage.ets",
+      "selected": false,
+      "line_count": 209,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/IssueReviewPage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/KeywordSearchPage.ets",
+      "selected": false,
+      "line_count": 307,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/LoginedLaunchPage.ets",
+      "selected": false,
+      "line_count": 240,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/MainNotificationPage.ets",
+      "selected": false,
+      "line_count": 399,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/MainSettingPage.ets",
+      "selected": false,
+      "line_count": 268,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/MarkDetailPage.ets",
+      "selected": false,
+      "line_count": 866,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/MarketPage.ets",
+      "selected": false,
+      "line_count": 878,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/MarketPostPage.ets",
+      "selected": false,
+      "line_count": 297,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/MeetingAddPage.ets",
+      "selected": false,
+      "line_count": 914,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/MeetingAnnouncementPage.ets",
+      "selected": false,
+      "line_count": 265,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/MeetingAttendPage.ets",
+      "selected": false,
+      "line_count": 146,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/MeetingDetailPage.ets",
+      "selected": false,
+      "line_count": 1111,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/MeetingMainActivity.ets",
+      "selected": false,
+      "line_count": 42,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/MeetingPage.ets",
+      "selected": false,
+      "line_count": 1376,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/MeetingPersonDetailPage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/MeetingReportEditPage.ets",
+      "selected": false,
+      "line_count": 540,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/MeetingReportPage.ets",
+      "selected": false,
+      "line_count": 489,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/MeetingSelectorPage.ets",
+      "selected": false,
+      "line_count": 198,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/MeetingSignPage.ets",
+      "selected": false,
+      "line_count": 369,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/MeetingStaffSituationPage.ets",
+      "selected": false,
+      "line_count": 575,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/MeetingWeekPlanPage.ets",
+      "selected": false,
+      "line_count": 350,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/MinePage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/MipushPage.ets",
+      "selected": false,
+      "line_count": 49,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/MobileCampusLaunchPage.ets",
+      "selected": false,
+      "line_count": 93,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ModifyPasswordPage.ets",
+      "selected": false,
+      "line_count": 356,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/MyPostPage.ets",
+      "selected": false,
+      "line_count": 271,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/NetTrafficReportPage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/NewsDetailPage.ets",
+      "selected": false,
+      "line_count": 486,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/NewsPage.ets",
+      "selected": false,
+      "line_count": 542,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/OaIssueApplyPage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/OaIssueDetailPage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/OaIssueNotificationPage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/OaIssuePage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/OaIssuePushPage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/PersonalDetailNewPage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/PersonalDetailPage.ets",
+      "selected": false,
+      "line_count": 457,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/PhotoPagerPage.ets",
+      "selected": false,
+      "line_count": 277,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/PhotoPickerPage.ets",
+      "selected": false,
+      "line_count": 424,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/PolymerizationPage.ets",
+      "selected": false,
+      "line_count": 146,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/PopupWindowPage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/PostDetailPage.ets",
+      "selected": false,
+      "line_count": 783,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/PostPublishPage.ets",
+      "selected": false,
+      "line_count": 265,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/PrivacySettingsPage.ets",
+      "selected": false,
+      "line_count": 196,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/PrivacyTextPage.ets",
+      "selected": false,
+      "line_count": 231,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ProgramDetailPage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ProgramListPage.ets",
+      "selected": false,
+      "line_count": 254,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/QrCodeScanPage.ets",
+      "selected": false,
+      "line_count": 498,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/QrCodeScanResultPage.ets",
+      "selected": false,
+      "line_count": 115,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ReadingDetailPage.ets",
+      "selected": false,
+      "line_count": 507,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ReadingPage.ets",
+      "selected": false,
+      "line_count": 537,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ReadingSearchPage.ets",
+      "selected": false,
+      "line_count": 412,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ReadonlyTextPage.ets",
+      "selected": false,
+      "line_count": 43,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ReceiptAssistPage.ets",
+      "selected": false,
+      "line_count": 321,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ReceiptDetailPage.ets",
+      "selected": false,
+      "line_count": 349,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ReceiptImagePage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ReceiptListPage.ets",
+      "selected": false,
+      "line_count": 435,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ReimburseLaunchPage.ets",
+      "selected": false,
+      "line_count": 30,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ScanLoginPage.ets",
+      "selected": false,
+      "line_count": 171,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ScheduleAddPage.ets",
+      "selected": false,
+      "line_count": 306,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ScheduleDetailPage.ets",
+      "selected": false,
+      "line_count": 692,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ScheduleLaunchPage.ets",
+      "selected": false,
+      "line_count": 30,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ScheduleMainActivity.ets",
+      "selected": false,
+      "line_count": 690,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ScheduleWeekDetailPage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/SchoolCircleEntryPage.ets",
+      "selected": false,
+      "line_count": 185,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/SchoolMapPage.ets",
+      "selected": false,
+      "line_count": 293,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ScoreChartPage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ScoreCommentDialogPage.ets",
+      "selected": false,
+      "line_count": 86,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ScoreCommentPage.ets",
+      "selected": false,
+      "line_count": 265,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ScoreCommentPostPage.ets",
+      "selected": false,
+      "line_count": 248,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ScoreHistoryPage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ScorePage.ets",
+      "selected": false,
+      "line_count": 249,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/SocialHomePage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/SocialLaunchPage.ets",
+      "selected": false,
+      "line_count": 98,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/SocialMessagePage.ets",
+      "selected": false,
+      "line_count": 405,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/SocialNewNewsPage.ets",
+      "selected": false,
+      "line_count": 273,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/SocialNewsPage.ets",
+      "selected": false,
+      "line_count": 340,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/SocialReportPage.ets",
+      "selected": false,
+      "line_count": 133,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/SortDialogPage.ets",
+      "selected": false,
+      "line_count": 118,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/SportStepsHistoryPage.ets",
+      "selected": false,
+      "line_count": 119,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/SportStepsRankPage.ets",
+      "selected": false,
+      "line_count": 351,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/SportStepsSettingPage.ets",
+      "selected": false,
+      "line_count": 88,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/SsoLoginPage.ets",
+      "selected": false,
+      "line_count": 29,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/StudentListPage.ets",
+      "selected": false,
+      "line_count": 198,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/StudentReportHomePage.ets",
+      "selected": false,
+      "line_count": 116,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/StudentScoreDetailPage.ets",
+      "selected": false,
+      "line_count": 436,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/StudentScorePage.ets",
+      "selected": false,
+      "line_count": 172,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/StudyReportDetailPage.ets",
+      "selected": false,
+      "line_count": 189,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/StudyReportPage.ets",
+      "selected": false,
+      "line_count": 164,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/SuperviseAddPage.ets",
+      "selected": false,
+      "line_count": 402,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/SuperviseComingPage.ets",
+      "selected": false,
+      "line_count": 260,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/SuperviseEvaluatePage.ets",
+      "selected": false,
+      "line_count": 274,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/SuperviseFilterPage.ets",
+      "selected": false,
+      "line_count": 359,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/SuperviseFinishedPage.ets",
+      "selected": false,
+      "line_count": 329,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/SuperviseLaunchPage.ets",
+      "selected": false,
+      "line_count": 22,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/SuperviseLectureDetailPage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/SuperviseMinePage.ets",
+      "selected": false,
+      "line_count": 461,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/SupervisePage.ets",
+      "selected": false,
+      "line_count": 385,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/SuperviseSearchPage.ets",
+      "selected": false,
+      "line_count": 432,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/TestWebViewPage.ets",
+      "selected": false,
+      "line_count": 40,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/TimetableLeaveDetailPage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/TimeTableLoginPage.ets",
+      "selected": false,
+      "line_count": 31,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/TodoDepartmentPage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/TodoFastReplyPage.ets",
+      "selected": false,
+      "line_count": 491,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/TodoPage.ets",
+      "selected": false,
+      "line_count": 1007,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/TodoPersonSelectedPage.ets",
+      "selected": false,
+      "line_count": 291,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/TodoProcedureOtherPage.ets",
+      "selected": false,
+      "line_count": 2321,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/TodoReadPage.ets",
+      "selected": false,
+      "line_count": 725,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/TodoSearchDepartmentPage.ets",
+      "selected": false,
+      "line_count": 372,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/TodoSearchPage.ets",
+      "selected": false,
+      "line_count": 568,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/TodoSupervisePage.ets",
+      "selected": false,
+      "line_count": 145,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/TouristModePage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/UnifyNotificationPage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/UpdateBackgroundPage.ets",
+      "selected": false,
+      "line_count": 21,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/UserDetailPage.ets",
+      "selected": false,
+      "line_count": 319,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/WebViewPage.ets",
+      "selected": false,
+      "line_count": 347,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/WorkApplyDetailPage.ets",
+      "selected": false,
+      "line_count": 678,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/WorkApplyEditPage.ets",
+      "selected": false,
+      "line_count": 905,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/WorkApplyFormConfigPage.ets",
+      "selected": false,
+      "line_count": 1248,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/WorkApplyMorePage.ets",
+      "selected": false,
+      "line_count": 165,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/WorkApplyPage.ets",
+      "selected": false,
+      "line_count": 837,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/WorkApplyScreenPage.ets",
+      "selected": false,
+      "line_count": 204,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/YiBanPage.ets",
+      "selected": false,
+      "line_count": 369,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/YiMiaoMiaoDetailPage.ets",
+      "selected": false,
+      "line_count": 143,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ZhyCenterPage.ets",
+      "selected": false,
+      "line_count": 128,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/pages/ZhyFourPage.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/widget/pages/QuickEntryWidgetCard.ets",
+      "selected": false,
+      "line_count": 80,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/widget/pages/ScheduleWidgetCard.ets",
+      "selected": false,
+      "line_count": 739,
+      "priority": 20,
+      "selection_tier": "frontend",
+      "evidence": "页面文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/components/ChooseSchoolItem.ets",
+      "selected": false,
+      "line_count": 48,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/components/EmptyView.ets",
+      "selected": false,
+      "line_count": 22,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/components/GesturePwdGrid.ets",
+      "selected": false,
+      "line_count": 232,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/components/HomeTab.ets",
+      "selected": false,
+      "line_count": 292,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/components/ListStateView.ets",
+      "selected": false,
+      "line_count": 25,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/components/LoadingView.ets",
+      "selected": false,
+      "line_count": 23,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/components/SocialTab.ets",
+      "selected": false,
+      "line_count": 158,
+      "priority": 50,
+      "selection_tier": "frontend",
+      "evidence": "页面组成文件证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/hvigorfile.ts",
+      "selected": false,
+      "line_count": 6,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/common/AdaptiveLayoutHelper.ets",
+      "selected": false,
+      "line_count": 205,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/common/AiHelper.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/common/BarcodeHelper.ets",
+      "selected": false,
+      "line_count": 356,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/common/BiometricAuthHelper.ets",
+      "selected": false,
+      "line_count": 648,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/common/BreakpointSystem.ets",
+      "selected": false,
+      "line_count": 478,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/common/FilePreviewHelper.ets",
+      "selected": false,
+      "line_count": 490,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/common/HoldingHandHelper.ets",
+      "selected": false,
+      "line_count": 163,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/common/ImmersiveLightHelper.ets",
+      "selected": false,
+      "line_count": 98,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/common/LiveViewIntentHelper.ets",
+      "selected": false,
+      "line_count": 238,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/common/NluEntityHelper.ets",
+      "selected": false,
+      "line_count": 492,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/common/PasteHelper.ets",
+      "selected": false,
+      "line_count": 148,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/common/PerformanceSchedulerHelper.ets",
+      "selected": false,
+      "line_count": 264,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/common/PetalMapHelper.ets",
+      "selected": false,
+      "line_count": 211,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/common/PrivacyWindowHelper.ets",
+      "selected": false,
+      "line_count": 260,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/common/ReminderCalendarHelper.ets",
+      "selected": false,
+      "line_count": 572,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/common/SecureAssetHelper.ets",
+      "selected": false,
+      "line_count": 336,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/common/ShareHelper.ets",
+      "selected": false,
+      "line_count": 33,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/common/ThemeConstants.ets",
+      "selected": false,
+      "line_count": 11,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/common/TtsReaderHelper.ets",
+      "selected": false,
+      "line_count": 443,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/common/UrlSecurityHelper.ets",
+      "selected": false,
+      "line_count": 142,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/common/VisionEnhancementHelper.ets",
+      "selected": false,
+      "line_count": 428,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/common/WidgetDataHelper.ets",
+      "selected": false,
+      "line_count": 537,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/data/Constants.ets",
+      "selected": false,
+      "line_count": 33,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/data/PreferencesUtil.ets",
+      "selected": false,
+      "line_count": 104,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/entrybackupability/EntryBackupAbility.ets",
+      "selected": false,
+      "line_count": 16,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/entryformability/EntryFormAbility.ets",
+      "selected": false,
+      "line_count": 40,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/model/AttendanceModel.ets",
+      "selected": false,
+      "line_count": 105,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/model/ContactModel.ets",
+      "selected": false,
+      "line_count": 504,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/model/CourseModel.ets",
+      "selected": false,
+      "line_count": 432,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/model/GestureGridPair.ets",
+      "selected": false,
+      "line_count": 12,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/model/GestureManager.ets",
+      "selected": false,
+      "line_count": 107,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/model/LunarCalendar.ets",
+      "selected": false,
+      "line_count": 159,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/model/MeetingApiModel.ets",
+      "selected": false,
+      "line_count": 225,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/model/MeetingModel.ets",
+      "selected": false,
+      "line_count": 20,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/model/MessageModel.ets",
+      "selected": false,
+      "line_count": 233,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/model/MobileCampusUserInfoModel.ets",
+      "selected": false,
+      "line_count": 50,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/model/NewsModel.ets",
+      "selected": false,
+      "line_count": 24,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/model/OaTodoModel.ets",
+      "selected": false,
+      "line_count": 696,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/model/ResponseModel.ets",
+      "selected": false,
+      "line_count": 11,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/model/ScoreModel.ets",
+      "selected": false,
+      "line_count": 220,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/model/SocialModels.ets",
+      "selected": false,
+      "line_count": 337,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/model/SuperviseModel.ets",
+      "selected": false,
+      "line_count": 125,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/model/TodoModel.ets",
+      "selected": false,
+      "line_count": 22,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/model/UserModel.ets",
+      "selected": false,
+      "line_count": 29,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/network/ApiService.ets",
+      "selected": false,
+      "line_count": 5522,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/network/CryptoUtil.ets",
+      "selected": false,
+      "line_count": 198,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/ets/network/LoginSession.ets",
+      "selected": false,
+      "line_count": 460,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/ohosTest/ets/test/Ability.test.ets",
+      "selected": false,
+      "line_count": 35,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/ohosTest/ets/test/List.test.ets",
+      "selected": false,
+      "line_count": 5,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/test/List.test.ets",
+      "selected": false,
+      "line_count": 15,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/test/LocalUnit.test.ets",
+      "selected": false,
+      "line_count": 95,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/test/M1Helpers.test.ets",
+      "selected": false,
+      "line_count": 230,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/test/M2Helpers.test.ets",
+      "selected": false,
+      "line_count": 189,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/test/M3Helpers.test.ets",
+      "selected": false,
+      "line_count": 432,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/test/M4Helpers.test.ets",
+      "selected": false,
+      "line_count": 180,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/test/SecurityHelpers.test.ets",
+      "selected": false,
+      "line_count": 82,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "hvigorfile.ts",
+      "selected": false,
+      "line_count": 6,
+      "priority": 80,
+      "selection_tier": "frontend",
+      "evidence": "普通源码文件",
+      "model_reason": ""
+    },
+    {
+      "path": "AppScope/resources/base/element/string.json",
+      "selected": false,
+      "line_count": 8,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/resources/base/element/color.json",
+      "selected": false,
+      "line_count": 1496,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/resources/base/element/float.json",
+      "selected": false,
+      "line_count": 8,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/resources/base/element/string.json",
+      "selected": false,
+      "line_count": 364,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/resources/base/media/layered_image.json",
+      "selected": false,
+      "line_count": 7,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/resources/base/profile/backup_config.json",
+      "selected": false,
+      "line_count": 3,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/resources/base/profile/form_config.json",
+      "selected": false,
+      "line_count": 42,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/resources/base/profile/main_pages.json",
+      "selected": false,
+      "line_count": 210,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "entry/src/main/resources/dark/element/color.json",
+      "selected": false,
+      "line_count": 8,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/e4_attendance_probe.py",
+      "selected": false,
+      "line_count": 74,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/e4_attendance_probe2.py",
+      "selected": false,
+      "line_count": 81,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_campus_rows.py",
+      "selected": false,
+      "line_count": 54,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_campus_variants.py",
+      "selected": false,
+      "line_count": 64,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_contact_series.py",
+      "selected": false,
+      "line_count": 180,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_contact_series2.py",
+      "selected": false,
+      "line_count": 94,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_contact_series3.py",
+      "selected": false,
+      "line_count": 100,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_getclazz_post.py",
+      "selected": false,
+      "line_count": 63,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_icon.py",
+      "selected": false,
+      "line_count": 94,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_p_c_placeholder.py",
+      "selected": false,
+      "line_count": 107,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_pa_placeholder.py",
+      "selected": false,
+      "line_count": 142,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_pb_placeholders.py",
+      "selected": false,
+      "line_count": 151,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_sms.py",
+      "selected": false,
+      "line_count": 66,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_todo.py",
+      "selected": false,
+      "line_count": 142,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_w12_message_series.py",
+      "selected": false,
+      "line_count": 136,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_w12_message_series2.py",
+      "selected": false,
+      "line_count": 122,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_w13_meeting_series.py",
+      "selected": false,
+      "line_count": 156,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_w13_meeting_series2.py",
+      "selected": false,
+      "line_count": 130,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_w13_meeting_series3.py",
+      "selected": false,
+      "line_count": 103,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_w15_score_series.py",
+      "selected": false,
+      "line_count": 209,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_w16_course_names.py",
+      "selected": false,
+      "line_count": 93,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_w16_course_select.py",
+      "selected": false,
+      "line_count": 126,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_w18_meeting_remain.py",
+      "selected": false,
+      "line_count": 119,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_w19_workapply.py",
+      "selected": false,
+      "line_count": 142,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_w21_supervise.py",
+      "selected": false,
+      "line_count": 145,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_w22_launch_chain.py",
+      "selected": false,
+      "line_count": 116,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_w23_oa_remain.py",
+      "selected": false,
+      "line_count": 203,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_w23_remark_fix.py",
+      "selected": false,
+      "line_count": 74,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_w23_review_readonly.py",
+      "selected": false,
+      "line_count": 67,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_w24_misc_a.py",
+      "selected": false,
+      "line_count": 150,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_w25_misc_b.py",
+      "selected": false,
+      "line_count": 189,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_w25_review.py",
+      "selected": false,
+      "line_count": 127,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_w25_variants.py",
+      "selected": false,
+      "line_count": 87,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_w26_partial.py",
+      "selected": false,
+      "line_count": 145,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_w27_final_a.py",
+      "selected": false,
+      "line_count": 161,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_w28_b_post.py",
+      "selected": false,
+      "line_count": 151,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/probe_w28_final_b.py",
+      "selected": false,
+      "line_count": 150,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/w22_build_errors.py",
+      "selected": false,
+      "line_count": 15,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    },
+    {
+      "path": "temp/w22_update_mapping.py",
+      "selected": false,
+      "line_count": 50,
+      "priority": 100,
+      "selection_tier": "supplement",
+      "evidence": "补充源码证据",
+      "model_reason": ""
+    }
+  ],
+  "confirmation_note": "用户确认25个ets文件抽取清单（入口/主框架/四页签组件/登录链/核心页面/网络层，14444行约289页）",
+  "confirmed_at": "2026-11-27T08:55:20+00:00"
+}

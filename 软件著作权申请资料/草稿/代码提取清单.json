@@ -1,0 +1,249 @@
+{
+  "software_name": "山东管理学院校园服务应用",
+  "version": "V3.3.0",
+  "project_root": "D:\\projects\\sdmuApplication",
+  "file_count": 25,
+  "material_line_count": 14494,
+  "source_line_count": 14444,
+  "selected_source_line_count": 14444,
+  "lines_per_page": 50,
+  "total_pages": 290,
+  "target_pages": 60,
+  "available_candidate_line_count": 101474,
+  "available_candidate_pages": 2030,
+  "supplement_status": "候选源码可达到前30页/后30页要求",
+  "mode": "front30_back30",
+  "selection_file": "软件著作权申请资料\\草稿\\代码文件选择.json",
+  "outputs": [
+    "代码-前30页.md",
+    "代码-后30页.md"
+  ],
+  "files": [
+    {
+      "path": "entry/src/main/ets/entryability/EntryAbility.ets",
+      "source_line_count": 227,
+      "selected_line_start": 1,
+      "selected_line_end": 227,
+      "selected_line_count": 227,
+      "material_line_start": 1,
+      "material_line_end": 229
+    },
+    {
+      "path": "entry/src/main/ets/pages/Index.ets",
+      "source_line_count": 833,
+      "selected_line_start": 1,
+      "selected_line_end": 833,
+      "selected_line_count": 833,
+      "material_line_start": 230,
+      "material_line_end": 1064
+    },
+    {
+      "path": "entry/src/main/ets/components/WMHTab.ets",
+      "source_line_count": 381,
+      "selected_line_start": 1,
+      "selected_line_end": 381,
+      "selected_line_count": 381,
+      "material_line_start": 1065,
+      "material_line_end": 1447
+    },
+    {
+      "path": "entry/src/main/ets/components/ICampusTab.ets",
+      "source_line_count": 387,
+      "selected_line_start": 1,
+      "selected_line_end": 387,
+      "selected_line_count": 387,
+      "material_line_start": 1448,
+      "material_line_end": 1836
+    },
+    {
+      "path": "entry/src/main/ets/components/IOfficeTab.ets",
+      "source_line_count": 105,
+      "selected_line_start": 1,
+      "selected_line_end": 105,
+      "selected_line_count": 105,
+      "material_line_start": 1837,
+      "material_line_end": 1943
+    },
+    {
+      "path": "entry/src/main/ets/components/MineTab.ets",
+      "source_line_count": 258,
+      "selected_line_start": 1,
+      "selected_line_end": 258,
+      "selected_line_count": 258,
+      "material_line_start": 1944,
+      "material_line_end": 2203
+    },
+    {
+      "path": "entry/src/main/ets/components/TitleBar.ets",
+      "source_line_count": 153,
+      "selected_line_start": 1,
+      "selected_line_end": 153,
+      "selected_line_count": 153,
+      "material_line_start": 2204,
+      "material_line_end": 2358
+    },
+    {
+      "path": "entry/src/main/ets/components/ScheduleGrid.ets",
+      "source_line_count": 272,
+      "selected_line_start": 1,
+      "selected_line_end": 272,
+      "selected_line_count": 272,
+      "material_line_start": 2359,
+      "material_line_end": 2632
+    },
+    {
+      "path": "entry/src/main/ets/pages/LoginPage.ets",
+      "source_line_count": 395,
+      "selected_line_start": 1,
+      "selected_line_end": 395,
+      "selected_line_count": 395,
+      "material_line_start": 2633,
+      "material_line_end": 3029
+    },
+    {
+      "path": "entry/src/main/ets/pages/PhoneLoginPage.ets",
+      "source_line_count": 502,
+      "selected_line_start": 1,
+      "selected_line_end": 502,
+      "selected_line_count": 502,
+      "material_line_start": 3030,
+      "material_line_end": 3533
+    },
+    {
+      "path": "entry/src/main/ets/pages/LightAppPage.ets",
+      "source_line_count": 422,
+      "selected_line_start": 1,
+      "selected_line_end": 422,
+      "selected_line_count": 422,
+      "material_line_start": 3534,
+      "material_line_end": 3957
+    },
+    {
+      "path": "entry/src/main/ets/pages/SchedulePage.ets",
+      "source_line_count": 1406,
+      "selected_line_start": 1,
+      "selected_line_end": 1406,
+      "selected_line_count": 1406,
+      "material_line_start": 3958,
+      "material_line_end": 5365
+    },
+    {
+      "path": "entry/src/main/ets/pages/AddCoursePage.ets",
+      "source_line_count": 887,
+      "selected_line_start": 1,
+      "selected_line_end": 887,
+      "selected_line_count": 887,
+      "material_line_start": 5366,
+      "material_line_end": 6254
+    },
+    {
+      "path": "entry/src/main/ets/pages/ContactPage.ets",
+      "source_line_count": 1212,
+      "selected_line_start": 1,
+      "selected_line_end": 1212,
+      "selected_line_count": 1212,
+      "material_line_start": 6255,
+      "material_line_end": 7468
+    },
+    {
+      "path": "entry/src/main/ets/pages/ContactPersonalDetailPage.ets",
+      "source_line_count": 1006,
+      "selected_line_start": 1,
+      "selected_line_end": 1006,
+      "selected_line_count": 1006,
+      "material_line_start": 7469,
+      "material_line_end": 8476
+    },
+    {
+      "path": "entry/src/main/ets/pages/AppSearchPage.ets",
+      "source_line_count": 609,
+      "selected_line_start": 1,
+      "selected_line_end": 609,
+      "selected_line_count": 609,
+      "material_line_start": 8477,
+      "material_line_end": 9087
+    },
+    {
+      "path": "entry/src/main/ets/pages/MessageListPage.ets",
+      "source_line_count": 1397,
+      "selected_line_start": 1,
+      "selected_line_end": 1397,
+      "selected_line_count": 1397,
+      "material_line_start": 9088,
+      "material_line_end": 10486
+    },
+    {
+      "path": "entry/src/main/ets/pages/SchoolSituationPage.ets",
+      "source_line_count": 212,
+      "selected_line_start": 1,
+      "selected_line_end": 212,
+      "selected_line_count": 212,
+      "material_line_start": 10487,
+      "material_line_end": 10700
+    },
+    {
+      "path": "entry/src/main/ets/pages/SchoolSceneryPage.ets",
+      "source_line_count": 473,
+      "selected_line_start": 1,
+      "selected_line_end": 473,
+      "selected_line_count": 473,
+      "material_line_start": 10701,
+      "material_line_end": 11175
+    },
+    {
+      "path": "entry/src/main/ets/pages/BrowsePhotosPage.ets",
+      "source_line_count": 392,
+      "selected_line_start": 1,
+      "selected_line_end": 392,
+      "selected_line_count": 392,
+      "material_line_start": 11176,
+      "material_line_end": 11569
+    },
+    {
+      "path": "entry/src/main/ets/pages/SettingPage.ets",
+      "source_line_count": 683,
+      "selected_line_start": 1,
+      "selected_line_end": 683,
+      "selected_line_count": 683,
+      "material_line_start": 11570,
+      "material_line_end": 12254
+    },
+    {
+      "path": "entry/src/main/ets/pages/FeedbackPage.ets",
+      "source_line_count": 493,
+      "selected_line_start": 1,
+      "selected_line_end": 493,
+      "selected_line_count": 493,
+      "material_line_start": 12255,
+      "material_line_end": 12749
+    },
+    {
+      "path": "entry/src/main/ets/pages/AboutPage.ets",
+      "source_line_count": 90,
+      "selected_line_start": 1,
+      "selected_line_end": 90,
+      "selected_line_count": 90,
+      "material_line_start": 12750,
+      "material_line_end": 12841
+    },
+    {
+      "path": "entry/src/main/ets/network/Api.ets",
+      "source_line_count": 686,
+      "selected_line_start": 1,
+      "selected_line_end": 686,
+      "selected_line_count": 686,
+      "material_line_start": 12842,
+      "material_line_end": 13529
+    },
+    {
+      "path": "entry/src/main/ets/network/HttpClient.ets",
+      "source_line_count": 963,
+      "selected_line_start": 1,
+      "selected_line_end": 963,
+      "selected_line_count": 963,
+      "material_line_start": 13530,
+      "material_line_end": 14494
+    }
+  ],
+  "safe_software_filename": "山东管理学院校园服务应用"
+}
