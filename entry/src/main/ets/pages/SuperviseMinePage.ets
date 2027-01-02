@@ -55,10 +55,25 @@ struct SuperviseMinePage {
   }
 
   onPageShow(): void {
-    // 源码 MineActivity.onActivityResult(120, RESULT_OK) → 两 Fragment 重拉
+    // 源码 MineActivity.onActivityResult(120, RESULT_OK) → 两 Fragment 重拉；
+    // 删除回传：ComingPage 'supervise_listen_deleted' / FinishedPage 'supervise_finished_deleted'
+    let shouldReload: boolean = false;
     const done: string | undefined = AppStorage.get<string>(SuperviseMinePage.EVALUATE_DONE_KEY);
     if (done !== undefined && done === '1') {
       AppStorage.setOrCreate<string>(SuperviseMinePage.EVALUATE_DONE_KEY, '');
+      shouldReload = true;
+    }
+    const listenDeleted: string | undefined = AppStorage.get<string>('supervise_listen_deleted');
+    if (listenDeleted !== undefined && listenDeleted === '1') {
+      AppStorage.setOrCreate<string>('supervise_listen_deleted', '');
+      shouldReload = true;
+    }
+    const finishedDeleted: string | undefined = AppStorage.get<string>('supervise_finished_deleted');
+    if (finishedDeleted !== undefined && finishedDeleted === '1') {
+      AppStorage.setOrCreate<string>('supervise_finished_deleted', '');
+      shouldReload = true;
+    }
+    if (shouldReload) {
       this.loadNotListening();
       this.loadStaleListening();
     }

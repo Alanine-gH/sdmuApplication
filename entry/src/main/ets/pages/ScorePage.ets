@@ -1,6 +1,7 @@
 import { router } from '@kit.ArkUI';
 import { webview } from '@kit.ArkWeb';
 import { ApiService, NewsWebViewHeaders } from '../network/ApiService';
+import { ScheduleTermParams } from '../model/CourseModel';
 import { ApiResponse } from '../model/ResponseModel';
 import { TitleBar } from '../components/TitleBar';
 import { LoadingView } from '../components/LoadingView';
@@ -36,7 +37,8 @@ import {
  *   GET  /mobileapi_ydxy/api/avgCheck/getSemester  → {nowSemester:{XN,XQ}, lastSemester:{XN,XQ}}
  *   POST /mobileapi_ydxy/api/avgCheck/hasSubject {xn,xq} → {code:int}
  *
- * 【学年学期默认】SDGY 实测 getSemester 返回空对象 → 回退当前学年（源码 TextUtils.isEmpty 分支）
+ * 【学年学期默认】SDGY 实测 getSemester 返回空对象 → 回退 termInfo（会话缓存）→ 按日期推算当前学年
+ *   （2027-01-01 修复：原实现把回退写成死常量 2025-2026/1，跨学年后图表无数据）
  *
  * 【W2 验收修订 2026-11-17】reviewer：chartUrlsReady 增加 semesterReady 双闸，
  * 保证 Web 挂载时 xn/xq 已是最终值（onControllerAttached 仅触发一次）。
@@ -53,8 +55,10 @@ struct ScorePage {
   private webMidController: webview.WebviewController = new webview.WebviewController();
   private webBottomController: webview.WebviewController = new webview.WebviewController();
   @State isLoading: boolean = true;
-  @State xn: string = '2025-2026';
-  @State xq: string = '1';
+  /** 学期初值在 aboutToAppear 按日期推算；getSemester/termInfo 就绪后覆盖
+   *  （2027-01-01 修复：原死常量 2025-2026/1 跨学年后查旧学年无数据） */
+  @State xn: string = '';
+  @State xq: string = '';
   /** 源码 hasSubject.code：0=纯图表全屏；>0=三段 WebView */
   @State subjectCode: number = 0;
   @State headers: HttpHeader[] = [];
@@ -73,6 +77,10 @@ struct ScorePage {
 
   aboutToAppear(): void {
     PerformanceSchedulerHelper.reportSceneBegin(FAST_SCENE_PAGE_LOAD, FAST_DURATION_SHORT);
+    // 初值=按日期推算当前学年学期（getSemester/termInfo 就绪后覆盖）
+    const initTerm: string[] = ScorePage.currentTermByDate();
+    this.xn = initTerm[0];
+    this.xq = initTerm[1];
     // 源码 N1(): strE=d.a.e(null,false)；M1() 四字段 token；UC=d.a.d()=onlyCode；AppType=ydxy
     ApiService.getNewsPageWebViewHeaders()
       .then((headers: NewsWebViewHeaders | null) => {
@@ -96,35 +104,76 @@ struct ScorePage {
     this.loadSemester();
   }
 
-  /** 源码 ScoreModel.T0：GET getSemester → nowSemester.XN/XQ（空则回退默认） */
+  /** 按日期推算当前学年学期：8-12 月=学年 Y-(Y+1) 学期 1；2-7 月=学年 (Y-1)-Y 学期 2；1 月仍属上学年学期 1 */
+  private static currentTermByDate(): string[] {
+    const now: Date = new Date();
+    const y: number = now.getFullYear();
+    const m: number = now.getMonth() + 1;
+    if (m >= 8) {
+      return [y + '-' + (y + 1), '1'];
+    }
+    if (m >= 2) {
+      return [(y - 1) + '-' + y, '2'];
+    }
+    return [(y - 1) + '-' + y, '1'];
+  }
+
+  /** 源码 ScoreModel.T0：GET getSemester → nowSemester.XN/XQ（空则走 termInfo→日期推算回退） */
   private loadSemester(): void {
     ApiService.getSemester()
       .then((response: ApiResponse<Record<string, Object>>) => {
+        let resolved: boolean = false;
         if (response.code === 0 && response.data) {
           const now = response.data['nowSemester'] as Record<string, Object> | undefined;
           if (now) {
             const xn = now['XN'];
-            const xq = now['XQ'];
             if (typeof xn === 'string' && xn !== '') {
               this.xn = xn;
-            }
-            if (typeof xq === 'string' && xq !== '') {
-              this.xq = xq;
+              const xq = now['XQ'];
+              if (typeof xq === 'string' && xq !== '') {
+                this.xq = xq;
+              }
+              resolved = true;
             }
           }
         }
-        // 学期参数就绪后重建 URL（headers 后到时由 then 链兜底重建）
-        this.semesterReady = true;
-        this.rebuildChartUrls();
-        this.loadHasSubject();
+        if (resolved) {
+          this.finalizeSemester();
+        } else {
+          // SDGY 实测 getSemester 返回空对象 → termInfo（会话缓存）→ 日期推算
+          this.loadTermInfoFallback();
+        }
       })
       .catch((error: BusinessError) => {
         ApiService.logError('Score getSemester fail: ' + error.message);
-        // 失败也放行：回退默认学年学期（源码 TextUtils.isEmpty 分支）
-        this.semesterReady = true;
-        this.rebuildChartUrls();
-        this.loadHasSubject();
+        this.loadTermInfoFallback();
       });
+  }
+
+  /** getSemester 空回退：termInfo→termParams（getScheduleTermParams 会话缓存），仍空则保持日期推算值 */
+  private loadTermInfoFallback(): void {
+    ApiService.getScheduleTermParams()
+      .then((termResult: ApiResponse<ScheduleTermParams>) => {
+        const term: ScheduleTermParams | null = termResult.data as ScheduleTermParams | null;
+        if (term !== null && term.xn !== '') {
+          this.xn = term.xn;
+          if (term.xq !== '') {
+            this.xq = term.xq;
+          }
+        }
+        this.finalizeSemester();
+      })
+      .catch((error: BusinessError) => {
+        ApiService.logError('Score termInfo fallback fail: ' + error.message);
+        this.finalizeSemester();
+      });
+  }
+
+  /** 学期参数定稿：重建 URL 放行 Web 并拉 hasSubject（headers 后到时由 then 链兜底重建） */
+  private finalizeSemester(): void {
+    this.semesterReady = true;
+    this.rebuildChartUrls();
+    this.loadHasSubject();
   }
 
   /** 源码 ScoreModel.V0：POST hasSubject {xn,xq} → code 分流 */
