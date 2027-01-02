@@ -4,6 +4,7 @@ import { TitleBar } from '../components/TitleBar';
 import { LoadingView } from '../components/LoadingView';
 import { ApiService, BizJsonResult } from '../network/ApiService';
 import { SocialPost } from '../model/SocialModels';
+import { SocialReadRoute } from '../model/SocialReadModel';
 import { Constants } from '../data/Constants';
 
 /**
@@ -22,6 +23,10 @@ interface ExNewsHead {
   cover: string;
   title: string;
   viewNum: string;
+  /** 源码 NewNewsActivityEx.F（NewInfo）→ 头条 ReadDetailActivity extras url=this.F.getURL()（:170） */
+  url: string;
+  /** 源码同上 extras id=this.F.getXLH()（:171）→ addviewnum {xlh} */
+  xlh: string;
 }
 
 @Entry
@@ -95,9 +100,29 @@ struct SocialNewNewsPage {
         }
         const rec: Record<string, Object> = ApiService.asRecord(rows[0]);
         const pick = (key: string): string => ApiService.pick(rec, [key]);
-        this.head = { cover: pick('COVER'), title: pick('TITLE'), viewNum: pick('VIEWNUM') };
+        this.head = { cover: pick('COVER'), title: pick('TITLE'), viewNum: pick('VIEWNUM'),
+          url: pick('URL'), xlh: pick('XLH') };
       })
       .catch((error: BusinessError) => { this.head = null; ApiService.logError('freshpapers fail: ' + error.message); });
+  }
+
+  /** 源码 NewNewsActivityEx.java:113-114 "更多" → ReadActivity（无 extras） */
+  private toReadList(): void {
+    router.pushUrl({ url: SocialReadRoute.LIST_PAGE });
+  }
+
+  /**
+   * 源码 NewNewsActivityEx 头条点击（:168-173）：→ ReadDetailActivity
+   * extras url=this.F.getURL()、id=this.F.getXLH()、is_commetn=false（ReadDetailActivity 未读取 is_commetn）。
+   */
+  private onHeadTap(): void {
+    if (this.head === null) {
+      return;
+    }
+    router.pushUrl({
+      url: SocialReadRoute.DETAIL_PAGE,
+      params: { 'url': this.head.url, 'id': this.head.xlh, 'is_commetn': false }
+    });
   }
 
   /** 源码 e.h(publishTime, serversTime)：相对时间（与 PostDetailPage 同款） */
@@ -149,6 +174,7 @@ struct SocialNewNewsPage {
       Column() {
         Text('悦读 更多 >').fontSize(14).fontColor($r('app.color.common_color_3'))
           .width('100%').padding({ left: 15, right: 15, top: 10, bottom: 10 })
+          .onClick(() => { this.toReadList(); })
         Row() {
           if (this.head!.cover !== '') {
             Image(this.head!.cover).width(70).height(52).objectFit(ImageFit.Cover).margin({ right: 10 })
@@ -161,6 +187,7 @@ struct SocialNewNewsPage {
           .alignItems(HorizontalAlign.Start).layoutWeight(1)
         }
         .width('100%').padding({ left: 15, right: 15, bottom: 10 })
+        .onClick(() => { this.onHeadTap(); })
       }
       .width('100%').backgroundColor($r('app.color.main_bg'))
     }

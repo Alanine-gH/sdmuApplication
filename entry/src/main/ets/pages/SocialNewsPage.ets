@@ -4,6 +4,7 @@ import { TitleBar } from '../components/TitleBar';
 import { LoadingView } from '../components/LoadingView';
 import { ApiService, BizJsonResult } from '../network/ApiService';
 import { SocialPost } from '../model/SocialModels';
+import { SocialReadRoute } from '../model/SocialReadModel';
 import { Constants } from '../data/Constants';
 import { BreakpointSystem } from '../common/BreakpointSystem';
 
@@ -27,6 +28,10 @@ interface NewsHead {
   time: string;
   serversTime: string;
   viewNum: string;
+  /** 源码 NewNewsActivity.X2 头条 → ReadDetailActivity extras url=o.getURL()（:180） */
+  url: string;
+  /** 源码同上 extras id=o.getXLH()（:181）→ addviewnum {xlh} */
+  xlh: string;
 }
 
 @Entry
@@ -107,9 +112,29 @@ struct SocialNewsPage {
         const rec: Record<string, Object> = ApiService.asRecord(rows[0]);
         const pick = (key: string): string => ApiService.pick(rec, [key]);
         this.head = { cover: pick('COVER'), title: pick('TITLE'), time: pick('PUBLISHTIME'),
-          serversTime: pick('SERVERSTIMES'), viewNum: pick('VIEWNUM') };
+          serversTime: pick('SERVERSTIMES'), viewNum: pick('VIEWNUM'),
+          url: pick('URL'), xlh: pick('XLH') };
       })
       .catch((error: BusinessError) => { this.head = null; ApiService.logError('freshpapers fail: ' + error.message); });
+  }
+
+  /** 源码 NewNewsActivity.java:117-118 "更多" → ReadActivity（无 extras） */
+  private toReadList(): void {
+    router.pushUrl({ url: SocialReadRoute.LIST_PAGE });
+  }
+
+  /**
+   * 源码 NewNewsActivity.X2(0,false)（:174-184）：头条点击 → ReadDetailActivity
+   * extras url=o.getURL()、id=o.getXLH()、is_commetn=false（ReadDetailActivity 未读取 is_commetn）。
+   */
+  private onHeadTap(): void {
+    if (this.head === null) {
+      return;
+    }
+    router.pushUrl({
+      url: SocialReadRoute.DETAIL_PAGE,
+      params: { 'url': this.head.url, 'id': this.head.xlh, 'is_commetn': false }
+    });
   }
 
   /** 源码 i()：头条 time 用 e.h(PUBLISHTIME, SERVERSTIMES) 相对时间，非空才显示 */
@@ -171,6 +196,7 @@ struct SocialNewsPage {
           Text('悦读').fontSize(14).fontColor($r('app.color.common_color_3')).margin({ left: 5 })
           Blank()
           Text('更多 >').fontSize(14).fontColor($r('app.color.common_color_4'))
+            .onClick(() => { this.toReadList(); })
         }
         .width('100%').padding({ left: 15, right: 15, top: 10, bottom: 10 })
         Row() {
@@ -190,6 +216,7 @@ struct SocialNewsPage {
           .alignItems(HorizontalAlign.Start).layoutWeight(1)
         }
         .width('100%').padding({ left: 15, right: 15, bottom: 10 })
+        .onClick(() => { this.onHeadTap(); })
       }
       .width('100%').backgroundColor($r('app.color.main_bg'))
     }
