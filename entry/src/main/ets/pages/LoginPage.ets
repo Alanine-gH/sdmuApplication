@@ -4,7 +4,6 @@ import { ApiService } from '../network/ApiService';
 import { LoginSession } from '../network/LoginSession';
 import { PreferencesUtil } from '../data/PreferencesUtil';
 import { Constants } from '../data/Constants';
-import { ImmersiveLightHelper } from '../common/ImmersiveLightHelper';
 import { BreakpointSystem, CreaseRegionVp } from '../common/BreakpointSystem';
 import { AdaptiveLayoutHelper } from '../common/AdaptiveLayoutHelper';
 import { PrivacyWindowHelper } from '../common/PrivacyWindowHelper';
@@ -266,7 +265,6 @@ struct LoginPage {
                 .textAlign(TextAlign.Center)
                 .backgroundColor($r('app.color.mobile_campus_primary_color'))
                 .borderRadius(23)
-                .systemMaterial(ImmersiveLightHelper.primaryButtonMaterial())
             }
             .width('100%')
             .height(46)
@@ -298,7 +296,6 @@ struct LoginPage {
                   width: 1,
                   color: $r('app.color.mobile_campus_primary_color')
                 })
-                .systemMaterial(ImmersiveLightHelper.secondaryButtonMaterial())
             }
             .width('100%')
             .height(46)

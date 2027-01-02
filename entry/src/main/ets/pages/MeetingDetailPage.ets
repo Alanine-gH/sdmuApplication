@@ -6,11 +6,10 @@ import { ApiService } from '../network/ApiService';
 import { ApiResponse } from '../model/ResponseModel';
 import { BusinessError, pasteboard } from '@kit.BasicServicesKit';
 import { call } from '@kit.TelephonyKit';
-import { LiveViewIntentHelper } from '../common/LiveViewIntentHelper';
+import { LiveViewIntentHelper, MEETING_LIVE_VIEW_ID, LiveViewOpResult } from '../common/LiveViewIntentHelper';
 import { FilePreviewHelper } from '../common/FilePreviewHelper';
 import { BreakpointSystem } from '../common/BreakpointSystem';
 import { AdaptiveLayoutHelper } from '../common/AdaptiveLayoutHelper';
-import { ImmersiveLightHelper } from '../common/ImmersiveLightHelper';
 import { NluEntityHelper, NluEntityChip } from '../common/NluEntityHelper';
 import { ReminderCalendarHelper } from '../common/ReminderCalendarHelper';
 import { LoadingView } from '../components/LoadingView';
@@ -73,11 +72,26 @@ struct MeetingDetailPage {
   @StorageProp('avoidAreaBottomVp') avoidAreaBottomVp: number = 0;
   private xlh: string = '';
   private taskType: string = '';
+  private liveViewStarted: boolean = false;
   private nluRequestToken: number = 0;
   private pdfController: pdfViewManager.PdfController = new pdfViewManager.PdfController();
 
   aboutToDisappear(): void {
+    this.stopMeetingLiveView();
     this.closePdfModal();
+  }
+
+  /** R1：会议实况窗实验路径与 start 配对 stop，页面隐藏或销毁时结束 */
+  private stopMeetingLiveView(): void {
+    if (!this.liveViewStarted) {
+      return;
+    }
+    this.liveViewStarted = false;
+    LiveViewIntentHelper.stopLocalLiveView(MEETING_LIVE_VIEW_ID);
+  }
+
+  onPageHide(): void {
+    this.stopMeetingLiveView();
   }
 
   private closePdfModal(): void {
@@ -538,7 +552,6 @@ struct MeetingDetailPage {
           .textAlign(TextAlign.Center)
           .margin({ left: 15 })
           .borderRadius(17)
-          .systemMaterial(ImmersiveLightHelper.pillMaterial())
           .clickEffect({ level: ClickEffectLevel.LIGHT, scale: 0.94 })
           .hoverEffect(HoverEffect.Highlight)
           .onClick(() => {
@@ -552,23 +565,27 @@ struct MeetingDetailPage {
           .maxLines(1)
           .textOverflow({ overflow: TextOverflow.Ellipsis })
         Row({ space: 6 }) {
-          Text('实况窗')
-            .fontSize(14)
-            .fontColor($r('app.color.black'))
-            .padding({ left: 8, right: 8, top: 4, bottom: 4 })
-            .borderRadius(14)
-            .systemMaterial(ImmersiveLightHelper.pillMaterial())
-            .clickEffect({ level: ClickEffectLevel.LIGHT, scale: 0.95 })
-            .hoverEffect(HoverEffect.Highlight)
-            .onClick(() => {
-              LiveViewIntentHelper.startLocalLiveView(
-                1001,
-                this.obj.TITLE || '会议提醒',
-                (this.obj.KSSJ || '') + ' ' + (this.obj.ADDRESS || '')
-              ).then((ok: boolean) => {
-                this.toast(ok ? '已开启会议实况窗' : '当前设备暂不支持实况窗');
-              });
-            })
+          if (LiveViewIntentHelper.isFeatureEnabled()) {
+            Text('实况窗')
+              .fontSize(14)
+              .fontColor($r('app.color.black'))
+              .padding({ left: 8, right: 8, top: 4, bottom: 4 })
+              .borderRadius(14)
+              .clickEffect({ level: ClickEffectLevel.LIGHT, scale: 0.95 })
+              .hoverEffect(HoverEffect.Highlight)
+              .onClick(() => {
+                LiveViewIntentHelper.startLocalLiveView(
+                  MEETING_LIVE_VIEW_ID,
+                  this.obj.TITLE || '会议提醒',
+                  (this.obj.KSSJ || '') + ' ' + (this.obj.ADDRESS || '')
+                ).then((res: LiveViewOpResult) => {
+                  if (res.ok) {
+                    this.liveViewStarted = true;
+                  }
+                  this.toast(res.message);
+                });
+              })
+          }
           if (this.showToolbarIcon() && !this.loading && !this.loadFail) {
             Image(this.isCreator ? $r('app.media.mobile_campus_meeting_qrcode')
               : $r('app.media.mobile_campus_meeting_scan'))

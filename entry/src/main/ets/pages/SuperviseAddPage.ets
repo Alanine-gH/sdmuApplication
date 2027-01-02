@@ -7,6 +7,7 @@ import { TitleBar } from '../components/TitleBar';
 import { EmptyView } from '../components/EmptyView';
 import { LoadingView } from '../components/LoadingView';
 import { AdaptiveLayoutHelper } from '../common/AdaptiveLayoutHelper';
+import { ImmersiveLightHelper } from '../common/ImmersiveLightHelper';
 
 /**
  * 新增督导/课程详情页 — 源码级翻译 [P-C placeholder]（SuperviseLectureAddActivity.java 逐行 → ArkTS）：
@@ -389,14 +390,16 @@ struct SuperviseAddPage {
       preferType: AdaptiveLayoutHelper.getSheetPreferType(this.currentBreakpoint, this.isCompactHeight),
       dragBar: false,
       showClose: false,
-      backgroundColor: $r('app.color.ybg_white')
+      backgroundColor: $r('app.color.ybg_white'),
+      systemMaterial: ImmersiveLightHelper.sheetMaterial()
     } as SheetOptions)
     .bindSheet($$this.timeWheelVisible, this.timeWheelBuilder(), {
       height: 380,
       preferType: AdaptiveLayoutHelper.getSheetPreferType(this.currentBreakpoint, this.isCompactHeight),
       dragBar: false,
       showClose: false,
-      backgroundColor: $r('app.color.ybg_white')
+      backgroundColor: $r('app.color.ybg_white'),
+      systemMaterial: ImmersiveLightHelper.sheetMaterial()
     } as SheetOptions)
   }
 }

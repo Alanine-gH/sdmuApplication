@@ -90,7 +90,10 @@ struct ServerIcon {
 /** LX=1 原生 YYID → HAP 原生页映射（原 APK ARouter 同口径，小写） */
 const YYID_ROUTES: Map<string, string> = new Map([
   ['timetable', 'pages/SchedulePage'],
-  ['score', 'pages/ScorePage'],
+  // [v3.6.0 脱壳复核] manifest action sdgy_score → ScoreListActivity（ScoreHistoryPage）；
+  // 原映射误落 ScoreMainActivity（ScorePage）。sdgy_cjcxjsb → ScoreLaunchActivity → /score/main → ScoreMainActivity。
+  ['score', 'pages/ScoreHistoryPage'],
+  ['cjcxjsb', 'pages/ScorePage'],
   ['mylibrary', 'pages/BookBorrowReportPage'],
   ['campusview', 'pages/SchoolSceneryPage'],
   // [W26 partial-finish] 路由考证修正：APK 无 SchoolIntroActivity——宫格 yyid=schoolIntro
@@ -243,7 +246,7 @@ struct AppsTab {
     new AppGridItem('网上办事大厅', $r('app.media.icon_work_search'), 'pages/LightAppPage', 'affairHall'),
     new AppGridItem('我的课表', $r('app.media.mobile_campus_icon_calendar'), 'pages/SchedulePage', ''),
     new AppGridItem('空闲教室', $r('app.media.mobile_campus_base_search'), 'pages/LightAppPage', 'freeClassroom'),
-    new AppGridItem('我的成绩', $r('app.media.average_score'), 'pages/ScorePage', ''),
+  new AppGridItem('我的成绩', $r('app.media.average_score'), 'pages/ScoreHistoryPage', ''),
     new AppGridItem('报修服务', $r('app.media.mobile_campus_oa_repair'), 'pages/LightAppPage', 'repairService'),
     new AppGridItem('邮箱', $r('app.media.mobile_campus_email_b'), 'pages/LightAppPage', 'mail'),
     new AppGridItem('学历查询', $r('app.media.examination_term'), 'pages/LightAppPage', 'educationQuery'),
@@ -349,8 +352,7 @@ struct AppsTab {
       }
       .width('100%')
       .borderRadius(14)
-      .backgroundColor(ImmersiveLightHelper.fallbackBg($r('app.color.white')))
-      .systemMaterial(ImmersiveLightHelper.cardMaterial())
+      .backgroundColor($r('app.color.white'))
     }
     .width('100%')
     .padding({ left: 12, right: 12, bottom: 10 })
@@ -430,8 +432,7 @@ struct AppsTab {
                 }
                 .width('100%')
                 .borderRadius(14)
-                .backgroundColor(ImmersiveLightHelper.fallbackBg($r('app.color.white')))
-                .systemMaterial(ImmersiveLightHelper.cardMaterial())
+                .backgroundColor($r('app.color.white'))
               }
               .width('100%')
               .padding({ left: 12, right: 12, bottom: 10 })
@@ -719,9 +720,7 @@ struct Index {
       .borderRadius(this.useSideRail() ? 14 : 0)
       .justifyContent(FlexAlign.Center)
       .alignItems(HorizontalAlign.Center)
-      .backgroundColor(this.useSideRail() ?
-        ImmersiveLightHelper.fallbackBg('#FFF0F0') : Color.Transparent)
-      .systemMaterial(this.useSideRail() ? ImmersiveLightHelper.pillMaterial() : undefined)
+      .backgroundColor(this.useSideRail() ? '#FFF0F0' : Color.Transparent)
       .clickEffect({ level: ClickEffectLevel.LIGHT, scale: 0.94 })
       .hoverEffect(HoverEffect.Highlight)
     } else {
@@ -826,8 +825,6 @@ struct Index {
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
   }
 }
-
-
 
 
 

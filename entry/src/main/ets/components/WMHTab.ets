@@ -5,7 +5,6 @@ import { formBindingData } from '@kit.FormKit';
 import { ApiService } from '../network/ApiService';
 import { ApiResponse } from '../model/ResponseModel';
 import { MainNotificationV2 } from '../model/MessageModel';
-import { ImmersiveLightHelper } from '../common/ImmersiveLightHelper';
 import { WidgetDataHelper } from '../common/WidgetDataHelper';
 import { BreakpointSystem } from '../common/BreakpointSystem';
 
@@ -157,9 +156,8 @@ export struct WMHTab {
     .height(64)
     .padding({ left: 16, right: 16 })
     .alignItems(VerticalAlign.Center)
-    .backgroundColor(ImmersiveLightHelper.fallbackBg($r('app.color.white')))
+    .backgroundColor($r('app.color.white'))
     .borderRadius(16)
-    .systemMaterial(ImmersiveLightHelper.cardMaterial())
     .clickEffect({ level: ClickEffectLevel.LIGHT, scale: 0.97 })
     .onClick(() => {
       this.payTrigger = this.nextTrigger(this.payTrigger);
@@ -212,10 +210,9 @@ export struct WMHTab {
     .height(46)
     .padding({ left: 16, right: 12 })
     .alignItems(VerticalAlign.Center)
-    .backgroundColor(ImmersiveLightHelper.fallbackBg($r('app.color.white')))
+    .backgroundColor($r('app.color.white'))
     .margin({ top: 10, bottom: 10 })
     .borderRadius(14)
-    .systemMaterial(ImmersiveLightHelper.cardMaterial())
     .clickEffect({ level: ClickEffectLevel.LIGHT, scale: 0.98 })
     .onClick(() => {
       // APK MessageRemindAdapter：tvText(标题)/tvMore(更多>)/tvMessageCount(红点) 三处点击
@@ -255,9 +252,8 @@ export struct WMHTab {
     .height(128)
     .justifyContent(FlexAlign.Center)
     .padding({ top: 16, bottom: 16 })
-    .backgroundColor(ImmersiveLightHelper.fallbackBg($r('app.color.white')))
+    .backgroundColor($r('app.color.white'))
     .borderRadius(16)
-    .systemMaterial(ImmersiveLightHelper.cardMaterial())
     .clickEffect({ level: ClickEffectLevel.LIGHT, scale: 0.96 })
     .onClick(() => {
       this.bumpGridTrigger(cellIdx);
@@ -357,8 +353,7 @@ export struct WMHTab {
           .padding(16)
           .margin({ top: 12 })
           .borderRadius(16)
-          .backgroundColor(ImmersiveLightHelper.fallbackBg($r('app.color.white')))
-          .systemMaterial(ImmersiveLightHelper.cardMaterial())
+          .backgroundColor($r('app.color.white'))
           .clickEffect({ level: ClickEffectLevel.LIGHT, scale: 0.98 })
           .bindContextMenu(this.wmhWidgetMenu(), ResponseType.LongPress)
           .onClick(() => {

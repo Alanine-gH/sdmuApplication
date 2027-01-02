@@ -55,6 +55,7 @@ export struct MineTab {
     AlertDialog.show({
       title: '提示',
       message: '确认要退出登录吗？',
+      systemMaterial: ImmersiveLightHelper.dialogMaterial(),
       primaryButton: {
         value: '取消',
         action: () => {
@@ -176,8 +177,7 @@ export struct MineTab {
         .margin({ top: 12 })
         .borderRadius(16)
         .alignItems(VerticalAlign.Center)
-        .backgroundColor(ImmersiveLightHelper.fallbackBg($r('app.color.white')))
-        .systemMaterial(ImmersiveLightHelper.cardMaterial())
+        .backgroundColor($r('app.color.white'))
         .hoverEffect(HoverEffect.Highlight)
         .clickEffect({ level: ClickEffectLevel.LIGHT, scale: 0.98 })
         .onClick(() => {
@@ -194,8 +194,7 @@ export struct MineTab {
             }
             .width('100%')
             .borderRadius(16)
-            .backgroundColor(ImmersiveLightHelper.fallbackBg($r('app.color.white')))
-            .systemMaterial(ImmersiveLightHelper.cardMaterial())
+            .backgroundColor($r('app.color.white'))
           }
 
           GridCol({ span: 1 }) {
@@ -206,8 +205,7 @@ export struct MineTab {
             }
             .width('100%')
             .borderRadius(16)
-            .backgroundColor(ImmersiveLightHelper.fallbackBg($r('app.color.white')))
-            .systemMaterial(ImmersiveLightHelper.cardMaterial())
+            .backgroundColor($r('app.color.white'))
           }
 
           GridCol({ span: 1 }) {
@@ -217,8 +215,7 @@ export struct MineTab {
             }
             .width('100%')
             .borderRadius(16)
-            .backgroundColor(ImmersiveLightHelper.fallbackBg($r('app.color.white')))
-            .systemMaterial(ImmersiveLightHelper.cardMaterial())
+            .backgroundColor($r('app.color.white'))
           }
         }
         .width('100%')
@@ -234,8 +231,7 @@ export struct MineTab {
           .textAlign(TextAlign.Center)
           .margin({ top: 28 })
           .borderRadius(24)
-          .backgroundColor(ImmersiveLightHelper.fallbackBg($r('app.color.white')))
-          .systemMaterial(ImmersiveLightHelper.secondaryButtonMaterial())
+          .backgroundColor($r('app.color.white'))
           .hoverEffect(HoverEffect.Highlight)
           .clickEffect({ level: ClickEffectLevel.LIGHT, scale: 0.97 })
           .onClick(() => {

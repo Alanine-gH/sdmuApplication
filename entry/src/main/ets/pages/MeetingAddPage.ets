@@ -9,6 +9,7 @@ import {
   ContactSearchAddressBookItem
 } from '../model/ContactModel';
 import { AdaptiveLayoutHelper } from '../common/AdaptiveLayoutHelper';
+import { ImmersiveLightHelper } from '../common/ImmersiveLightHelper';
 
 /**
  * 新增会议 — 1:1 复刻 mobile_campus_meeting_activity_add_meeting.xml，
@@ -902,13 +903,15 @@ struct MeetingAddPage {
       height: 520,
       preferType: AdaptiveLayoutHelper.getSheetPreferType(this.currentBreakpoint, this.isCompactHeight),
       showClose: false,
-      backgroundColor: '#F5F6F8'
+      backgroundColor: '#F5F6F8',
+      systemMaterial: ImmersiveLightHelper.sheetMaterial()
     })
     .bindSheet(this.showDateTimeSheet, this.dateTimePickerSheet(), {
       height: 280,
       preferType: AdaptiveLayoutHelper.getSheetPreferType(this.currentBreakpoint, this.isCompactHeight),
       showClose: false,
-      backgroundColor: $r('app.color.white')
+      backgroundColor: $r('app.color.white'),
+      systemMaterial: ImmersiveLightHelper.sheetMaterial()
     })
   }
 }

@@ -2,6 +2,7 @@ import { router } from '@kit.ArkUI';
 import { photoAccessHelper } from '@kit.MediaLibraryKit';
 import { BreakpointSystem } from '../common/BreakpointSystem';
 import { AdaptiveLayoutHelper } from '../common/AdaptiveLayoutHelper';
+import { ImmersiveLightHelper } from '../common/ImmersiveLightHelper';
 import { TitleBar } from '../components/TitleBar';
 import { ApiService, FeedbackTypeEntry } from '../network/ApiService';
 import { LoginSession } from '../network/LoginSession';
@@ -487,7 +488,8 @@ struct FeedbackPage {
       height: SheetSize.LARGE,
       preferType: AdaptiveLayoutHelper.getSheetPreferType(this.currentBreakpoint, this.isCompactHeight),
       showClose: true,
-      title: { title: 'AI 文档/单据扫描' }
+      title: { title: 'AI 文档/单据扫描' },
+      systemMaterial: ImmersiveLightHelper.sheetMaterial()
     })
   }
 }

@@ -14,10 +14,14 @@ import {
 import { HoldingHandHelper } from '../common/HoldingHandHelper';
 
 const DOMAIN = 0x0000;
+/** 与 module.json5 中 EntryAbility 的 viewData/browsable skill 保持一致 */
+const SSO_URI_PREFIX = 'sdgy://mobile.campus.sso';
+const PENDING_SSO_URI_KEY = 'pendingSsoUri';
 
 export default class EntryAbility extends UIAbility {
   private mainWindow: window.Window | null = null;
   private mainUIContext: UIContext | null = null;
+  private contentLoaded: boolean = false;
   private windowSizeCb: ((size: window.Size) => void) | null = null;
   private avoidAreaCb: ((options: window.AvoidAreaOptions) => void) | null = null;
   private keyboardHeightCb: ((heightPx: number) => void) | null = null;
@@ -29,10 +33,58 @@ export default class EntryAbility extends UIAbility {
     // 注入UIAbility上下文供会话持久化使用
     LoginSession.uiContext = this.context;
     this.handleWidgetWant(want);
+    this.handleSsoWantColdStart(want);
   }
 
   onNewWant(want: Want, _launchParam: AbilityConstant.LaunchParam): void {
     this.handleWidgetWant(want);
+    const ssoUri: string = this.extractSsoUri(want);
+    if (ssoUri !== '') {
+      this.handleSsoWantHotStart(ssoUri);
+    }
+  }
+
+  /** 提取 sdgy://mobile.campus.sso 深链；scheme/host 不匹配或仅有前缀粘连时返回空串 */
+  private extractSsoUri(want: Want): string {
+    const raw: string | undefined = want.uri;
+    if (typeof raw !== 'string') {
+      return '';
+    }
+    const uri: string = raw.trim();
+    if (!uri.startsWith(SSO_URI_PREFIX)) {
+      return '';
+    }
+    const rest: string = uri.substring(SSO_URI_PREFIX.length);
+    if (rest !== '' && rest.charAt(0) !== '?' && rest.charAt(0) !== '/' && rest.charAt(0) !== '#') {
+      return '';
+    }
+    return uri;
+  }
+
+  /** 冷启动：暂存深链，由 CampusFirstPage 在登录态分流前优先 replaceUrl 到 SsoLoginPage */
+  private handleSsoWantColdStart(want: Want): void {
+    const ssoUri: string = this.extractSsoUri(want);
+    if (ssoUri !== '') {
+      AppStorage.setOrCreate<string>(PENDING_SSO_URI_KEY, ssoUri);
+    }
+  }
+
+  /**
+   * 热启动：内容已就绪时直接 push SsoLoginPage（params: { uri }）；未就绪则写入待处理键，
+   * 由 CampusFirstPage 启动分流消费。SDK UIAbility 无 onWant 生命周期，统一在 onNewWant 处理。
+   */
+  private handleSsoWantHotStart(uri: string): void {
+    if (!this.contentLoaded || this.mainUIContext === null) {
+      AppStorage.setOrCreate<string>(PENDING_SSO_URI_KEY, uri);
+      return;
+    }
+    AppStorage.setOrCreate<string>(PENDING_SSO_URI_KEY, '');
+    this.mainUIContext.getRouter().pushUrl({
+      url: 'pages/SsoLoginPage',
+      params: { uri: uri }
+    }).catch((error: BusinessError) => {
+      hilog.error(DOMAIN, 'testTag', 'SSO deep link route failed: %{public}s', error.message);
+    });
   }
 
   /** 接收桌面服务卡片 postCardAction 路由参数 */
@@ -156,6 +208,7 @@ export default class EntryAbility extends UIAbility {
         hilog.error(DOMAIN, 'testTag', 'Failed to load the content. Cause: %{public}s', JSON.stringify(err));
         return;
       }
+      this.contentLoaded = true;
       hilog.info(DOMAIN, 'testTag', 'Succeeded in loading the content.');
       PerformanceSchedulerHelper.reportSceneEnd(FAST_SCENE_APP_LAUNCH, FAST_DURATION_SHORT);
       HoldingHandHelper.subscribeHoldingHandChanged();
@@ -182,6 +235,7 @@ export default class EntryAbility extends UIAbility {
   onWindowStageDestroy(): void {
     // Main window is destroyed, release UI related resources
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onWindowStageDestroy');
+    this.contentLoaded = false;
     if (this.mainWindow !== null) {
       try {
         if (this.windowSizeCb !== null) {

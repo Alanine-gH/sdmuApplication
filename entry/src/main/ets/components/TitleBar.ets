@@ -1,6 +1,5 @@
 import { router } from '@kit.ArkUI';
 import { BreakpointSystem } from '../common/BreakpointSystem';
-import { ImmersiveLightHelper } from '../common/ImmersiveLightHelper';
 
 /**
  * 通用标题栏 — 1:1 复刻 toolbar_normal.xml
@@ -51,7 +50,6 @@ export struct TitleBar {
             .textAlign(TextAlign.Center)
             .margin({ left: 15 })
             .borderRadius(17)
-            .systemMaterial(ImmersiveLightHelper.pillMaterial())
             .clickEffect({ level: ClickEffectLevel.LIGHT, scale: 0.94 })
             .hoverEffect(HoverEffect.Highlight)
             .onClick(() => {
@@ -110,7 +108,6 @@ export struct TitleBar {
               .padding({ left: 10, right: 10, top: 5, bottom: 5 })
               .borderRadius(14)
               .margin({ right: 12 })
-              .systemMaterial(ImmersiveLightHelper.pillMaterial())
               .clickEffect({ level: ClickEffectLevel.LIGHT, scale: 0.95 })
               .hoverEffect(HoverEffect.Highlight)
               .onClick(() => {
@@ -149,5 +146,4 @@ export struct TitleBar {
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP])
   }
 }
-
 

@@ -7,6 +7,7 @@ import { TitleBar } from '../components/TitleBar';
 import { AiHelper } from '../common/AiHelper';
 import { BreakpointSystem } from '../common/BreakpointSystem';
 import { AdaptiveLayoutHelper } from '../common/AdaptiveLayoutHelper';
+import { ImmersiveLightHelper } from '../common/ImmersiveLightHelper';
 import { VisionEnhancementHelper } from '../common/VisionEnhancementHelper';
 import {
   DocumentScanner,
@@ -315,7 +316,8 @@ struct ReceiptAssistPage {
       height: SheetSize.LARGE,
       preferType: AdaptiveLayoutHelper.getSheetPreferType(this.currentBreakpoint, this.isCompactHeight),
       showClose: true,
-      title: { title: 'AI 票据文档扫描' }
+      title: { title: 'AI 票据文档扫描' },
+      systemMaterial: ImmersiveLightHelper.sheetMaterial()
     })
   }
 }

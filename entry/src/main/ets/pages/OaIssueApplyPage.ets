@@ -4,6 +4,7 @@ import { util } from '@kit.ArkTS';
 import { TitleBar } from '../components/TitleBar';
 import { BreakpointSystem } from '../common/BreakpointSystem';
 import { AdaptiveLayoutHelper } from '../common/AdaptiveLayoutHelper';
+import { ImmersiveLightHelper } from '../common/ImmersiveLightHelper';
 import { ApiService } from '../network/ApiService';
 import { ApiResponse } from '../model/ResponseModel';
 import { OaSubDeptUser } from '../model/OaTodoModel';
@@ -375,7 +376,8 @@ struct OaIssueApplyPage {
       preferType: AdaptiveLayoutHelper.getSheetPreferType(this.currentBreakpoint, this.isCompactHeight),
       dragBar: false,
       showClose: false,
-      backgroundColor: $r('app.color.ybg_white')
+      backgroundColor: $r('app.color.ybg_white'),
+      systemMaterial: ImmersiveLightHelper.sheetMaterial()
     } as SheetOptions)
   }
 

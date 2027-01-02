@@ -8,7 +8,6 @@ import { ApiResponse } from '../model/ResponseModel';
 import { UserInfo } from '../model/UserModel';
 import { PreferencesUtil } from '../data/PreferencesUtil';
 import { Constants } from '../data/Constants';
-import { ImmersiveLightHelper } from '../common/ImmersiveLightHelper';
 import { PrivacyWindowHelper } from '../common/PrivacyWindowHelper';
 import { BreakpointSystem } from '../common/BreakpointSystem';
 
@@ -305,7 +304,7 @@ struct PhoneLoginPage {
               .width('100%')
               .padding({ left: 24 })
 
-              // 获取验证码：深红胶囊（同 LoginPage 登录按钮样式，双层衬底防 SMOOTH 档位白底白字）
+              // 获取验证码：深红胶囊（纯色红底白字基线，普通组件不挂载官方不生效的 systemMaterial）
               Row() {
                 Stack({ alignContent: Alignment.Center }) {
                   Text(this.sending ? '发送中...' : '获取验证码')
@@ -316,7 +315,6 @@ struct PhoneLoginPage {
                     .textAlign(TextAlign.Center)
                     .backgroundColor($r('app.color.mobile_campus_primary_color'))
                     .borderRadius(23)
-                    .systemMaterial(ImmersiveLightHelper.primaryButtonMaterial())
                 }
                 .width('100%')
                 .height(46)

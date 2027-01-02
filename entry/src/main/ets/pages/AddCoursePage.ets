@@ -5,6 +5,7 @@ import { ApiResponse } from '../model/ResponseModel';
 import { ScheduleTermParams, CourseSectionsEntry, parseYmdMs, apkTotalWeeks } from '../model/CourseModel';
 import { BreakpointSystem } from '../common/BreakpointSystem';
 import { AdaptiveLayoutHelper } from '../common/AdaptiveLayoutHelper';
+import { ImmersiveLightHelper } from '../common/ImmersiveLightHelper';
 
 /**
  * 自定义课程添加页 — 1:1 复刻 schedule/view/AddCourseActivity.java
@@ -138,6 +139,7 @@ struct AddCoursePage {
       message: '是否取消自定义课程？',
       autoCancel: true,
       alignment: DialogAlignment.Center,
+      systemMaterial: ImmersiveLightHelper.dialogMaterial(),
       primaryButton: {
         value: '确定',
         action: () => {
