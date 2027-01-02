@@ -21,15 +21,15 @@ export class GithubReleaseInfo {
 
 /**
  * 检查更新数据层 — 更新源 GitHub Releases。
- * 【单点配置】仓库改名/迁移只改 GITHUB_OWNER / GITHUB_REPO 两行；Hokit 账号
- * 2027-01-02 查询时 public_repos=0，建仓并发布首个 Release 后本功能生效。
+ * 【单点配置】仓库改名/迁移只改 GITHUB_OWNER / GITHUB_REPO 两行；当前仓库
+ * Alanine-gH/sdmuApplication（2027-01-02 修正：原 Hokit 占位 404，实际远端为 Alanine-gH）。
  * 【请求】GET api.github.com/.../releases/latest（GitHub API 强制要求 User-Agent 头）。
  * 【降级】非 200（含 404 仓库未建/未发 Release、403 限流）与网络异常统一 available=false，
  *  UI 层按"暂未获取到更新信息"如实提示。
- * 【对比】tag_name（v3.4.0）与本地 versionName（3.3.0）去 v 前缀后逐段数值比较。
+ * 【对比】tag_name（v3.4.0）与本地 versionName（3.4.0）去 v 前缀后逐段数值比较。
  */
 export class UpdateChecker {
-  private static readonly GITHUB_OWNER: string = 'Hokit';
+  private static readonly GITHUB_OWNER: string = 'Alanine-gH';
   private static readonly GITHUB_REPO: string = 'sdmuApplication';
   private static readonly API_URL: string = 'https://api.github.com/repos/'
     + UpdateChecker.GITHUB_OWNER + '/' + UpdateChecker.GITHUB_REPO + '/releases/latest';
