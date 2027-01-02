@@ -220,6 +220,7 @@
     "pages/UserSelectorPage",
     "pages/StudentSearchPage",
     "pages/TodoDetailPage",
-    "pages/FeedbackDetailPage"
+    "pages/FeedbackDetailPage",
+    "pages/ScheduleOADetailPage"
   ]
 }
