@@ -8,6 +8,7 @@ import { Constants } from '../data/Constants';
 import { WMHTab } from '../components/WMHTab';
 import { ICampusTab } from '../components/ICampusTab';
 import { IOfficeTab } from '../components/IOfficeTab';
+import { ZhyContent } from './ZhyCenterPage';
 import { MineTab } from '../components/MineTab';
 import { BreakpointSystem } from '../common/BreakpointSystem';
 import { ImmersiveLightHelper } from '../common/ImmersiveLightHelper';
@@ -606,6 +607,11 @@ struct ReportTab {
         } else {
           this.subTabLabelUnselected('I办公', 2)
         }
+        if (this.subTabIndex === 3) {
+          this.subTabLabel('智慧校园', 3)
+        } else {
+          this.subTabLabelUnselected('智慧校园', 3)
+        }
       }
       .width('100%')
       .height(this.isCompactHeight ? 36 : 44)
@@ -620,8 +626,13 @@ struct ReportTab {
         ICampusTab()
           .width('100%')
           .layoutWeight(1)
-      } else {
+      } else if (this.subTabIndex === 2) {
         IOfficeTab()
+          .width('100%')
+          .layoutWeight(1)
+      } else {
+        // MainFragmentV3 L534-L545：主页服务端 Tab "4" → ZHYFragment（getCreditCloud 中心/四宫格）
+        ZhyContent()
           .width('100%')
           .layoutWeight(1)
       }
@@ -832,4 +843,3 @@ struct Index {
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
   }
 }
-
