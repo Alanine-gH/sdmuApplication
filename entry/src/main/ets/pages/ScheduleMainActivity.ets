@@ -26,9 +26,10 @@ import { AdaptiveLayoutHelper } from '../common/AdaptiveLayoutHelper';
  *   （会议=蓝 meeting icon/课表=橙 class icon/日程=黄 schedule icon，按 task_type setTextStyle 1:1）+
  *   时间行/地点行 15fp#5d5d5d（e.a.j 课程式/e.a.k 其余式时间格式）+ arrow_right + state 右下角
  *   （MY_MEETING && is_current_user_plan=="1" → my 图标）
- * 【点击】a 类分流：mymeeting→MeetingDetailPage{xlh,TASK_TYPE}；customSchedule→ScheduleAddPage{schedule_id}
- *   （编辑 1460）；course/customCourse→CourseDetailPage{xlh}；weekPlan→MeetingWeekPlanPage{xlh,is_join}；
- *   oa_* 与默认→/schedule/oa_detail=ScheduleOADetailActivity（HAP 无对应页，无跳转保真）
+ * 【点击】a 类分流（源码 ScheduleListNewFragment.a 行 38-68）：mymeeting→MeetingDetailPage{xlh,TASK_TYPE}；
+ *   customSchedule→ScheduleAddPage{schedule_id}（编辑 1460）；course/customCourse→CourseDetailPage{xlh}；
+ *   weekPlan→MeetingWeekPlanPage{xlh,is_join}；oa_mymeeting/oa_customSchedule/oa_weekPlan 与默认（else）
+ *   → /schedule/oa_detail=ScheduleOADetailActivity → ScheduleOADetailPage{xlh}（bundle "xlh"=item.xlh）
  * 【菜单】f3 PopupMenu：添加课程(/message/addcourse→AddCoursePage)/添加日程(/message/addschedule→
  *   ScheduleAddPage)/创建会议(/meeting/create=AddMeetingActivity→MeetingAddPage 占位)；meeting 项按
  *   canCreateMeeting(y 入参默认 true)；HJJGC 才隐藏 course（SDMU 显示）
@@ -323,7 +324,10 @@ struct ScheduleMainActivity {
         params: { 'xlh': bean.xlh, 'is_join': String(bean.is_join) } as Record<string, string> });
       return;
     }
-    // oa_* 与默认 → /schedule/oa_detail = ScheduleOADetailActivity（HAP 无对应页，无跳转保真）
+    // 源码 ScheduleListNewFragment.a 行 57-67：OA_MY_MEETING/OA_CUSTOM_SCHEDULE/OA_WEEK_PLAN 以及 else
+    // 均取 item.xlh 放入 bundle "xlh" → /schedule/oa_detail；ScheduleOADetailActivity.y 行 255-265 读取 xlh
+    router.pushUrl({ url: 'pages/ScheduleOADetailPage',
+      params: { 'xlh': bean.xlh } as Record<string, string> });
   }
 
   /** 源码 setTextStyle：type 胶囊文案/色/图标 */
