@@ -20,7 +20,7 @@ interface ReportEntry {
 struct StudentReportHomePage {
   @State reportEntries: ReportEntry[] = [
     new ReportEntryItem('学业报告', '查看学业成绩与绩点分析', '#3267B1', 'pages/StudyReportDetailPage'),
-    new ReportEntryItem('早餐打卡', '个人打卡记录与全校排名', '#57C06B', 'pages/BreakfastPersonalPage'),
+    new ReportEntryItem('早餐打卡', '个人打卡记录与全校排名', '#57C06B', 'pages/BreakfastReportPage'),
     new ReportEntryItem('一卡通消费', '校园卡消费流水统计', '#FF8900', 'pages/CardConsumeReportPage'),
     new ReportEntryItem('图书借阅', '图书馆借阅历史统计', '#1B68B7', 'pages/BookBorrowReportPage'),
     new ReportEntryItem('绩点排行', '全校绩点排行榜单', '#18B4ED', 'pages/GradeRankPage')
@@ -113,4 +113,3 @@ class ReportEntryItem implements ReportEntry {
     this.pagePath = pagePath;
   }
 }
-
