@@ -11,6 +11,7 @@ import { LoginSession } from '../network/LoginSession';
 import { Constants } from '../data/Constants';
 import { ApiService } from '../network/ApiService';
 import { UrlSecurityHelper } from '../common/UrlSecurityHelper';
+import { WebBridgeHost, WebViewJsInterfaceBridge } from '../common/WebJsBridgeHelper';
 
 /**
  * 通用 WebView 页 — 源码级翻译（module/app/view/WebViewActivity.java + 旧版
@@ -61,6 +62,32 @@ struct WebViewPage {
   private headers: HttpHeader[] = [];
   private controller: webview.WebviewController = new webview.WebviewController();
   private downloadTask: request.agent.Task | null = null;
+  /** [task-25] 源码 webviewImpl/WebViewActivity:278-301 addJavascriptInterface(CommonJsInteraction
+   *  匿名子类, "ybginterface")（clearHistory 重载→B2() 重载；其余继承 CommonJsInteraction 全集，
+   *  social/WebViewActivity:171 注册同款基类桥）。方法行为见 common/WebJsBridgeHelper.ets。 */
+  private jsBridge: WebViewJsInterfaceBridge = new WebViewJsInterfaceBridge({
+    log: (msg: string): void => {
+      ApiService.logError('WebViewPage bridge: ' + msg);
+    },
+    toast: (msg: string): void => {
+      promptAction.showToast({ message: msg });
+    },
+    goBack: (): void => {
+      router.back();
+    },
+    loadJs: (js: string): void => {
+      this.runBridgeJs(js);
+    },
+    currentUrl: (): string => {
+      return this.currentWebUrl();
+    },
+    reloadWithAuth: (): void => {
+      this.reloadWithAuth();
+    },
+    appContext: (): common.UIAbilityContext | undefined => {
+      return this.getUIContext().getHostContext() as common.UIAbilityContext | undefined;
+    }
+  } as WebBridgeHost);
 
   aboutToAppear(): void {
     const params: Record<string, Object> | undefined = router.getParams() as Record<string, Object> | undefined;
@@ -261,6 +288,43 @@ struct WebViewPage {
     }
   }
 
+  /** [task-25] 桥回调执行：源码 mWebView.loadUrl("javascript:...") → HAP runJavaScript 等价 */
+  private runBridgeJs(js: string): void {
+    const code: string = js.startsWith('javascript:') ? js.substring(11) : js;
+    try {
+      this.controller.runJavaScript(code).catch((error: BusinessError) => {
+        ApiService.logError('WebViewPage bridge js fail: ' + error.message);
+      });
+    } catch (error) {
+      const be = error as BusinessError;
+      ApiService.logError('WebViewPage bridge js throw: ' + be.message);
+    }
+  }
+
+  /** [task-25] 桥宿主读取当前网页 URL（源码 mWebView.getUrl()/getOriginalUrl() 等价） */
+  private currentWebUrl(): string {
+    try {
+      return this.controller.getUrl();
+    } catch (error) {
+      const be = error as BusinessError;
+      ApiService.logError('WebViewPage getUrl fail: ' + be.message);
+      return '';
+    }
+  }
+
+  /** [task-25] 源码 WebViewActivity$2$a clearHistory(:296-300) → B2()(:167-181)：原 URL 带免登头重载 */
+  private reloadWithAuth(): void {
+    if (this.targetUrl === '' || this.verifyBlocked) {
+      return;
+    }
+    try {
+      this.controller.loadUrl(this.targetUrl, this.headers);
+    } catch (error) {
+      const be = error as BusinessError;
+      ApiService.logError('WebViewPage reload fail: ' + be.message);
+    }
+  }
+
   build() {
     Column() {
       TitleBar({
@@ -294,6 +358,15 @@ struct WebViewPage {
               .domStorageAccess(true)
               .zoomAccess(this.isZoom)
               .fileAccess(false)
+              .javaScriptProxy({
+                // [task-25] 源码 webviewImpl/WebViewActivity:278-301 addJavascriptInterface(..., "ybginterface")
+                object: this.jsBridge,
+                name: 'ybginterface',
+                methodList: ['clearHistory', 'exitActivity', 'h5Scan', 'jumpToAppsMoudle',
+                  'jumpToLightAppsMoudle', 'jumpToLightH5AppsMoudle', 'mobileCampusLogin',
+                  'nativeImgOpean', 'onShareSuccess'],
+                controller: this.controller
+              })
               .onControllerAttached(() => {
                 if (this.targetUrl !== '' && !this.verifyBlocked) {
                   this.controller.loadUrl(this.targetUrl, this.headers);

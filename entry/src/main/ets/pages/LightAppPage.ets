@@ -1,11 +1,14 @@
-import { router } from '@kit.ArkUI';
+import { router, promptAction } from '@kit.ArkUI';
 import { webview } from '@kit.ArkWeb';
 import { hilog } from '@kit.PerformanceAnalysisKit';
+import { common } from '@kit.AbilityKit';
+import { BusinessError } from '@kit.BasicServicesKit';
 import { BreakpointSystem } from '../common/BreakpointSystem';
 import { LoginSession } from '../network/LoginSession';
 import { HttpClient } from '../network/HttpClient';
 import { Constants } from '../data/Constants';
 import { UrlSecurityHelper } from '../common/UrlSecurityHelper';
+import { WebBridgeHost, YbgInterfaceBridge, YbgLightAppBridge, DownloadFileBridge } from '../common/WebJsBridgeHelper';
 
 /**
  * 轻应用页 — 1:1 翻译原 APK LightActivity.java(1080行)/X5LightActivity.java 的加载公式：
@@ -69,6 +72,36 @@ struct LightAppPage {
   //   loadOnly='1' → w=true 分支（L1552-1555：无头 loadUrl(url)）。QrCodeScanPage 分流 a.k/a.m 场景。
   private h5: string = '';
   private loadOnly: string = '';
+  // [task-25] H5 JS 桥（源码注册点）：LightActivity:785/X5LightActivity:1982 "ybgLightApp"
+  //   （LightActivity$3 / X5LightActivity$13 extends LocateJs/X5LocateJsInteration）；
+  //   LightActivity:926/X5LightActivity:2212 "ybginterface"（CampusJs/X5CampusJsInteraction）；
+  //   X5LightActivity:2217 "downloadFile"（DownloadFileJsInteraction）。行为见 common/WebJsBridgeHelper.ets。
+  private bridgeHost: WebBridgeHost = {
+    log: (msg: string): void => {
+      this.diag('bridge ' + msg);
+    },
+    toast: (msg: string): void => {
+      promptAction.showToast({ message: msg });
+    },
+    goBack: (): void => {
+      router.back();
+    },
+    loadJs: (js: string): void => {
+      this.runBridgeJs(js);
+    },
+    currentUrl: (): string => {
+      return this.currentWebUrl();
+    },
+    reloadWithAuth: (): void => {
+      // 源码 clearHistory：LightActivity/X5LightActivity 链路未重载（基类空实现）→ 空语义
+    },
+    appContext: (): common.UIAbilityContext | undefined => {
+      return this.getUIContext().getHostContext() as common.UIAbilityContext | undefined;
+    }
+  } as WebBridgeHost;
+  private ybgBridge: YbgInterfaceBridge = new YbgInterfaceBridge(this.bridgeHost);
+  private lightAppBridge: YbgLightAppBridge = new YbgLightAppBridge(this.bridgeHost);
+  private downloadBridge: DownloadFileBridge = new DownloadFileBridge(this.bridgeHost);
 
   /** [W6 light-diag] 诊断日志：hilog tag 'SDMU'，前缀 'LightDiag'（onLoadIntercept/页面生命周期/console 全链路） */
   private getWebMaxWidth(): number | string {
@@ -220,6 +253,32 @@ struct LightAppPage {
     return list;
   }
 
+  // ===== [task-25] JS 桥宿主能力 =====
+
+  /** 桥回调执行：源码 mWebView.loadUrl("javascript:...") → HAP runJavaScript 等价 */
+  private runBridgeJs(js: string): void {
+    const code: string = js.startsWith('javascript:') ? js.substring(11) : js;
+    try {
+      this.webController.runJavaScript(code).catch((error: BusinessError) => {
+        this.diag('bridge js fail: ' + error.message);
+      });
+    } catch (error) {
+      const be = error as BusinessError;
+      this.diag('bridge js throw: ' + be.message);
+    }
+  }
+
+  /** 桥宿主读取当前网页 URL（源码 mWebView.getUrl()/getOriginalUrl() 等价） */
+  private currentWebUrl(): string {
+    try {
+      return this.webController.getUrl();
+    } catch (error) {
+      const be = error as BusinessError;
+      this.diag('getUrl fail: ' + be.message);
+      return '';
+    }
+  }
+
   build() {
     Column() {
       Column() {
@@ -316,6 +375,37 @@ struct LightAppPage {
               .zoomAccess(true)
               .mixedMode(MixedMode.All)
               .cacheMode(CacheMode.Default)
+              .javaScriptProxy({
+                // [task-25] 源码 LightActivity:926/X5LightActivity:2212 addJavascriptInterface(
+                //   CampusJsInteraction/X5CampusJsInteraction, "ybginterface")
+                object: this.ybgBridge,
+                name: 'ybginterface',
+                methodList: ['clearHistory', 'exitActivity', 'h5Scan', 'huaweiScan',
+                  'jumpToAppsMoudle', 'jumpToLightAppsMoudle', 'jumpToLightH5AppsMoudle',
+                  'mobileCampusLogin', 'nativeImgOpean', 'onShareSuccess', 'jumpToWeChatApp',
+                  'openBluetooth', 'openPictureChooser', 'saveBase64FromBlobData'],
+                controller: this.webController
+              })
+              .javaScriptProxy({
+                // [task-25] 源码 LightActivity:785/X5LightActivity:1982 addJavascriptInterface(
+                //   LightActivity$3/X5LightActivity$13 extends LocateJs/X5LocateJsInteration, "ybgLightApp")
+                object: this.lightAppBridge,
+                name: 'ybgLightApp',
+                methodList: ['JsUpdateBadgeNum', 'clickOnAndroid', 'clickOnAndroidSystem',
+                  'closeWindow', 'commitShare', 'getAppName', 'getSchoolName', 'getUpdateTime',
+                  'getValidTime', 'getWifiInfo', 'onFullScreenChange', 'openBrowser', 'record',
+                  'recordEnd', 'recordStart', 'refreshHomepage', 'selectFile', 'selectPicture',
+                  'selectVideo', 'signInSuccess', 'startRecognize', 'stopRecognize'],
+                controller: this.webController
+              })
+              .javaScriptProxy({
+                // [task-25] 源码 X5LightActivity:2217 addJavascriptInterface(
+                //   DownloadFileJsInteraction, "downloadFile")
+                object: this.downloadBridge,
+                name: 'downloadFile',
+                methodList: ['downloadFile'],
+                controller: this.webController
+              })
               .onControllerAttached(() => {
                 this.webAttached = true;
                 // 源码 loadUrl(url, map)：认证头注入
