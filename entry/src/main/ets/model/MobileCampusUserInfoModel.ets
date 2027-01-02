@@ -21,6 +21,18 @@ export class MobileCampusUserInfo {
   avatar: string = '';
   sex: string = '';
   schoolName: string = '';
+  // [task-19 P2] 源码 MobileCampusUserInfo.java 教师/档案字段（PersonalDetailNewActivity.c3 使用；
+  // idePhoto 仅旧版 PersonalDetailActivity 使用，新版不展示）。仅追加，不改既有字段/方法。
+  parentDepartment: string = '';
+  position: string = '';
+  mobileShortNo: string = '';
+  birthDate: string = '';
+  nation: string = '';
+  maxDegree: string = '';
+  workDate: string = '';
+  sourceDate: string = '';
+  idePhoto: string = '';
+  businessAddress: string = '';
 
   /** 从服务器解密 JSON 记录填充（仅拷贝已知字段，未知名忽略） */
   static fromRecord(rec: Record<string, Object>): MobileCampusUserInfo {
@@ -45,6 +57,16 @@ export class MobileCampusUserInfo {
     u.avatar = pick('avatar');
     u.sex = pick('sex');
     u.schoolName = pick('schoolName');
+    u.parentDepartment = pick('parentDepartment');
+    u.position = pick('position');
+    u.mobileShortNo = pick('mobileShortNo');
+    u.birthDate = pick('birthDate');
+    u.nation = pick('nation');
+    u.maxDegree = pick('maxDegree');
+    u.workDate = pick('workDate');
+    u.sourceDate = pick('sourceDate');
+    u.idePhoto = pick('idePhoto');
+    u.businessAddress = pick('businessAddress');
     return u;
   }
 }
