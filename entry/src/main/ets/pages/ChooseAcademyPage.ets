@@ -25,8 +25,8 @@ import { PreferencesUtil } from '../data/PreferencesUtil';
  *      l.d() searchSchedule → data=纯文本 hint → "请输入"+hint（实测 '课程名称,老师,教室'）+
  *      持久化 supportSearchCourseKeyType
  *   4. 搜索：afterTextChanged 空 → U2() 重置全量；IME actionSearch → setSearchKey(true) →
- *      T2()：跳 timetable AddCourseActivity（审核课程列表，映射表标注范围外未翻译）——HAP 保留
- *      源码状态语义，路由待该页落地补全
+ *      T2()：跳 timetable AddCourseActivity（审核课程列表）→ HAP pages/AuditCourseListPage
+ *      （传 xydm/xymc 空串、searchKey、isCustomSearchKey=true、from_search=true、time=0）
  *   5. 气泡点击 → ChooseCourseActivity{academy}（HAP ChooseCoursePage 带 xydm/xymc）
  *   6. 空态 Page.EMPTY（no_report 图 + R.string.empty 空文案）；错误 Page.ERROR（empty_error 图）
  */
@@ -153,11 +153,24 @@ struct ChooseAcademyPage {
     }
   }
 
-  /** IME actionSearch（c 类）：setSearchKey(true) → T2() 跳审核课程列表（范围外页，路由待补） */
+  /** IME actionSearch（c 类 L72-83）：setSearchKey(输入)+setIsCustomSearchKey(true) → T2(true) */
   private submitSearch(): void {
-    // 源码 T2(true)：new Intent(AddCourseActivity) + putExtra academy=new AcademyEntity()/
-    // courseFilter/from_search=true —— timetable AddCourseActivity（searchCollegeCourses 列表）
-    // 未翻译（映射表范围外），HAP 此处保留源码状态语义，不产生编造跳转。
+    // 源码 T2(true) L97-103：Intent(AddCourseActivity){academy=new AcademyEntity()（空：xydm/xymc 均 null→""）,
+    // courseFilter=this.s（searchKey=输入文本, isCustomSearchKey=true, time=0）, from_search=true}
+    // → HAP timetable 审核课程列表页 pages/AuditCourseListPage（标题"搜索结果"）。
+    router.pushUrl({
+      url: 'pages/AuditCourseListPage',
+      params: {
+        'xydm': '',
+        'xymc': '',
+        'from_search': true,
+        'searchKey': this.searchKey,
+        'isCustomSearchKey': true,
+        'time': 0,
+        'zydm': '',
+        'nj': ''
+      }
+    });
   }
 
   /**

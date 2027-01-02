@@ -28,9 +28,10 @@ import { AdaptiveLayoutHelper } from '../common/AdaptiveLayoutHelper';
  *      x=1 重载+回顶；弹窗打开时 toolbar 文案 sure_normal"确认"（a.onClick gVar.m），关闭还原"筛选"
  *   4. 下拉刷新 x=1 重拉；上拉 x++ 追加；空列表页=Page.EMPTY，翻页无数据 toast"没有数据了"；
  *      失败 E：x>1 回退一页，列表空→Page.ERROR，否则 toast message||network_or_service_error
- *   5. 搜索 IME actionSearch（c 类）→ setSearchKey(true)+e3(true)；列表项点击（d 类）→
- *      setSearchKey(kcmc)+e3(false) —— 二者均跳 timetable AddCourseActivity（审核课程列表，
- *      映射表标注范围外未翻译）：HAP 保留源码状态语义，路由待该页落地补全
+ *   5. 搜索 IME actionSearch（c 类 L111-127）→ setSearchKey(输入)+setIsCustomSearchKey(true)+e3(true)；
+ *      列表项点击（d 类 L129-143）→ setSearchKey(kcmc)+setIsCustomSearchKey(false)+e3(false)
+ *      —— 二者均跳 timetable AddCourseActivity（审核课程列表）→ HAP pages/AuditCourseListPage：
+ *      e3(true) 标题"搜索结果"（from_search=true）；e3(false) 标题=学院名 xymc（from_search=false）
  *   6. f2() onResume 重拉：HAP 由 aboutToAppear 统一拉取（等价数据行为，避免双请求闪烁）
  */
 const PAGE_SIZE: number = 20;
@@ -244,21 +245,46 @@ struct ChooseCoursePage {
     this.refreshList();
   }
 
-  /** 搜索 IME actionSearch（c 类）：setSearchKey(true) → e3(true) 跳审核课程列表（范围外） */
+  /** 搜索 IME actionSearch（c 类 L115-127）：setSearchKey(输入)+setIsCustomSearchKey(true) → e3(true) */
   private submitSearch(): void {
-    // 源码 e3(true)：Intent(AddCourseActivity){academy,courseFilter(searchKey/isCustomSearchKey),
-    // from_search=true} —— timetable AddCourseActivity（searchCollegeCourses 列表）未翻译，
-    // HAP 保留源码状态语义，路由待该页落地补全。
+    // 源码 e3(true) L152-158：Intent(AddCourseActivity){academy=this.l（当前学院 xydm/xymc）,
+    // courseFilter=this.y（searchKey=输入文本, isCustomSearchKey=true；major/grade→zydm/nj）,
+    // from_search=true} → HAP pages/AuditCourseListPage（标题 T1："搜索结果"）。
+    router.pushUrl({
+      url: 'pages/AuditCourseListPage',
+      params: {
+        'xydm': this.xydm,
+        'xymc': this.listTitle,
+        'from_search': true,
+        'searchKey': this.searchKey,
+        'isCustomSearchKey': true,
+        'time': 0,
+        'zydm': this.appliedZydm,
+        'nj': this.appliedNj
+      }
+    });
   }
 
-  /** 列表项点击（d 类）：setSearchKey(kcmc,false) → e3(false) 跳审核课程列表（范围外） */
+  /** 列表项点击（d 类 L129-143）：setSearchKey(kcmc)+setIsCustomSearchKey(false) → e3(false) */
   private onRowClick(index: number): void {
-    // 源码 e3(false)：Intent(AddCourseActivity){courseFilter.searchKey=kcmc} —— timetable
-    // AddCourseActivity（searchCollegeCourses 列表）未翻译（映射表范围外），HAP 保留源码
-    // 状态语义，路由待该页落地补全。
     if (index < 0 || index >= this.rows.length) {
       return;
     }
+    // 源码 e3(false)：Intent(AddCourseActivity){academy=this.l, courseFilter=this.y（searchKey=kcmc,
+    // isCustomSearchKey=false）, from_search=false} → HAP pages/AuditCourseListPage（标题=学院名 xymc）。
+    router.pushUrl({
+      url: 'pages/AuditCourseListPage',
+      params: {
+        'xydm': this.xydm,
+        'xymc': this.listTitle,
+        'from_search': false,
+        'searchKey': this.rows[index].kcmc,
+        'isCustomSearchKey': false,
+        'time': 0,
+        'zydm': this.appliedZydm,
+        'nj': this.appliedNj
+      }
+    });
   }
 
   // ===== UI =====
