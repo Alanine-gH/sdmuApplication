@@ -122,6 +122,12 @@ static readonly USER_PLACE_PERMISSION: string = '/mobileapi_ydxy/api/userplace/f
   static readonly RANK_ONECARD_PRAISE: string = '/mobileapi_ydxy/api/rank/onecardReport/praise';
   static readonly RANK_ONECARD_CANCEL_PRAISE: string = '/mobileapi_ydxy/api/rank/onecardReport/cancelPraise';
   static readonly RANK_BREAKFAST_PERSONAL: string = '/mobileapi_ydxy/api/rank/breakfast/getPersonal';
+  // [2027-01-02 TotalRankActivity] 全校排行 WebView H5 + ybginterface JS 桥 praise/cancelPraise
+  //   BreakfastReportFactory.g("rank/breakfast/getTotalRank")；BreakfastReportModel.c.b.a：
+  //   POST rank/breakfast/praise|cancelPraise {broder,phb}（源码 c/b/a.java a()/b()）
+  static readonly RANK_BREAKFAST_TOTAL: string = '/mobileapi_ydxy/api/rank/breakfast/getTotalRank';
+  static readonly RANK_BREAKFAST_PRAISE: string = '/mobileapi_ydxy/api/rank/breakfast/praise';
+  static readonly RANK_BREAKFAST_CANCEL_PRAISE: string = '/mobileapi_ydxy/api/rank/breakfast/cancelPraise';
   // ChangeNickNameFactory（module/c/e.java a()="api" b()="user"）→ /mobileapi_ydxy/api/user/<name>；
   //   d.java V0/W0/X0/Y0：updateQq{qq}/updateWechat{wechat}/cleanQq{}/cleanWechat{}（实测全 code=0）。
   static readonly USER_UPDATE_QQ: string = '/mobileapi_ydxy/api/user/updateQq';
@@ -683,4 +689,22 @@ static readonly USER_PLACE_PERMISSION: string = '/mobileapi_ydxy/api/userplace/f
   //   考证：/reimburse/detail 映射 ProjectDetailActivity（非 V2=/new_reimburse/detail、非 AchievementListActivity）。
   //   探针：POST body HTTP200 空体 / GET data= code=0001；测试账号无项目 → 真实空态。
   static readonly PROJECT_DETAIL: string = '/mobileapi_ydxy/api/project/detail';
+
+  // ===== [oa-issue-worker] OA 议题端点（oa/issue 5 页 + oa/a/IssueModel 源码级） =====
+  // IssueFactory（oa/a/a.java）：a()="api" b()="java/todoitem" c()=mobileapi_ydxy
+  //   g(name)=d(ServerType.SCHOOL,name) → /mobileapi_ydxy/api/java/todoitem/<name>；
+  //   IssueModel（oa/a/b/a.java）所有请求统一 e.d(path, k.m(map)) = POST 加密 body（POST_CONTENT）。
+  //   全部 9 个业务动作共用 runRule 一个路径，靠 body 的 rule 键区分（Z0 推送提交无 rule 键）：
+  //     W0 列表 R_S017_B073 {PageSize:"10",PageNum}         → IssueList
+  //     V0 详情 R_S017_B074 {wf_orunid}                     → IssueDetail
+  //     b1 填报开关 R_S017_B077 {orunid,report_status}      → String
+  //     c1 显示开关 R_S017_B078 {docunid,status}            → String
+  //     T0 展开/收起 R_S017_B088 {isopen,orunid}            → ChangeState
+  //     X0 通知列表 R_S017_B087 {PageNum,PageSize}          → Notification
+  //     Y0 汇总单排队状态 R_S017_B080 {docunid,status}      → String（IssuePImpl.k）
+  //     Z0 日程推送提交 {byDep,byUser}（无 rule）           → String（IssuePImpl.l）
+  //     a1 议题申请提交 R_S017_B082 {ytid,Subject,SBDW,SBSJ,SXSJ,HBR,LXRY,SM} → String
+  //     U0 汇总单删除 R_S017_B081 {docunid}                 → String（IssuePImpl.g）
+  //   参数名 rule 键来自 com.heytap.mcssdk.constant.b.p="rule"。
+  static readonly OA_ISSUE_RUN_RULE: string = '/mobileapi_ydxy/api/java/todoitem/runRule';
 }

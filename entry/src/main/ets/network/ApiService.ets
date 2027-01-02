@@ -58,6 +58,9 @@ import { MeetingObjEntity, MeetingAttachmentEntity, MeetingExtraEntity, MeetingE
 // [W18 meeting-remain] 周程详情/会议报告/会议室选择器实体
 import { MeetingWeekDetailEntity, MeetingReportEntity, MeetingSelectorEntity } from '../model/MeetingApiModel';
 import { BusinessError } from '@kit.BasicServicesKit';
+// [oa-issue-worker] OA 议题实体（源码 oa/issue/entity/IssueList|IssueDetail|Notification|ChangeState 字段 1:1）
+import { IssueList, IssueListRow, IssueListData, IssueDetail, IssueDetailRow,
+  Notification, NotificationRow, NotificationData, ChangeState } from '../model/OaIssueModel';
 
 /**
  * bizRequest 解密后统一解析结果：code=0 成功，1000 登录失效，其余透传
@@ -2266,6 +2269,16 @@ export class ApiService {
    */
   static async gradeRankPraise(broder: string, phb: string, cancel: boolean): Promise<BizJsonResult> {
     const path: string = cancel ? Api.GRADE_RANK_CANCEL_PRAISE : Api.GRADE_RANK_PRAISE;
+    return ApiService.bizJson(path, 'POST', { 'broder': broder, 'phb': phb });
+  }
+
+  /**
+   * [2027-01-02 TotalRankActivity] 全校排行 ybginterface JS 桥：
+   * praise(broder,phb) → BreakfastReportModel.b → POST rank/breakfast/praise {broder,phb}；
+   * cancelPraise → .a → POST rank/breakfast/cancelPraise {broder,phb}（c/b/a.java a()/b()：同键 broder/phb）。
+   */
+  static async breakfastRankPraise(broder: string, phb: string, cancel: boolean): Promise<BizJsonResult> {
+    const path: string = cancel ? Api.RANK_BREAKFAST_CANCEL_PRAISE : Api.RANK_BREAKFAST_PRAISE;
     return ApiService.bizJson(path, 'POST', { 'broder': broder, 'phb': phb });
   }
 
@@ -5440,6 +5453,293 @@ export class ApiService {
     bean.XLH = ApiService.pick(rec, ['XLH']);
     return bean;
   }
+
+  // ===== [oa-issue-worker] OA 议题 5 页数据层（源码 IssueModel oa/a/b/a.java + IssuePImpl oa/a/c/a.java 1:1）=====
+  // IssueFactory：api/java/todoitem → runRule；IssueModel 全部 e.d(path,k.m(map)) POST 加密 body（POST_CONTENT）。
+  // rule 常量取自 IssueModel 各方法 map.put(b.p, "...") 原文（b.p = "rule"）。
+
+  /** W0 议题列表 */
+  private static readonly ISSUE_RULE_LIST: string = 'R_S017_B073';
+  /** V0 议题详情 */
+  private static readonly ISSUE_RULE_DETAIL: string = 'R_S017_B074';
+  /** b1 填报开关 */
+  private static readonly ISSUE_RULE_REPORT: string = 'R_S017_B077';
+  /** c1 显示开关 */
+  private static readonly ISSUE_RULE_DISPLAY: string = 'R_S017_B078';
+  /** T0 展开/收起 */
+  private static readonly ISSUE_RULE_OPEN: string = 'R_S017_B088';
+  /** X0 议题通知列表 */
+  private static readonly ISSUE_RULE_NOTIFICATION: string = 'R_S017_B087';
+  /** Y0 汇总单排队状态（IssuePImpl.k） */
+  private static readonly ISSUE_RULE_RANK: string = 'R_S017_B080';
+  /** a1 议题申请提交 */
+  private static readonly ISSUE_RULE_APPLY: string = 'R_S017_B082';
+  /** U0 汇总单删除（IssuePImpl.g） */
+  private static readonly ISSUE_RULE_DELETE: string = 'R_S017_B081';
+  /** 源码 W0/X0 map.put("PageSize", AgooConstants.ACK_REMOVE_PACKAGE)，常量实值 "10" */
+  private static readonly ISSUE_PAGE_SIZE: string = '10';
+
+  /**
+   * runRule 字符串响应还原：源码 netutil/c.h 中 T=String 时直接取解密 data 原串。
+   * bizJson 已 JSON.parse：JSON 字符串→string、true/false→boolean、0→number；对象包裹取 result/data。
+   */
+  private static oaStringOf(result: BizJsonResult): string {
+    if (typeof result.data === 'boolean') {
+      return (result.data as boolean) ? 'true' : 'false';
+    }
+    if (typeof result.data === 'string') {
+      return result.data as string;
+    }
+    if (typeof result.data === 'number') {
+      return String(result.data as number);
+    }
+    const rec: Record<string, Object> = ApiService.asRecord(result.data);
+    return ApiService.pick(rec, ['result', 'data']);
+  }
+
+  /** 源码 e.d(path,k.m(map))：POST 加密 body → Q0；code=0 成功取字符串 data */
+  private static async oaIssueAction(params: Record<string, Object>): Promise<ApiResponse<string>> {
+    const result: BizJsonResult = await ApiService.bizJson(Api.OA_ISSUE_RUN_RULE, 'POST', params);
+    if (result.code === 0) {
+      return new ApiResponse<string>(0, result.message, ApiService.oaStringOf(result));
+    }
+    return new ApiResponse<string>(result.code, result.message, '');
+  }
+
+  /** 源码 IssueModel.W0（IssueMainActivity.f1 → a.o(...).i("0")）：POST runRule
+   *  {rule:R_S017_B073, PageSize:"10", PageNum:"0"|页码} → IssueList{rows:[{data,name,type}], total} */
+  static async getOaIssueList(pageNum: string): Promise<ApiResponse<IssueList>> {
+    const empty: IssueList = new IssueList();
+    const params: Record<string, Object> = {
+      'rule': ApiService.ISSUE_RULE_LIST,
+      'PageSize': ApiService.ISSUE_PAGE_SIZE,
+      'PageNum': pageNum
+    };
+    const result: BizJsonResult = await ApiService.bizJson(Api.OA_ISSUE_RUN_RULE, 'POST', params);
+    if (result.code !== 0) {
+      return new ApiResponse<IssueList>(result.code, result.message, empty);
+    }
+    const rec: Record<string, Object> = ApiService.asRecord(result.data);
+    const list: IssueList = new IssueList();
+    list.total = ApiService.pickNumber(rec, ['total']);
+    for (const one of ApiService.extractArray(result.data)) {
+      list.rows.push(ApiService.parseOaIssueListRow(one));
+    }
+    return new ApiResponse<IssueList>(0, result.message, list);
+  }
+
+  /** IssueList.RowsBean{data,name,type} + DataBean 十字段 Gson 1:1 */
+  static parseOaIssueListRow(one: Object): IssueListRow {
+    const rec: Record<string, Object> = ApiService.asRecord(one);
+    const row: IssueListRow = new IssueListRow();
+    row.name = ApiService.pick(rec, ['name']);
+    row.type = ApiService.pick(rec, ['type']);
+    const raw: Object[] = ApiService.extractArray(rec['data'] === undefined ? new Object() : rec['data']);
+    for (const child of raw) {
+      const crec: Record<string, Object> = ApiService.asRecord(child);
+      const item: IssueListData = new IssueListData();
+      item.CXRY_SHOW = ApiService.pick(crec, ['CXRY_SHOW']);
+      item.HYDD = ApiService.pick(crec, ['HYDD']);
+      item.HYSJ = ApiService.pick(crec, ['HYSJ']);
+      item.ISOPEN = ApiService.pick(crec, ['ISOPEN']);
+      item.REPORT_STATUS = ApiService.pick(crec, ['REPORT_STATUS']);
+      item.STATUS = ApiService.pick(crec, ['STATUS']);
+      item.SUBJECT = ApiService.pick(crec, ['SUBJECT']);
+      item.WF_ORUNID = ApiService.pick(crec, ['WF_ORUNID']);
+      item.YTLX_SHOW = ApiService.pick(crec, ['YTLX_SHOW']);
+      item.ZCY = ApiService.pick(crec, ['ZCY']);
+      row.data.push(item);
+    }
+    return row;
+  }
+
+  /** 源码 IssueModel.V0（IssueDetailActivity.S2）：POST runRule {rule:R_S017_B074, wf_orunid:id} → IssueDetail */
+  static async getOaIssueDetail(wfOrunid: string): Promise<ApiResponse<IssueDetail>> {
+    const empty: IssueDetail = new IssueDetail();
+    const params: Record<string, Object> = {
+      'rule': ApiService.ISSUE_RULE_DETAIL,
+      'wf_orunid': wfOrunid
+    };
+    const result: BizJsonResult = await ApiService.bizJson(Api.OA_ISSUE_RUN_RULE, 'POST', params);
+    if (result.code !== 0) {
+      return new ApiResponse<IssueDetail>(result.code, result.message, empty);
+    }
+    const rec: Record<string, Object> = ApiService.asRecord(result.data);
+    const detail: IssueDetail = new IssueDetail();
+    detail.BZ = ApiService.pick(rec, ['BZ']);
+    detail.CXRY = ApiService.pick(rec, ['CXRY']);
+    detail.HYDD = ApiService.pick(rec, ['HYDD']);
+    detail.HYSJ = ApiService.pick(rec, ['HYSJ']);
+    detail.REPORT_STATUS = ApiService.pick(rec, ['REPORT_STATUS']);
+    detail.SPJZSJ = ApiService.pick(rec, ['SPJZSJ']);
+    detail.STATUS = ApiService.pick(rec, ['STATUS']);
+    detail.SUBJECT = ApiService.pick(rec, ['SUBJECT']);
+    detail.WF_ORUNID = ApiService.pick(rec, ['WF_ORUNID']);
+    detail.YTLX_SHOW = ApiService.pick(rec, ['YTLX_SHOW']);
+    const drec: Record<string, Object> = ApiService.asRecord(rec['data']);
+    detail.data.total = ApiService.pickNumber(drec, ['total']);
+    const rawRows: Object[] = ApiService.extractArray(drec['rows'] === undefined ? new Object() : drec['rows']);
+    for (const one of rawRows) {
+      detail.data.rows.push(ApiService.parseOaIssueDetailRow(one));
+    }
+    return new ApiResponse<IssueDetail>(0, result.message, detail);
+  }
+
+  /** IssueDetail.DataBean.RowsBean 八字段 Gson 1:1（JZQK/LXRY_SHOW/PXH/SXSJ/TCBM/WF_ORUNID/YTMC/ZT） */
+  static parseOaIssueDetailRow(one: Object): IssueDetailRow {
+    const rec: Record<string, Object> = ApiService.asRecord(one);
+    const row: IssueDetailRow = new IssueDetailRow();
+    row.JZQK = ApiService.pick(rec, ['JZQK']);
+    row.LXRY_SHOW = ApiService.pick(rec, ['LXRY_SHOW']);
+    row.PXH = ApiService.pick(rec, ['PXH']);
+    row.SXSJ = ApiService.pick(rec, ['SXSJ']);
+    row.TCBM = ApiService.pick(rec, ['TCBM']);
+    row.WF_ORUNID = ApiService.pick(rec, ['WF_ORUNID']);
+    row.YTMC = ApiService.pick(rec, ['YTMC']);
+    row.ZT = ApiService.pick(rec, ['ZT']);
+    return row;
+  }
+
+  /** 源码 IssueModel.b1（IssueDetailActivity.U2）：POST runRule {rule:R_S017_B077, orunid, report_status} → String */
+  static async updateOaIssueReportStatus(orunid: string, reportStatus: string): Promise<ApiResponse<string>> {
+    const params: Record<string, Object> = {
+      'rule': ApiService.ISSUE_RULE_REPORT,
+      'orunid': orunid,
+      'report_status': reportStatus
+    };
+    return ApiService.oaIssueAction(params);
+  }
+
+  /** 源码 IssueModel.c1（IssueDetailActivity.V2）：POST runRule {rule:R_S017_B078, docunid, status} → String */
+  static async updateOaIssueDisplayStatus(docunid: string, status: string): Promise<ApiResponse<string>> {
+    const params: Record<string, Object> = {
+      'rule': ApiService.ISSUE_RULE_DISPLAY,
+      'docunid': docunid,
+      'status': status
+    };
+    return ApiService.oaIssueAction(params);
+  }
+
+  /** 源码 IssueModel.T0（IssueMainActivity.N2）：POST runRule {rule:R_S017_B088, isopen, orunid} → ChangeState */
+  static async toggleOaIssueOpen(isopen: string, orunid: string): Promise<ApiResponse<ChangeState>> {
+    const empty: ChangeState = new ChangeState();
+    const params: Record<string, Object> = {
+      'rule': ApiService.ISSUE_RULE_OPEN,
+      'isopen': isopen,
+      'orunid': orunid
+    };
+    const result: BizJsonResult = await ApiService.bizJson(Api.OA_ISSUE_RUN_RULE, 'POST', params);
+    if (result.code !== 0) {
+      return new ApiResponse<ChangeState>(result.code, result.message, empty);
+    }
+    const state: ChangeState = new ChangeState();
+    const rec: Record<string, Object> = ApiService.asRecord(result.data);
+    const successVal: Object = rec['success'];
+    if (typeof successVal === 'boolean') {
+      // Gson String 字段接受 JSON 布尔 → "true"/"false"
+      state.success = (successVal as boolean) ? 'true' : 'false';
+    } else {
+      state.success = ApiService.pick(rec, ['success']);
+    }
+    return new ApiResponse<ChangeState>(0, result.message, state);
+  }
+
+  /** 源码 IssueModel.X0（IssueNotificationActivity.Q2）：POST runRule
+   *  {rule:R_S017_B087, PageNum:页码, PageSize:"10"} → Notification{rows:[{data,type}], total} */
+  static async getOaIssueNotifications(pageNum: string, pageSize: string): Promise<ApiResponse<Notification>> {
+    const empty: Notification = new Notification();
+    const params: Record<string, Object> = {
+      'rule': ApiService.ISSUE_RULE_NOTIFICATION,
+      'PageNum': pageNum,
+      'PageSize': pageSize
+    };
+    const result: BizJsonResult = await ApiService.bizJson(Api.OA_ISSUE_RUN_RULE, 'POST', params);
+    if (result.code !== 0) {
+      return new ApiResponse<Notification>(result.code, result.message, empty);
+    }
+    const rec: Record<string, Object> = ApiService.asRecord(result.data);
+    const list: Notification = new Notification();
+    list.total = ApiService.pickNumber(rec, ['total']);
+    for (const one of ApiService.extractArray(result.data)) {
+      list.rows.push(ApiService.parseOaIssueNotificationRow(one));
+    }
+    return new ApiResponse<Notification>(0, result.message, list);
+  }
+
+  /** Notification.RowsBean{data,type} + DataBean 十二字段 Gson 1:1 */
+  static parseOaIssueNotificationRow(one: Object): NotificationRow {
+    const rec: Record<string, Object> = ApiService.asRecord(one);
+    const row: NotificationRow = new NotificationRow();
+    row.type = ApiService.pick(rec, ['type']);
+    const raw: Object[] = ApiService.extractArray(rec['data'] === undefined ? new Object() : rec['data']);
+    for (const child of raw) {
+      const crec: Record<string, Object> = ApiService.asRecord(child);
+      const item: NotificationData = new NotificationData();
+      item.CXRY_SHOW = ApiService.pick(crec, ['CXRY_SHOW']);
+      item.HYDD = ApiService.pick(crec, ['HYDD']);
+      item.HYSJ = ApiService.pick(crec, ['HYSJ']);
+      item.ISOPEN = ApiService.pick(crec, ['ISOPEN']);
+      item.JSSJ = ApiService.pick(crec, ['JSSJ']);
+      item.LXRY = ApiService.pick(crec, ['LXRY']);
+      item.REPORT_STATUS = ApiService.pick(crec, ['REPORT_STATUS']);
+      item.STATUS = ApiService.pick(crec, ['STATUS']);
+      item.SUBJECT = ApiService.pick(crec, ['SUBJECT']);
+      item.WF_ORUNID = ApiService.pick(crec, ['WF_ORUNID']);
+      item.YTLX_SHOW = ApiService.pick(crec, ['YTLX_SHOW']);
+      item.ZCY = ApiService.pick(crec, ['ZCY']);
+      row.data.push(item);
+    }
+    return row;
+  }
+
+  /** 源码 IssueModel.Y0（IssuePImpl.k ← IssueDetailFragment.N0 排队类型选择）：POST runRule
+   *  {rule:R_S017_B080, docunid:汇总单行 WF_ORUNID, status:JZQK} → String */
+  static async updateOaIssueQueueState(docunid: string, status: string): Promise<ApiResponse<string>> {
+    const params: Record<string, Object> = {
+      'rule': ApiService.ISSUE_RULE_RANK,
+      'docunid': docunid,
+      'status': status
+    };
+    return ApiService.oaIssueAction(params);
+  }
+
+  /** 源码 IssueModel.Z0（IssuePImpl.l ← IssuePushActivity.N2 日程推送）：POST runRule
+   *  {byDep:部门代码逗号串, byUser:工号逗号串}（源码 map 无 rule 键）→ String，data=="0" 成功 */
+  static async submitOaIssuePush(byDep: string, byUser: string): Promise<ApiResponse<string>> {
+    const params: Record<string, Object> = {
+      'byDep': byDep,
+      'byUser': byUser
+    };
+    return ApiService.oaIssueAction(params);
+  }
+
+  /** 源码 IssueModel.a1（IssuePImpl.r ← IssueApplyActivity.V2 保存）：POST runRule
+   *  {rule:R_S017_B082, ytid:UUID去横线, Subject, SBDW, SBSJ, SXSJ, HBR, LXRY, SM} → String，data=="0" 成功 */
+  static async submitOaIssueApply(ytid: string, subject: string, sbdw: string, sbsj: string,
+    sxsj: string, hbr: string, lxry: string, sm: string): Promise<ApiResponse<string>> {
+    const params: Record<string, Object> = {
+      'rule': ApiService.ISSUE_RULE_APPLY,
+      'ytid': ytid,
+      'Subject': subject,
+      'SBDW': sbdw,
+      'SBSJ': sbsj,
+      'SXSJ': sxsj,
+      'HBR': hbr,
+      'LXRY': lxry,
+      'SM': sm
+    };
+    return ApiService.oaIssueAction(params);
+  }
+
+  /** 源码 IssueModel.U0（IssuePImpl.g ← IssueDetailFragment.E0 删除）：POST runRule
+   *  {rule:R_S017_B081, docunid:汇总单行 WF_ORUNID} → String */
+  static async deleteOaIssueItem(docunid: string): Promise<ApiResponse<string>> {
+    const params: Record<string, Object> = {
+      'rule': ApiService.ISSUE_RULE_DELETE,
+      'docunid': docunid
+    };
+    return ApiService.oaIssueAction(params);
+  }
 }
 
 /** buildTodoFormMap 输出（C3 bundle data+allSubmitFiles 等价） */
@@ -5519,4 +5819,3 @@ export class SchoolMapBubble {
   LAT: string = '';
   XLH: string = '';
 }
-
