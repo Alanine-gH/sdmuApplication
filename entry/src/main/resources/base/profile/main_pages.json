@@ -97,6 +97,8 @@
     "pages/CirculateReadPage",
     "pages/TodoDepartmentPage",
     "pages/SocialNewNewsPage",
+    "pages/SocialReadListPage",
+    "pages/SocialReadDetailPage",
     "pages/SocialReportPage",
     "pages/SocialMessagePage",
     "pages/MyPostPage",
@@ -131,6 +133,7 @@
     "pages/CenterDetailPage",
     "pages/MainSettingPage",
     "pages/UnifyNotificationPage",
+    "pages/UnifyTodoPage",
     "pages/QrCodeScanPage",
     "pages/QrCodeScanResultPage",
     "pages/MeetingMainActivity",
@@ -208,6 +211,10 @@
     "pages/IssueReviewPage",
     "pages/AttendancePersonalPage",
     "pages/FeedbackRecordPage",
-    "pages/StudyReportPage"
+    "pages/StudyReportPage",
+    "pages/ReimburseProgramListV2Page",
+    "pages/ReimburseReceiptListV2Page",
+    "pages/ReimburseProjectDetailV2Page",
+    "pages/FingerBindDeviceForCdjsPage"
   ]
 }

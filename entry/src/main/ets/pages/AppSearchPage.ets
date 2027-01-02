@@ -314,7 +314,8 @@ struct AppSearchPage {
       ['timetable', 'pages/SchedulePage'],
       ['score', 'pages/ScoreHistoryPage'],
       ['cjcxjsb', 'pages/ScorePage'],
-      ['mylibrary', 'pages/BookBorrowReportPage'],
+      ['mylibrary', 'pages/ReadingPage'],
+      ['libraryreport', 'pages/BookBorrowReportPage'],
       ['campusview', 'pages/SchoolSceneryPage'],
       // [W26 partial-finish] 同 Index.YYID_ROUTES 考证修正：sdgy_schoolIntro → SchoolSituationLaunch
       //   → /school/situation → SchoolSituationActivity（W25 SchoolSituationPage）
@@ -332,6 +333,8 @@ struct AppSearchPage {
       ['market', 'pages/MarketPage'],
       ['inspection', 'pages/InspectionRecordPage'],
       ['dormitorycheck', 'pages/InspectionRecordPage']
+      ,['newprojectreimbursement', 'pages/ReimburseProgramListV2Page']
+      ,['ydxyuniontodo', 'pages/UnifyTodoPage']
     ]);
   }
 

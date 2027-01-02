@@ -94,7 +94,10 @@ const YYID_ROUTES: Map<string, string> = new Map([
   // 原映射误落 ScoreMainActivity（ScorePage）。sdgy_cjcxjsb → ScoreLaunchActivity → /score/main → ScoreMainActivity。
   ['score', 'pages/ScoreHistoryPage'],
   ['cjcxjsb', 'pages/ScorePage'],
-  ['mylibrary', 'pages/BookBorrowReportPage'],
+  // [v3.6.0 脱壳复核] manifest sdgy_myLibrary → MobileCampusReadingLaunchActivity → /reading/main → ReadingPage；
+  // sdgy_libraryReport → LibraryReportActvity（BookBorrowReportPage）。原 mylibrary 误映射到借阅报表页。
+  ['mylibrary', 'pages/ReadingPage'],
+  ['libraryreport', 'pages/BookBorrowReportPage'],
   ['campusview', 'pages/SchoolSceneryPage'],
   // [W26 partial-finish] 路由考证修正：APK 无 SchoolIntroActivity——宫格 yyid=schoolIntro
   //   （manifest action sdgy_schoolIntro L448-453）→ SchoolSituationLaunchActivity（f1() g2(a.b1
@@ -115,7 +118,11 @@ const YYID_ROUTES: Map<string, string> = new Map([
   ['receipt', 'pages/ReceiptListPage'],
   ['market', 'pages/MarketPage'],
   ['inspection', 'pages/InspectionRecordPage'],
-  ['dormitorycheck', 'pages/InspectionRecordPage']
+  ['dormitorycheck', 'pages/InspectionRecordPage'],
+  // [v3.6.0] manifest action sdgy_newProjectReimbursement → ProgramListActivityV2（报销 V2 全链）
+  ['newprojectreimbursement', 'pages/ReimburseProgramListV2Page'],
+  // [v3.6.0] manifest action sdgy_ydxyUnionTodo → UnifyTodoActivity（统一待办）
+  ['ydxyuniontodo', 'pages/UnifyTodoPage']
 ]);
 
 @Component
@@ -825,6 +832,4 @@ struct Index {
     .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP, SafeAreaEdge.BOTTOM])
   }
 }
-
-
 
