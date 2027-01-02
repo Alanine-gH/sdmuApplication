@@ -39,6 +39,15 @@ import {
   groupFeedbackImages
 } from '../main/ets/model/FeedbackDetailModel';
 import { Api } from '../main/ets/network/Api';
+import {
+  AuditCourseItem,
+  AuditCourseGroup,
+  AuditCourseFilterState,
+  auditWeekdayChar,
+  buildAuditWeekTime,
+  buildAuditTimeText,
+  parseAddResult
+} from '../main/ets/model/AuditCourseModel';
 
 /**
  * v3.6.0 复核整改：新增页面/模型纯函数单测。
@@ -746,6 +755,104 @@ export default function v36PagesTest() {
       expect(twelve[2].length).assertEqual(3);
       expect(twelve[2][2].index).assertEqual(8);
       expect(twelve[2][2].name).assertEqual('a8');
+    });
+
+    it('auditCourseWeekdayCharHandlesSevenAsSunday', 0, () => {
+      expect(auditWeekdayChar('1')).assertEqual('一');
+      expect(auditWeekdayChar('3')).assertEqual('三');
+      expect(auditWeekdayChar('6')).assertEqual('六');
+      expect(auditWeekdayChar('7')).assertEqual('日');
+      expect(auditWeekdayChar('0')).assertEqual('日');
+      expect(auditWeekdayChar('')).assertEqual('');
+      expect(auditWeekdayChar('abc')).assertEqual('abc');
+      expect(auditWeekdayChar('8')).assertEqual('8');
+    });
+
+    it('auditCourseWeekAndTimeText', 0, () => {
+      const item: AuditCourseItem = new AuditCourseItem();
+      item.qsjsz = '1-16';
+      item.dsz = '';
+      item.xqj = '3';
+      item.djj = '1-2';
+      expect(buildAuditWeekTime(item)).assertEqual('1-16周');
+      item.dsz = '1';
+      expect(buildAuditWeekTime(item)).assertEqual('1-16周(单周)');
+      item.dsz = '2';
+      expect(buildAuditWeekTime(item)).assertEqual('1-16周(双周)');
+      expect(buildAuditTimeText(item)).assertEqual('1-16周(双周)   周三   1-2节');
+    });
+
+    it('auditCourseParseAddResultMatchesPresenter', 0, () => {
+      expect(parseAddResult('')).assertEqual(1);
+      expect(parseAddResult('abc')).assertEqual(1);
+      expect(parseAddResult('12.5')).assertEqual(1);
+      expect(parseAddResult('1')).assertEqual(1);
+      expect(parseAddResult('2')).assertEqual(2);
+      expect(parseAddResult('3')).assertEqual(3);
+      expect(parseAddResult('0')).assertEqual(0);
+    });
+
+    it('auditCourseItemFromRecordMapsAllFieldsAndBz', 0, () => {
+      const rec: Record<string, Object> = {
+        'skdd': 'A101',
+        'qsjsz': '1-16',
+        'xn': '2026-2027',
+        'bz': '0',
+        'dsz': '2',
+        'xqj': '7',
+        'gh': 'g001',
+        'skls': '张三',
+        'xq': '1',
+        'kcmc': '高等数学',
+        'kcdm': 'C001',
+        'courseid': 'id001',
+        'djj': '1-2',
+        'kcxz': '必修',
+        'kcfl': '',
+        'xf': '4',
+        'rxnf': '2026'
+      };
+      const item: AuditCourseItem = AuditCourseItem.fromRecord(rec);
+      expect(item.skdd).assertEqual('A101');
+      expect(item.qsjsz).assertEqual('1-16');
+      expect(item.xn).assertEqual('2026-2027');
+      expect(item.bz).assertEqual('0');
+      expect(item.isAdded).assertTrue();
+      expect(item.dsz).assertEqual('2');
+      expect(item.xqj).assertEqual('7');
+      expect(item.gh).assertEqual('g001');
+      expect(item.skls).assertEqual('张三');
+      expect(item.kcmc).assertEqual('高等数学');
+      expect(item.kcdm).assertEqual('C001');
+      expect(item.courseId).assertEqual('id001');
+      expect(item.djj).assertEqual('1-2');
+      expect(item.kcxz).assertEqual('必修');
+      expect(item.xf).assertEqual('4');
+      expect(item.rxnf).assertEqual('2026');
+      const other: AuditCourseItem = AuditCourseItem.fromRecord({ 'bz': '1', 'courseid': 'id002' });
+      expect(other.isAdded).assertFalse();
+      const missing: AuditCourseItem = AuditCourseItem.fromRecord({});
+      expect(missing.isAdded).assertFalse();
+      expect(missing.kcmc).assertEqual('');
+    });
+
+    it('auditCourseGroupTeacherNamePrefersFirstCourseSkls', 0, () => {
+      const group: AuditCourseGroup = new AuditCourseGroup();
+      group.teacherKey = 'key-teacher';
+      expect(group.teacherName()).assertEqual('key-teacher');
+      const item: AuditCourseItem = new AuditCourseItem();
+      item.skls = '李四';
+      group.courses.push(item);
+      expect(group.teacherName()).assertEqual('李四');
+    });
+
+    it('auditCourseFilterStateDefaults', 0, () => {
+      const filter: AuditCourseFilterState = new AuditCourseFilterState();
+      expect(filter.searchKey).assertEqual('');
+      expect(filter.isCustomSearchKey).assertFalse();
+      expect(filter.time).assertEqual(0);
+      expect(filter.zydm).assertEqual('');
+      expect(filter.nj).assertEqual('');
     });
   });
 }
