@@ -16,8 +16,8 @@ import { BusinessError } from '@kit.BasicServicesKit';
  *   mode 缺省 "multiUserPicker"（TextUtils.isEmpty 分流）。
  * 【布局】mobile_campus_oa_activity_carbon_copy.xml：
  *   toolbar_normal（右搜索图标 mobile_campus_oa_search → e.a.H /selector/searchperson，
- *   HAP 无对应页保留入口无跳转）+ MultiStateView（RadioGroup 页签 + 标题行 + common_lv +
- *   layoutBottom 49dip）。
+ *   CarbonCopyListActivity.java:435-436 i 类行 366-376 → HAP TodoPersonSelectedPage）
+ *   + MultiStateView（RadioGroup 页签 + 标题行 + common_lv + layoutBottom 49dip）。
  * 【数据流源码还原】
  *   RadioGroup（rGroup 白底 pad8）三页签：rbGroup"按组织架构选择"（默认选中）/rbRole"按角色选择"
  *   /rbPeople"人员分组"；bmdm/jsid/groupId 全空时显示（f1），isOpeanSubPeopleList=false 隐藏
@@ -41,7 +41,10 @@ import { BusinessError } from '@kit.BasicServicesKit';
  * 【提交】c 类 tvSubmit：D+e3().size() > 200 → toast "选择人员不能大于200人,已经超出N人"
  *   （Math.abs 差值）；否则 setResult(list=e3() 勾选+传入 list 合并 HashSet 去重) finish。
  * 【下级返回】onActivityResult 任意 -1 → 透传 list + setResult + finish（逐级冒泡）；
- *   HAP 等价：下级页结果写 'oa_copy_result' → 本页 onPageShow 读到即透传 back；
+ *   搜索入口（requestCode 123）返回 -1 时 intent.getParcelableArrayListExtra("list") 原样透传
+ *   （CarbonCopyListActivity.java:489-496）：HAP 搜索页写 'oa_search_person_result' →
+ *   本页 onPageShow 读非空即转写 'oa_copy_result' + back；
+ *   下级页结果直写 'oa_copy_result' → 本页 onPageShow 读到即透传 back；
  *   本页提交也写 'oa_copy_result' + back，由发起方（处理页/编辑表单）onPageShow 消费。
  * 【禁 mock】原 6 条假部门全清；接口实测真实数据/真实空态。
  */
@@ -78,6 +81,8 @@ struct CarbonCopyListPage {
   };
   /** 传入已选人员（源码 A list：参与 e3 合并与 f3 计数） */
   private passedList: OaSubDeptUser[] = [];
+  /** 是否正从搜索选择页返回（等价 startActivityForResult(requestCode 123) 在途标记） */
+  private searchInFlight: boolean = false;
 
   aboutToAppear(): void {
     const params: Record<string, Object> | undefined = router.getParams() as Record<string, Object> | undefined;
@@ -146,6 +151,17 @@ struct CarbonCopyListPage {
   }
 
   onPageShow(): void {
+    if (this.searchInFlight) {
+      this.searchInFlight = false;
+      // 源码 onActivityResult(123, -1, intent) → 透传搜索页 list + setResult(-1) + finish
+      const searchResult: string | undefined = AppStorage.get<string>('oa_search_person_result');
+      if (searchResult !== undefined && searchResult !== '') {
+        AppStorage.setOrCreate<string>('oa_search_person_result', '');
+        AppStorage.setOrCreate<string>('oa_copy_result', searchResult);
+        this.getUIContext().getRouter().back();
+        return;
+      }
+    }
     // 源码 onActivityResult：下级页返回 → 透传 + finish（AppStorage 冒泡等价）
     const result: string | undefined = AppStorage.get<string>('oa_copy_result');
     if (result !== undefined && result !== '') {
@@ -153,6 +169,14 @@ struct CarbonCopyListPage {
       this.getUIContext().getRouter().back();
       return;
     }
+  }
+
+  /** 源码 i 类行 366-376 + T1 行 435-436：工具栏搜索图标 → /selector/searchperson（HAP TodoPersonSelectedPage） */
+  private openSearch(): void {
+    // 清空上次搜索管道残余，避免本次取消返回时误透传
+    AppStorage.setOrCreate<string>('oa_search_person_result', '');
+    this.searchInFlight = true;
+    router.pushUrl({ url: 'pages/TodoPersonSelectedPage' });
   }
 
   /** 源码 g3/i3/h3 分流：页签 → 三接口 */
@@ -336,7 +360,13 @@ struct CarbonCopyListPage {
 
   build() {
     Column() {
-      TitleBar({ title: this.pageTitle, showBack: true })
+      TitleBar({
+        title: this.pageTitle, showBack: true,
+        rightIcon: $r('app.media.mobile_campus_oa_search'),
+        onRightClick: () => {
+          this.openSearch();
+        }
+      })
       if (this.isLoading) {
         Column() {
           LoadingView()
