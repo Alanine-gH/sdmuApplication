@@ -1,5 +1,3 @@
-import { BusinessError } from '@kit.BasicServicesKit';
-
 /**
  * 蹭课审核课程列表 — 实体/纯函数（源码 timetable 包，1:1；与 schedule 包同名 AddCourseActivity 不同）
  * 源码证据：
