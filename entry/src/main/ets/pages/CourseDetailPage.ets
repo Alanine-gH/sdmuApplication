@@ -10,6 +10,7 @@ import { ReminderCalendarHelper } from '../common/ReminderCalendarHelper';
 import { BarcodeHelper } from '../common/BarcodeHelper';
 import { BreakpointSystem } from '../common/BreakpointSystem';
 import { AdaptiveLayoutHelper } from '../common/AdaptiveLayoutHelper';
+import { ShareHelper, SharePayload } from '../common/ShareHelper';
 
 /**
  * 课程详情页 — 1:1 复刻 timetable/view/CourseDetailActivity.java（页名 course_detail）
@@ -118,6 +119,44 @@ struct CourseDetailPage {
 
   aboutToDisappear(): void {
     this.releaseQrPixelMap();
+  }
+
+  /** R5 系统分享：课程标题 + 已有周数/节数/地点/时间/教师，无链接按 PLAIN_TEXT 分享 */
+  private buildSharePayload(): SharePayload {
+    if (this.courseName.trim() === '') {
+      return { title: '', summary: '', url: '' };
+    }
+    const parts: string[] = [];
+    if (this.weekTime !== '') {
+      parts.push('周数：' + this.weekTime);
+    }
+    if (this.session !== '') {
+      parts.push('节数：' + this.session);
+    }
+    if (this.place !== '') {
+      parts.push('地点：' + this.place);
+    }
+    if (this.classtime !== '') {
+      parts.push('上课时间：' + this.classtime);
+    }
+    const teacherName: string = this.teacher !== '' ? this.teacher : this.topTeacher;
+    if (teacherName !== '') {
+      parts.push('教师：' + teacherName);
+    }
+    return { title: this.courseName, summary: parts.join('；'), url: '' };
+  }
+
+  private async shareCourse(): Promise<void> {
+    const payload: SharePayload = this.buildSharePayload();
+    if (payload.title === '' && payload.summary === '') {
+      this.toast('暂无可分享的课程信息');
+      return;
+    }
+    const ctx: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
+    const ok: boolean = await ShareHelper.shareData(ctx, payload);
+    if (!ok) {
+      this.toast('分享暂不可用，请稍后重试');
+    }
   }
 
   private releaseQrPixelMap(): void {
@@ -593,6 +632,16 @@ struct CourseDetailPage {
                   .margin({ left: 8, top: 4, bottom: 4 })
                   .onClick(() => {
                     this.openCourseQrModal();
+                  })
+                Text('分享')
+                  .fontSize(14)
+                  .fontColor('#1B68B7')
+                  .backgroundColor('#EBF4FF')
+                  .borderRadius(16)
+                  .padding({ left: 14, right: 14, top: 7, bottom: 7 })
+                  .margin({ left: 8, top: 4, bottom: 4 })
+                  .onClick(() => {
+                    this.shareCourse();
                   })
               }
               .width('100%')

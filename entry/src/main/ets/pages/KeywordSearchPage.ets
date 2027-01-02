@@ -1,6 +1,8 @@
-﻿import { router } from '@kit.ArkUI';
+import { router } from '@kit.ArkUI';
+import { common } from '@kit.AbilityKit';
 import { PreferencesUtil } from '../data/PreferencesUtil';
 import { BreakpointSystem } from '../common/BreakpointSystem';
+import { SpeechInputHelper } from '../common/SpeechInputHelper';
 
 /**
  * 关键词搜索页 — 源码级复刻 KeywordSearchActivity（main 包，ARouter /app/KeywordSearchActivity，
@@ -22,6 +24,8 @@ const HISTORY_MAX: number = 10;
 struct KeywordSearchPage {
   @State searchText: string = '';
   @State historyList: string[] = [];
+  @State micAvailable: boolean = false;
+  @State voiceListening: boolean = false;
   @StorageProp('currentBreakpoint') currentBreakpoint: string = 'sm';
   @StorageProp('avoidAreaBottomVp') avoidAreaBottomVp: number = 0;
   @StorageProp('avoidAreaLeftVp') avoidAreaLeftVp: number = 0;
@@ -31,8 +35,10 @@ struct KeywordSearchPage {
   private pageTitle: string = '搜索';
   private fromKey: string = '';
   private hint: string = '';
+  private speechHelper: SpeechInputHelper = new SpeechInputHelper();
 
   aboutToAppear(): void {
+    this.bindSpeechCallbacks();
     const params: object | undefined = router.getParams() as object | undefined;
     if (params !== null && params !== undefined) {
       const record = params as Record<string, Object>;
@@ -54,6 +60,77 @@ struct KeywordSearchPage {
       this.hint = '输入标题进行搜索...';
     }
     this.loadHistory();
+  }
+
+  onPageShow(): void {
+    this.setupSpeech();
+  }
+
+  onPageHide(): void {
+    this.stopSpeech();
+  }
+
+  aboutToDisappear(): void {
+    this.stopSpeech();
+  }
+
+  /** R4 语音输入回调：中间结果回填输入框，最终结果回填并触发既有搜索提交 */
+  private bindSpeechCallbacks(): void {
+    this.speechHelper.setCallbacks({
+      onListeningChange: (listening: boolean): void => {
+        this.voiceListening = listening;
+      },
+      onPartialResult: (text: string): void => {
+        if (text !== '') {
+          this.searchText = text;
+        }
+      },
+      onFinalResult: (text: string): void => {
+        const keyword: string = text.trim();
+        if (keyword === '') {
+          return;
+        }
+        this.searchText = keyword;
+        this.submitSearch();
+      },
+      onError: (message: string): void => {
+        this.toast(message);
+      },
+      onUnavailable: (): void => {
+        this.micAvailable = false;
+        this.voiceListening = false;
+        this.toast('当前设备暂不支持离线语音输入，请使用键盘输入');
+      }
+    });
+  }
+
+  private toast(message: string): void {
+    if (message !== '') {
+      this.getUIContext().getPromptAction().showToast({ message: message });
+    }
+  }
+
+  private async setupSpeech(): Promise<void> {
+    const ok: boolean = await this.speechHelper.init();
+    this.micAvailable = ok;
+  }
+
+  private stopSpeech(): void {
+    this.speechHelper.shutdown();
+    this.voiceListening = false;
+  }
+
+  private async onMicTap(): Promise<void> {
+    if (this.voiceListening) {
+      this.speechHelper.finish();
+      return;
+    }
+    if (!this.micAvailable) {
+      this.toast('当前设备暂不支持离线语音输入，请使用键盘输入');
+      return;
+    }
+    const context: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
+    await this.speechHelper.start(context);
   }
 
   /** L2()：x.e(from,"[]") gson 解析 */
@@ -209,6 +286,20 @@ struct KeywordSearchPage {
         }
         .padding({ left: 15 })
         .layoutWeight(1)
+
+        if (this.micAvailable) {
+          Text(this.voiceListening ? '结束' : '语音')
+            .fontSize(13)
+            .fontColor(this.voiceListening ? $r('app.color.white') : $r('app.color.sdmu_primary'))
+            .backgroundColor(this.voiceListening ? $r('app.color.sdmu_primary') : '#FDECEE')
+            .borderRadius(11)
+            .padding({ left: 8, right: 8, top: 4, bottom: 4 })
+            .margin({ left: 6 })
+            .hoverEffect(HoverEffect.Highlight)
+            .onClick(() => {
+              this.onMicTap();
+            })
+        }
 
         Text('搜索')
           .fontSize(14)

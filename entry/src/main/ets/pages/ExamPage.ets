@@ -8,6 +8,7 @@ import { ApiService } from '../network/ApiService';
 import { ApiResponse } from '../model/ResponseModel';
 import { ComingExamEntity, FinishExamEntity } from '../model/ScoreModel';
 import { ReminderCalendarHelper } from '../common/ReminderCalendarHelper';
+import { WidgetDataHelper, WidgetExamItem } from '../common/WidgetDataHelper';
 
 /**
  * 考试信息 — ExamListActivity + ExamComingFragment + ExamFinishFragment +
@@ -118,6 +119,7 @@ struct ExamPage {
         if (response.code === 0) {
           this.comingList = response.data;
           this.comingLoaded = true;
+          this.syncExamWidget(response.data);
         } else {
           this.comingList = [];
           this.errorText = response.message;
@@ -130,6 +132,25 @@ struct ExamPage {
         this.errorText = '网络异常，请稍后重试';
         this.isLoading = false;
       });
+  }
+
+  /** R7：未考列表加载成功后写入卡片摘要缓存（仅名称/时间/地点） */
+  private syncExamWidget(list: ComingExamEntity[]): void {
+    const ctx: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
+    const items: WidgetExamItem[] = [];
+    for (const exam of list) {
+      if (items.length >= 3) {
+        break;
+      }
+      const title: string = exam.KMMC.trim();
+      if (title === '') {
+        continue;
+      }
+      const rawTime: string = exam.KSSJ.trim();
+      const time: string = rawTime.length > 16 ? rawTime.substring(0, 16) : rawTime;
+      items.push({ title: title, time: time, place: exam.KSDD.trim() });
+    }
+    WidgetDataHelper.saveExamWidgetItems(ctx, items);
   }
 
   private loadFinish(): void {

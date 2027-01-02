@@ -1,4 +1,5 @@
 import { router } from '@kit.ArkUI';
+import { common } from '@kit.AbilityKit';
 import { ApiService } from '../network/ApiService';
 import { ApiResponse } from '../model/ResponseModel';
 import { TodoTabOA, OaTodoRow, OaTodoList, OaChannel, OaTodoDetail, OaFormField,
@@ -9,6 +10,7 @@ import { EmptyView } from '../components/EmptyView';
 import { LoginSession } from '../network/LoginSession';
 import { BreakpointSystem } from '../common/BreakpointSystem';
 import { AdaptiveLayoutHelper, SplitPaneConfig } from '../common/AdaptiveLayoutHelper';
+import { WidgetDataHelper, WidgetTodoItem } from '../common/WidgetDataHelper';
 
 /**
  * OA 待办页 — 1:1 翻译原 APK TodoMainActivity.java(233行) + TodoFragment.java(391行)：
@@ -220,6 +222,27 @@ struct TodoPage {
     st.hasMore = fresh.length >= 10;
     st.errMsg = '';
     this.patchState(idx, st);
+    if (idx === 0 && !isLoadMore) {
+      this.syncTodoWidget(st.rows);
+    }
+  }
+
+  /** R7：首页待办加载成功后写入卡片摘要缓存（仅标题/人员/时间，不存正文） */
+  private syncTodoWidget(rows: OaTodoRow[]): void {
+    const ctx: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
+    const items: WidgetTodoItem[] = [];
+    for (const row of rows) {
+      if (items.length >= 3) {
+        break;
+      }
+      const title: string = row.subject.trim() !== '' ? row.subject.trim() : row.processName.trim();
+      if (title === '') {
+        continue;
+      }
+      const time: string = row.addName_cn !== '' ? row.addName_cn : row.startTime;
+      items.push({ title: title, time: time });
+    }
+    WidgetDataHelper.saveTodoWidgetItems(ctx, items);
   }
 
   /** 源码 b.f() 失败回调：toast；有内容保持内容，无内容进错误/空态 */

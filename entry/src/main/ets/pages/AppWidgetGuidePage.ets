@@ -56,6 +56,21 @@ struct AppWidgetGuidePage {
             })
         }
         .width('100%')
+
+        Row() {
+          Text('添加待办考试卡片')
+            .fontSize(14)
+            .fontColor($r('app.color.sdmu_primary'))
+            .backgroundColor('#FDECEE')
+            .borderRadius(20)
+            .height(38)
+            .textAlign(TextAlign.Center)
+            .layoutWeight(1)
+            .onClick(() => {
+              this.pinWidget(WidgetDataHelper.FORM_TODO_EXAM_WIDGET, WidgetDataHelper.DIMENSION_2_2);
+            })
+        }
+        .width('100%')
       }
       .width('100%')
       .padding({ left: 16, right: 16, top: 12, bottom: 12 })

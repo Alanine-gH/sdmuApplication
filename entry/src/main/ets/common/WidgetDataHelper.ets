@@ -32,6 +32,17 @@ export interface WidgetGridCell {
   isToday: boolean;
 }
 
+export interface WidgetTodoItem {
+  title: string;
+  time: string;
+}
+
+export interface WidgetExamItem {
+  title: string;
+  time: string;
+  place: string;
+}
+
 const WIDGET_PREF_NAME = 'sdmu_widget_store';
 const KEY_WEEK_LABEL = 'widget_week_label';
 const KEY_COURSES_JSON = 'widget_courses_json';
@@ -39,6 +50,8 @@ const KEY_ALL_COURSES_JSON = 'widget_all_courses_json';
 const KEY_CURRENT_WEEK = 'widget_current_week';
 const KEY_MAX_WEEK = 'widget_max_week';
 const KEY_FORM_IDS = 'widget_form_ids';
+const KEY_TODO_ITEMS_JSON = 'widget_todo_items_json';
+const KEY_EXAM_ITEMS_JSON = 'widget_exam_items_json';
 
 /**
  * 桌面服务卡片数据共享、周课表网格计算与交互刷新助手
@@ -49,6 +62,7 @@ export class WidgetDataHelper {
   public static readonly MODULE_NAME: string = 'entry';
   public static readonly FORM_SCHEDULE_WIDGET: string = 'schedule_widget';
   public static readonly FORM_QUICK_ENTRY_WIDGET: string = 'quick_entry_widget';
+  public static readonly FORM_TODO_EXAM_WIDGET: string = 'todo_exam_widget';
   public static readonly DIMENSION_2_2: number = 2;
   public static readonly DIMENSION_2_4: number = 3;
   public static readonly DIMENSION_4_4: number = 4;
@@ -96,6 +110,14 @@ export class WidgetDataHelper {
     return WidgetDataHelper.buildFormManagerWant(
       WidgetDataHelper.FORM_QUICK_ENTRY_WIDGET,
       WidgetDataHelper.DIMENSION_2_4
+    );
+  }
+
+  /** 纯函数：今日待办/最近考试 2x2 桌面卡片 Want */
+  public static buildTodoExamWidgetWant(): Want {
+    return WidgetDataHelper.buildFormManagerWant(
+      WidgetDataHelper.FORM_TODO_EXAM_WIDGET,
+      WidgetDataHelper.DIMENSION_2_2
     );
   }
 
@@ -303,6 +325,30 @@ export class WidgetDataHelper {
     }
   }
 
+  /** R7：缓存待办摘要（最多 5 条，仅标题/人员）并刷新全部已添桌面卡片 */
+  public static saveTodoWidgetItems(context: Context, items: WidgetTodoItem[]): void {
+    try {
+      const store = WidgetDataHelper.getFreshStore(context);
+      store.putSync(KEY_TODO_ITEMS_JSON, JSON.stringify(items.slice(0, 5)));
+      store.flushSync();
+      WidgetDataHelper.notifyAllForms(context);
+    } catch {
+      // 忽略缓存写入异常
+    }
+  }
+
+  /** R7：缓存最近考试摘要（最多 5 条，仅名称/时间/地点）并刷新全部已添桌面卡片 */
+  public static saveExamWidgetItems(context: Context, items: WidgetExamItem[]): void {
+    try {
+      const store = WidgetDataHelper.getFreshStore(context);
+      store.putSync(KEY_EXAM_ITEMS_JSON, JSON.stringify(items.slice(0, 5)));
+      store.flushSync();
+      WidgetDataHelper.notifyAllForms(context);
+    } catch {
+      // 忽略缓存写入异常
+    }
+  }
+
   public static buildWeeklyFormPayload(
     weekNum: number,
     maxWeek: number,
@@ -424,6 +470,8 @@ export class WidgetDataHelper {
     let weekNum: number = 1;
     let selectedDay: number = todayWeekday;
     let formDimension: number = 4;
+    let todoItems: WidgetTodoItem[] = [];
+    let examItems: WidgetExamItem[] = [];
 
     try {
       const store = WidgetDataHelper.getFreshStore(context);
@@ -439,8 +487,20 @@ export class WidgetDataHelper {
       } else {
         weekNum = currentWeek;
       }
+      try {
+        todoItems = JSON.parse(store.getSync(KEY_TODO_ITEMS_JSON, '[]') as string) as WidgetTodoItem[];
+      } catch {
+        todoItems = [];
+      }
+      try {
+        examItems = JSON.parse(store.getSync(KEY_EXAM_ITEMS_JSON, '[]') as string) as WidgetExamItem[];
+      } catch {
+        examItems = [];
+      }
     } catch {
       allCourses = [];
+      todoItems = [];
+      examItems = [];
     }
 
     const payload = WidgetDataHelper.buildWeeklyFormPayload(
@@ -452,6 +512,10 @@ export class WidgetDataHelper {
       todayWeekday
     );
     payload['formDimension'] = formDimension === 2 ? 2 : 4;
+    payload['todoItems'] = todoItems;
+    payload['todoCount'] = todoItems.length;
+    payload['examItems'] = examItems;
+    payload['examCount'] = examItems.length;
     return payload;
   }
 

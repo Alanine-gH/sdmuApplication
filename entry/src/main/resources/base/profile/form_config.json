@@ -37,6 +37,25 @@
         "2*2",
         "2*4"
       ]
+    },
+    {
+      "name": "todo_exam_widget",
+      "displayName": "$string:app_name",
+      "description": "今日待办与最近考试服务卡片",
+      "src": "./ets/widget/pages/TodoExamWidgetCard.ets",
+      "uiSyntax": "arkts",
+      "window": {
+        "designWidth": 720,
+        "autoDesignWidth": true
+      },
+      "isDefault": false,
+      "updateEnabled": true,
+      "scheduledUpdateTime": "07:00",
+      "updateDuration": 1,
+      "defaultDimension": "2*2",
+      "supportDimensions": [
+        "2*2"
+      ]
     }
   ]
 }

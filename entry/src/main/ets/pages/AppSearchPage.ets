@@ -1,4 +1,5 @@
 import { router } from '@kit.ArkUI';
+import { common } from '@kit.AbilityKit';
 import { HttpClient } from '../network/HttpClient';
 import { LoginSession } from '../network/LoginSession';
 import { ApiResponse } from '../model/ResponseModel';
@@ -6,6 +7,7 @@ import { PreferencesUtil } from '../data/PreferencesUtil';
 import { Constants } from '../data/Constants';
 import { PasteHelper } from '../common/PasteHelper';
 import { BreakpointSystem } from '../common/BreakpointSystem';
+import { SpeechInputHelper } from '../common/SpeechInputHelper';
 
 /**
  * 应用搜索页 — 源码级复刻 AppSearchActivity（newUI 包，/app/AppSearchActivity，
@@ -43,6 +45,8 @@ struct AppSearchPage {
   @State showHistory: boolean = true;
   @State resultList: SearchAppBean[] = [];
   @State searched: boolean = false;
+  @State micAvailable: boolean = false;
+  @State voiceListening: boolean = false;
   @StorageProp('currentBreakpoint') currentBreakpoint: string = 'sm';
   @StorageProp('avoidAreaBottomVp') avoidAreaBottomVp: number = 0;
   @StorageProp('avoidAreaLeftVp') avoidAreaLeftVp: number = 0;
@@ -50,10 +54,83 @@ struct AppSearchPage {
   @StorageProp('keyboardHeightVp') keyboardHeightVp: number = 0;
   /** 全量应用池（37 数据等价：/api/app/list 全部 DATA 扁平 + getUnreadNum 合并） */
   private allApps: SearchAppBean[] = [];
+  private speechHelper: SpeechInputHelper = new SpeechInputHelper();
 
   aboutToAppear(): void {
+    this.bindSpeechCallbacks();
     this.loadHistory();
     this.loadApps();
+  }
+
+  onPageShow(): void {
+    this.setupSpeech();
+  }
+
+  onPageHide(): void {
+    this.stopSpeech();
+  }
+
+  aboutToDisappear(): void {
+    this.stopSpeech();
+  }
+
+  /** R4 语音输入回调：中间结果回填输入框，最终结果回填并触发既有搜索 */
+  private bindSpeechCallbacks(): void {
+    this.speechHelper.setCallbacks({
+      onListeningChange: (listening: boolean): void => {
+        this.voiceListening = listening;
+      },
+      onPartialResult: (text: string): void => {
+        if (text !== '') {
+          this.searchText = text;
+        }
+      },
+      onFinalResult: (text: string): void => {
+        const keyword: string = text.trim();
+        if (keyword === '') {
+          return;
+        }
+        this.searchText = keyword;
+        this.doSearch();
+      },
+      onError: (message: string): void => {
+        this.toast(message);
+      },
+      onUnavailable: (): void => {
+        this.micAvailable = false;
+        this.voiceListening = false;
+        this.toast('当前设备暂不支持离线语音输入，请使用键盘输入');
+      }
+    });
+  }
+
+  private toast(message: string): void {
+    if (message !== '') {
+      this.getUIContext().getPromptAction().showToast({ message: message });
+    }
+  }
+
+  private async setupSpeech(): Promise<void> {
+    const ok: boolean = await this.speechHelper.init();
+    this.micAvailable = ok;
+  }
+
+  private stopSpeech(): void {
+    this.speechHelper.shutdown();
+    this.voiceListening = false;
+  }
+
+  private async onMicTap(): Promise<void> {
+    if (this.voiceListening) {
+      this.speechHelper.finish();
+      return;
+    }
+    if (!this.micAvailable) {
+      this.toast('当前设备暂不支持离线语音输入，请使用键盘输入');
+      return;
+    }
+    const context: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
+    await this.speechHelper.start(context);
   }
 
   /** X2()：gson 解析 appSearchHistory（缺省 "[]"） */
@@ -235,7 +312,8 @@ struct AppSearchPage {
   private nativeMap(): Map<string, string> {
     return new Map([
       ['timetable', 'pages/SchedulePage'],
-      ['score', 'pages/ScorePage'],
+      ['score', 'pages/ScoreHistoryPage'],
+      ['cjcxjsb', 'pages/ScorePage'],
       ['mylibrary', 'pages/BookBorrowReportPage'],
       ['campusview', 'pages/SchoolSceneryPage'],
       // [W26 partial-finish] 同 Index.YYID_ROUTES 考证修正：sdgy_schoolIntro → SchoolSituationLaunch
@@ -451,6 +529,20 @@ struct AppSearchPage {
           }
           .layoutWeight(1)
           .margin({ left: 16 })
+
+          if (this.micAvailable) {
+            Text(this.voiceListening ? '结束' : '语音')
+              .fontSize(12)
+              .fontColor(this.voiceListening ? $r('app.color.white') : $r('app.color.sdmu_primary'))
+              .backgroundColor(this.voiceListening ? $r('app.color.sdmu_primary') : '#FDECEE')
+              .borderRadius(12)
+              .padding({ left: 8, right: 8, top: 4, bottom: 4 })
+              .margin({ left: 6 })
+              .hoverEffect(HoverEffect.Highlight)
+              .onClick(() => {
+                this.onMicTap();
+              })
+          }
 
           Row() {
             PasteButton({

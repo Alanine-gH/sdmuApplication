@@ -1,4 +1,5 @@
 import { router, promptAction } from '@kit.ArkUI';
+import { common } from '@kit.AbilityKit';
 import { pasteboard } from '@kit.BasicServicesKit';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { TitleBar } from '../components/TitleBar';
@@ -10,6 +11,7 @@ import { SocialPost, SocialComment, SocialLike, SocialSubComment } from '../mode
 import { Constants } from '../data/Constants';
 import { BreakpointSystem } from '../common/BreakpointSystem';
 import { AdaptiveLayoutHelper } from '../common/AdaptiveLayoutHelper';
+import { HarmonyShareSession, ShareHelper, SharePayload } from '../common/ShareHelper';
 
 /**
  * 帖子详情页 — 1:1 复刻 PostDetailActivity（social_news_activity + social_post_detail_head）+ PostDetailPresenter。
@@ -43,6 +45,7 @@ struct PostDetailPage {
   private postId: string = '';
   private targetUserId: string = '';
   private avatarMap: Map<string, string> = new Map();
+  private harmonyShareSession: HarmonyShareSession = new HarmonyShareSession();
 
   aboutToAppear(): void {
     const params: Record<string, Object> = (router.getParams() ?? {}) as Record<string, Object>;
@@ -52,7 +55,54 @@ struct PostDetailPage {
     };
     this.postId = pick('id');
     this.targetUserId = pick('targetUserId');
+    this.registerHarmonyShare();
     this.loadDetail();
+  }
+
+  onPageShow(): void {
+    this.registerHarmonyShare();
+  }
+
+  onPageHide(): void {
+    this.harmonyShareSession.unregister();
+  }
+
+  aboutToDisappear(): void {
+    this.harmonyShareSession.unregister();
+  }
+
+  /** R5 碰一碰/隔空传送：能力可用时注册，回调内即时读取当前帖子内容 */
+  private registerHarmonyShare(): void {
+    this.harmonyShareSession.register(
+      (): SharePayload => this.buildSharePayload(),
+      (): void => {
+        promptAction.showToast({ message: '碰一碰分享未完成，请稍后重试' });
+      }
+    );
+  }
+
+  private buildSharePayload(): SharePayload {
+    const post: SocialPost | null = this.post;
+    if (post === null || post.content.trim() === '') {
+      return { title: '', summary: '', url: '' };
+    }
+    const author: string = post.displayName();
+    const summary: string = author !== '' ? author + '：' + post.content : post.content;
+    return { title: '校园动态', summary: summary, url: '' };
+  }
+
+  /** R5 系统分享（更多菜单入口）：标题+帖子正文，失败仅提示一次 */
+  private async sharePost(): Promise<void> {
+    const payload: SharePayload = this.buildSharePayload();
+    if (payload.title === '' && payload.summary === '' && payload.url === '') {
+      promptAction.showToast({ message: '暂无可分享内容' });
+      return;
+    }
+    const context: common.UIAbilityContext = this.getUIContext().getHostContext() as common.UIAbilityContext;
+    const ok: boolean = await ShareHelper.shareData(context, payload);
+    if (!ok) {
+      promptAction.showToast({ message: '分享暂不可用，请稍后重试' });
+    }
   }
 
   /** 源码 f2()/w.k|l：详情主接口 postInfo/getCircleInfo + 成功后评论/点赞/浏览计数 */
@@ -307,6 +357,7 @@ struct PostDetailPage {
     if (this.post.userId === LoginSession.userId) {
       promptAction.showActionMenu({ title: '更多', buttons: [
         { text: '复制', color: '#333333' },
+        { text: '分享', color: '#333333' },
         { text: '举报', color: '#333333' },
         { text: '删除', color: '#333333' }
       ] })
@@ -317,6 +368,7 @@ struct PostDetailPage {
     } else {
       promptAction.showActionMenu({ title: '更多', buttons: [
         { text: '复制', color: '#333333' },
+        { text: '分享', color: '#333333' },
         { text: '举报', color: '#333333' }
       ] })
         .then((result: promptAction.ActionMenuSuccessResponse) => {
@@ -326,7 +378,7 @@ struct PostDetailPage {
     }
   }
 
-  /** 源码 菜单回调：复制/举报→SocialReportPage/删除→deleteCircle 确认 */
+  /** 源码 菜单回调：复制/分享(R5)/举报→SocialReportPage/删除→deleteCircle 确认 */
   private onMoreAction(index: number, total: number): void {
     if (index < 0 || index >= total) {
       return;
@@ -340,6 +392,10 @@ struct PostDetailPage {
       return;
     }
     if (index === 1) {
+      this.sharePost();
+      return;
+    }
+    if (index === 2) {
       router.pushUrl({ url: 'pages/SocialReportPage', params: { 'id': this.postId } });
       return;
     }

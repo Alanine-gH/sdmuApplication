@@ -6,7 +6,7 @@ import { BreakpointSystem } from '../common/BreakpointSystem';
 import { ApiService } from '../network/ApiService';
 import { NewsItem } from '../model/NewsModel';
 import { EmptyView } from '../components/EmptyView';
-import { ShareHelper } from '../common/ShareHelper';
+import { HarmonyShareSession, ShareHelper, SharePayload } from '../common/ShareHelper';
 import { NluEntityHelper, NluEntityChip } from '../common/NluEntityHelper';
 import { TtsReaderController, TtsStateSnapshot } from '../common/TtsReaderHelper';
 import { ReminderCalendarHelper } from '../common/ReminderCalendarHelper';
@@ -38,8 +38,10 @@ struct NewsDetailPage {
   private newsId: string = '';
   private nluRequestToken: number = 0;
   private ttsController: TtsReaderController = new TtsReaderController();
+  private harmonyShareSession: HarmonyShareSession = new HarmonyShareSession();
 
   aboutToAppear(): void {
+    this.registerHarmonyShare();
     this.ttsController.setOnStateChange((snapshot: TtsStateSnapshot) => {
       this.ttsSnapshot = snapshot;
     });
@@ -54,12 +56,40 @@ struct NewsDetailPage {
     this.loadDetail();
   }
 
+  onPageShow(): void {
+    this.registerHarmonyShare();
+  }
+
   onPageHide(): void {
     this.ttsController.shutdown();
+    this.harmonyShareSession.unregister();
   }
 
   aboutToDisappear(): void {
     this.ttsController.shutdown();
+    this.harmonyShareSession.unregister();
+  }
+
+  /** R5 碰一碰/隔空传送：能力可用时注册，回调内即时读取当前资讯内容 */
+  private registerHarmonyShare(): void {
+    this.harmonyShareSession.register(
+      (): SharePayload => this.buildSharePayload(),
+      (): void => {
+        this.toast('碰一碰分享未完成，请稍后重试');
+      }
+    );
+  }
+
+  private buildSharePayload(): SharePayload {
+    if (this.news.id === '' || (this.news.title === '' && this.news.content === '' && this.news.url === '')) {
+      return { title: '', summary: '', url: '' };
+    }
+    const summary: string = this.news.summary !== '' ? this.news.summary : this.news.content;
+    return {
+      title: this.news.title,
+      summary: summary,
+      url: this.news.url
+    };
   }
 
   loadDetail(): void {
