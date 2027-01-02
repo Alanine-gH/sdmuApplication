@@ -21,8 +21,8 @@ import { BreakpointSystem } from '../common/BreakpointSystem';
  *      （a.g → O2(i, TOTALNUM)：>0 showMsg，<=0 hideMsg）
  *   3. 每 tab = TodoFragment：GET list data={pageSize:"10", pageNum, rule:<tab.BPM_GZ>}
  *   4. 点击（TodoFragment.d）：appid!="ydbg" → toast"移动端暂不支持该流程，请移动到电脑端进行操作"；
- *      ydbg → 详情/编辑页（e.a.J）带 bundle{type, bean}（[W14] HAP 路由 → EditTodoDetailPage，
- *      APK 原链为 TodoDetailActivity(/todo/detail) → 编辑子页 EditTodoDetailActivity(/todo/edit)）
+ *      ydbg → 详情页（e.a.J）带 bundle{type, bean}（[W14] 原直连 EditTodoDetailPage，
+ *      现接 pages/TodoDetailPage = TodoDetailActivity 1:1，页内再进 /todo/edit 与 /todo/procedure）
  *   5. 关注按钮/弹窗与 TodoPage 同源 TodoMainItemAdapter（schoolId==QNZY 且 type!=gz 才显示）
  */
 interface TodoNavParams {
@@ -258,7 +258,7 @@ struct TodoReadPage {
       currentnodeid: row.currentnodeid,
       authorCn: row.author_cn
     };
-    router.pushUrl({ url: 'pages/EditTodoDetailPage', params: params });
+    router.pushUrl({ url: 'pages/TodoDetailPage', params: params });
   }
 
   // ===== 源码 a.a(int)→g 确认框："是否取消关注？/是否添加关注？" =====

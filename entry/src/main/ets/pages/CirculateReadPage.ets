@@ -12,8 +12,9 @@ import { OperatingHandHelper, OperatingActionAlignment } from '../common/Operati
  * 传阅页 — 源码级翻译（W23，原空占位重写）：
  * APK CirculateReadActivity（oa/todo/view，ARouter /todo/CirculateRead = base.e.a.M）。
  *
- * 【入口】TodoDetailActivity g 类"传阅"按钮 bundle{processId, docUnid}（HAP 上游 TodoDetailPage
- *   未翻译，管道 AppStorage 'circulate_nav' = JSON {processId, docUnid} 就绪，无编造入口）。
+ * 【入口】TodoDetailActivity f 类"传阅"按钮 L362-368：bundle{processId, docUnid} → e.a.M。
+ *   上游页已翻译：pages/TodoDetailPage.ets（TodoDetailActivity 1:1），openCirculate() 同时写
+ *   AppStorage 'circulate_nav' = JSON {processId, docUnid} 并携 router 参数跳入本页。
  * 【布局】mobile_campus_oa_activity_circulate_read.xml：
  *   toolbar"流程处理"（T1 gVar.n）+ 24 灰条 + MultiStateView（ScrollView[CopyViewLayout mCopyView]
  *   + tvCirculateRead BLTextView 226dip×44dip 右下角，XML enabled=false）。

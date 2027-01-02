@@ -34,7 +34,8 @@ import { WidgetDataHelper, WidgetTodoItem } from '../common/WidgetDataHelper';
  *      ← com.heytap.mcssdk.constant.b.p="rule"；rows<10 停止加载更多，>=10 下一页
  *   4. rows 全字段 TodoUtils.o 反射 unescapeHtml3（ApiService.parseOaTodoRow 已实现）
  *   5. 点击：appid!="ydbg" → toast"移动端暂不支持该流程，请移动到电脑端进行操作"；
- *      ydbg → 详情页(bundle type+bean)；db 类型返回后刷新（onActivityResult 1568）
+ *      ydbg → 详情页 e.a.J = TodoDetailActivity（bundle type+bean）→ HAP pages/TodoDetailPage；
+ *      db 类型返回后刷新（源码 onActivityResult 1568；HAP 由本页 onPageShow 重拉等价）
  *   6. 关注：followStatus=1 → deleteFollows{docUnids}；否则 GET messagesChannel
  *      → 渠道选择弹窗 → 选中 terminalId 逗号拼接 → addFollows{docUnids,channels}
  *      → toast"关注成功" + EventBus 14 → 刷新本页
@@ -324,9 +325,9 @@ struct TodoPage {
       currentnodeid: row.currentnodeid,
       authorCn: row.author_cn
     };
-    // [W14 todo-series] 路由补全：源码 TodoFragment.d → e.a.J(/todo/detail) → 编辑子页 /todo/edit；
-    // HAP 精简为直达表单编辑页 EditTodoDetailPage（transactionDetails 管道拉 TodoDetail）
-    router.pushUrl({ url: 'pages/EditTodoDetailPage', params: params });
+    // 源码 TodoFragment.d → e.a.J(/todo/detail = TodoDetailActivity) bundle{type, bean}；
+    // HAP 路由 → pages/TodoDetailPage（1:1 翻译 TodoDetailActivity，页内再进 /todo/edit 与 /todo/procedure）
+    router.pushUrl({ url: 'pages/TodoDetailPage', params: params });
   }
 
   private selectTodoForPreview(row: OaTodoRow, type: string): void {
