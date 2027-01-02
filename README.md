@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 <img src="AppScope/resources/base/media/app_icon.png" width="120" alt="山管校园鸿蒙版 · sdmuApplication" />
 
@@ -25,7 +25,7 @@
 
 `sdmuApplication` 是山东管理学院校园移动服务客户端的 **HarmonyOS NEXT 原生复刻版**。原 Android 客户端采用「原生壳 + X5 WebView 混合架构」，本项目将其迁移重构为 ArkTS 原生页面 + 原生 `Web` 轻应用跳板：
 
-- **原生页面**：门户首页、应用宫格、校园风光、学校概况、课表、通讯录、意见反馈等 217 个页面已完成原生复刻（其中 188 个为完整实现页，其余为启动转发壳/路由别名/透明宿主页）。
+- **原生页面**：门户首页、应用宫格、校园风光、学校概况、课表、通讯录、意见反馈等 223 个页面已完成原生复刻（`main_pages.json` 223 条路由；`page_mapping` 224 条中 192 条为源码级完整实现 done，其余为 partial/no-source/delete 等，详见审计台账）。
 - **轻应用（H5）**：一卡通、智慧后勤等依赖学校 H5 服务的入口通过原生 `Web` 承载并注入免登票据。
 
 ## 功能概览
@@ -45,13 +45,20 @@
 ```text
 entry/src/main/ets/
 ├── entryability/   # EntryAbility（窗口生命周期与宽屏适配）
-├── pages/          # 206 个 ArkTS 页面
+├── pages/          # 223 个 ArkTS 页面（与 main_pages.json 注册一致）
 ├── components/     # 通用 UI 组件（TitleBar、MineTab 等）
 ├── network/        # Api / ApiService / HttpClient（签名与加密通道）
 └── common/ model/  # 工具与数据模型
 ```
 
 宽屏（`>=600vp`）支持自适应三栏布局；Web 轻应用支持免登头注入、DoH 解析与错误状态机。
+
+## 审计与验证
+
+- v3.6.0 经独立复核整改：补齐待办详情、反馈详情、学生搜索、OA 日程详情、蹭课审核课程列表 5 页并接入入口；修复「我的签到」页可达性（YYID/AppSearch 路由、EntryAbility `sdgy_location_sign_in` action、校园地图右上入口）；为新增页面模型补充纯函数单测。
+- 可审计证据见 [`audit/v3.6.0/`](audit/v3.6.0/)：12,898 文件逐行扫描台账（CSV/MD）、[`apk_scan_closure_v36.md`](audit/v3.6.0/apk_scan_closure_v36.md) 收口报告、[`needs_audit_closure_v36.csv`](audit/v3.6.0/needs_audit_closure_v36.csv) 逐类结论、page_mapping 快照与生成脚本。
+- 当前快照：gap-candidate=0；needs-audit=992（页面/组件级 79 类逐项结论 + 913 个非页面支撑类按 kind+模块归类）；Hypium 单测 Success=89 / Fail=0；Hvigor 构建成功，`modules.abc` 含新增 5 页与对应端点符号。
+- 说明：以上为源码静态核对、构建与单测验证，**未在真机/模拟器操作、未做真实后端联调**；台账为类级覆盖口径，不宣称 100% 逐行语义等价（残余风险见扫描报告第八、九节）。
 
 ## 构建与运行
 
