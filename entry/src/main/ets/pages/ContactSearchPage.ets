@@ -199,9 +199,10 @@ struct ContactSearchPage {
     return count > 0;
   }
 
-  /** 源码 i.onGroupClick：x 空 → 部门页{bmdm,bmmc}（HAP 部门页未接入 → toast，与 ContactPage 一致） */
+  /** 源码 ContactSearchActivity.i.onGroupClick L323-335 → ContactDepartmentActivity{bmdm,bmmc} */
   private onGroupClick(group: ContactSearchAddressBook): void {
-    this.getUIContext().getPromptAction().showToast({ message: '部门通讯录页面待接入' });
+    router.pushUrl({ url: 'pages/ContactDepartmentPage',
+      params: { 'bmmc': group.bmmc, 'bmdm': group.bmdm } as Record<string, string> });
   }
 
   /** 源码 j.onChildClick / k.onItemClick：详情{gh:XLH}；黄页卡 toast"黄页暂无详情" */

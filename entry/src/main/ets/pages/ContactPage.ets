@@ -232,8 +232,10 @@ struct ContactPage {
   /** 源码 m.onChildClick()：子项点击分流 */
   private onChildClick(group: ContactInitData, childIdx: number): void {
     if (group.type === 'organizationList') {
-      // 源码 a1(l0, bundle{bmdm,bmmc,which}) 部门页；HAP 部门页待翻译
-      this.getUIContext().getPromptAction().showToast({ message: '部门通讯录页面待接入' });
+      // 源码 ContactSubFragment.m.onChildClick L405-412 → ContactDepartmentActivity{bmdm,bmmc,which}
+      const org: ContactRootOrganizationBean = group.rootOrganization[childIdx];
+      router.pushUrl({ url: 'pages/ContactDepartmentPage',
+        params: { 'bmmc': org.BMMC, 'bmdm': org.BMDM, 'which': String(this.viewMode) } as Record<string, string> });
       return;
     }
     if (group.type === 'topContactList') {
