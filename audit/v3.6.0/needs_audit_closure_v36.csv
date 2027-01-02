@@ -1,0 +1,993 @@
+﻿rel_path,simple_name,kind,module,lines,closure_category,verdict,referenced_by_count,referenced_by_sample,hap_pages,original_status
+com/lysoft/android/lyyd/attendance/adapter/a.java,a,Adapter,lyyd.attendance,169,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/attendance/widget/AttendanceContentLayout.java,AttendanceContentLayout,Widget,lyyd.attendance,55,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/attendance/widget/AttendanceSingleWeekView.java,AttendanceSingleWeekView,Widget,lyyd.attendance,85,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/base/b.java,b,Other,lyyd.base,21,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/base/base/a.java,a,Interface,lyyd.base,8,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/base/base/b.java,b,Other,lyyd.base,140,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/base/base/statecontroller/a.java,a,Other,lyyd.base,80,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/base/bean/AnalysisInBean.java,AnalysisInBean,Entity,lyyd.base,49,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,2,AnalysisOutBean(needs-audit);a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/base/bean/AnalysisOutBean.java,AnalysisOutBean,Entity,lyyd.base,31,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,2,a(needs-audit);a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/base/bean/FastSelect.java,FastSelect,Entity,lyyd.base,15,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,2,a(needs-audit);PersonSelectorFragment(deprecated),,needs-audit
+com/lysoft/android/lyyd/base/bean/SearchAllUser.java,SearchAllUser,Entity,lyyd.base,17,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,4,SearchAdapter(deprecated);a(needs-audit);PersonSearchAllFragment(deprecated);PersonSearchSelectedFragment(deprecated),,needs-audit
+com/lysoft/android/lyyd/base/bean/SelectorInfo.java,SelectorInfo,Entity,lyyd.base,31,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,4,IndicatorAdapter(deprecated);SelectorAdapter(deprecated);a(needs-audit);PersonSelectorFragment(deprecated),,needs-audit
+com/lysoft/android/lyyd/base/bean/a.java,a,Entity,lyyd.base,37,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,0,,,needs-audit
+com/lysoft/android/lyyd/base/c.java,c,Other,lyyd.base,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/base/d/a.java,a,Other,lyyd.base,57,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/base/d/b.java,b,Other,lyyd.base,63,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/base/e/a.java,a,Other,lyyd.base,138,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,14,MeetingActivity(mapped-covered);IssueMainLaunchActivity(launch-shell);IssueNotificationLaunchActivity(launch-shell);WorkApplyLaunchActivity(launch-shell);AchievementLaunchActivity(deprecated);ReimburseLaunchActivity(mapped-covered),,needs-audit
+com/lysoft/android/lyyd/base/f/a.java,a,Other,lyyd.base,21,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/base/g/a.java,a,Network,lyyd.base,67,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/base/g/b.java,b,Network,lyyd.base,19,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/base/globalinfo/a.java,a,Other,lyyd.base,28,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/base/globalinfo/b/a.java,a,Other,lyyd.base,33,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/base/globalinfo/c/a.java,a,Network,lyyd.base,28,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/base/globalinfo/d/a.java,a,Other,lyyd.base,55,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/base/h/a.java,a,Other,lyyd.base,441,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/base/i/b.java,b,Other,lyyd.base,29,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/base/i/c/a.java,a,Network,lyyd.base,36,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/base/i/d/a.java,a,Other,lyyd.base,252,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/base/i/e/a.java,a,Other,lyyd.base,145,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/base/j/a.java,a,Other,lyyd.base,119,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/base/j/b.java,b,Other,lyyd.base,111,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/base/j/d.java,d,Other,lyyd.base,47,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,3,MyApplication(needs-audit);AppAdapterV2(needs-audit);MainMinAppAdapter(needs-audit),,needs-audit
+com/lysoft/android/lyyd/base/j/e.java,e,Other,lyyd.base,18,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/base/j/f/a.java,a,Interface,lyyd.base,12,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/base/j/f/b.java,b,Other,lyyd.base,23,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/base/j/f/c/a.java,a,Network,lyyd.base,24,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/base/selector/view/a/a.java,a,Other,lyyd.base,38,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/base/selector/view/a/c.java,c,Interface,lyyd.base,11,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/base/widget/MobileCampusAbstractCustomContentCancelSureDialog.java,MobileCampusAbstractCustomContentCancelSureDialog,Dialog,lyyd.base,130,page-dialog,通用弹窗抽象基类（非独立页面）；HAP 以 ArkUI 弹窗/确认框承接,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/base/widget/a.java,a,Dialog,lyyd.base,79,page-dialog,模块内弹窗实现类（混淆名 a，包 lyyd/base/widget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/base/widget/b.java,b,Widget,lyyd.base,21,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/base/widget/c.java,c,Widget,lyyd.base,21,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/contact/a.java,a,Other,lyyd.contact,31,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/contact/adapter/ContactClassAddressBookAdapter.java,ContactClassAddressBookAdapter,Adapter,lyyd.contact,153,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/contact/adapter/a.java,a,Adapter,lyyd.contact,150,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/contact/adapter/b.java,b,Adapter,lyyd.contact,787,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/contact/adapter/c.java,c,Adapter,lyyd.contact,355,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/contact/adapter/d.java,d,Adapter,lyyd.contact,268,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/contact/adapter/e.java,e,Adapter,lyyd.contact,276,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/contact/adapter/f.java,f,Adapter,lyyd.contact,63,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/contact/adapter/g.java,g,Adapter,lyyd.contact,34,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/contact/b.java,b,Other,lyyd.contact,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/contact/c.java,c,Interface,lyyd.contact,8,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/contact/d/a.java,a,Other,lyyd.contact,69,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/contact/d/b.java,b,Other,lyyd.contact,41,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/contact/e/a.java,a,Network,lyyd.contact,105,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/contact/e/b.java,b,Network,lyyd.contact,23,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/contact/f/a.java,a,Other,lyyd.contact,675,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/contact/f/b.java,b,Other,lyyd.contact,119,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/contact/view/CustomContactSubFragment.java,CustomContactSubFragment,Fragment,lyyd.contact,58,page-fragment,APK 内无按名引用（短名/反射不可解析）；非现行页面入口，不迁移,0,,,needs-audit
+com/lysoft/android/lyyd/contact/widget/a.java,a,Widget,lyyd.contact,48,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/contact/widget/b.java,b,Widget,lyyd.contact,97,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/contact/widget/c.java,c,Widget,lyyd.contact,21,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/contact/widget/d.java,d,Widget,lyyd.contact,21,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/examination/a.java,a,Other,lyyd.examination,35,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/examination/b/a.java,a,Network,lyyd.examination,19,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/examination/b/b.java,b,Network,lyyd.examination,27,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/examination/b/c.java,c,Network,lyyd.examination,17,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/examination/b/d.java,d,Network,lyyd.examination,55,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/examination/b/e.java,e,Interface,lyyd.examination,10,support-interface,接口/回调契约（非页面）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/examination/b/f.java,f,Interface,lyyd.examination,12,support-interface,接口/回调契约（非页面）,1,b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/examination/b/g.java,g,Interface,lyyd.examination,10,support-interface,接口/回调契约（非页面）,1,c(needs-audit),,needs-audit
+com/lysoft/android/lyyd/examination/b/h.java,h,Interface,lyyd.examination,17,support-interface,接口/回调契约（非页面）,1,d(needs-audit),,needs-audit
+com/lysoft/android/lyyd/examination/c/a.java,a,Other,lyyd.examination,61,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/examination/c/b.java,b,Other,lyyd.examination,180,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/examination/c/c.java,c,Other,lyyd.examination,71,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/examination/c/d.java,d,Other,lyyd.examination,170,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/examination/d/a.java,a,Util,lyyd.examination,46,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/examination/d/b.java,b,Other,lyyd.examination,58,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/examination/entity/DeleteExamEntity.java,DeleteExamEntity,Entity,lyyd.examination,26,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,1,b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/examination/view/a.java,a,Interface,lyyd.examination,13,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/examination/view/b.java,b,Interface,lyyd.examination,15,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/examination/view/c.java,c,Interface,lyyd.examination,13,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/examination/view/d.java,d,Interface,lyyd.examination,19,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/examination/widget/MyExamAlarmReceiver.java,MyExamAlarmReceiver,Receiver,lyyd.examination,74,page-receiver,考试闹钟广播接收器（无按名引用）；HAP 未迁移系统闹钟广播（残余：后台提醒能力，非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/examination/widget/a.java,a,Dialog,lyyd.examination,90,page-dialog,模块内弹窗实现类（混淆名 a，包 lyyd/examination/widget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/examination/widget/b.java,b,Interface,lyyd.examination,8,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/examination/widget/c.java,c,Widget,lyyd.examination,159,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/feedback/a.java,a,Other,lyyd.feedback,83,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/feedback/adapter/FeedbackDetailPhotoAdapter.java,FeedbackDetailPhotoAdapter,Adapter,lyyd.feedback,68,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/feedback/b/a.java,a,Other,lyyd.feedback,316,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/feedback/widget/FeedbackCommentLayout.java,FeedbackCommentLayout,Widget,lyyd.feedback,40,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/feedback/widget/ScreenShotService.java,ScreenShotService,Service,lyyd.feedback,365,page-service,截屏反馈监听后台服务（Android 系统截屏监听）；HAP 未迁移同等后台截屏监听（残余：后台能力，非页面）；PermissionGrantDialog 属其依赖,2,a(needs-audit);c(needs-audit),,needs-audit
+com/lysoft/android/lyyd/feedback/widget/a.java,a,Dialog,lyyd.feedback,264,page-dialog,模块内弹窗实现类（混淆名 a，包 lyyd/feedback/widget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/inspection/DataBinderMapperImpl.java,DataBinderMapperImpl,Model,lyyd.inspection,74,page-model,Android DataBinding 生成胶水（编译期产物）；不迁移,0,,,needs-audit
+com/lysoft/android/lyyd/inspection/a.java,a,Other,lyyd.inspection,28,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/inspection/adapter/a.java,a,Adapter,lyyd.inspection,162,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/inspection/b/a.java,a,Network,lyyd.inspection,101,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/inspection/c/a.java,a,Other,lyyd.inspection,113,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/inspection/d/a.java,a,Other,lyyd.inspection,14,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/inspection/entity/CheckedRecordDetail.java,CheckedRecordDetail,Entity,lyyd.inspection,21,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,3,a(needs-audit);AddRecordActivity(deprecated);NewAddRecordActivity(mapped-covered),,needs-audit
+com/lysoft/android/lyyd/inspection/entity/Ldmc.java,Ldmc,Entity,lyyd.inspection,9,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,4,a(needs-audit);a(needs-audit);InspectionActivity(mapped-covered);InspectionDialog(covered-indirect),,needs-audit
+com/lysoft/android/lyyd/inspection/widget/a.java,a,Widget,lyyd.inspection,100,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/meeting/a.java,a,Other,lyyd.meeting,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/meeting/adapter/CompereAdapter.java,CompereAdapter,Adapter,lyyd.meeting,145,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/meeting/adapter/PersonAdapter.java,PersonAdapter,Adapter,lyyd.meeting,145,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/meeting/adapter/a.java,a,Adapter,lyyd.meeting,269,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/meeting/adapter/b.java,b,Adapter,lyyd.meeting,379,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/meeting/b.java,b,Other,lyyd.meeting,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/meeting/c.java,c,Other,lyyd.meeting,21,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/meeting/d/a.java,a,Network,lyyd.meeting,190,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/meeting/d/b.java,b,Network,lyyd.meeting,22,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/meeting/d/c.java,c,Network,lyyd.meeting,18,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/meeting/e/a.java,a,Other,lyyd.meeting,1202,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/meeting/e/b.java,b,Other,lyyd.meeting,123,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/meeting/e/c.java,c,Other,lyyd.meeting,60,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/meeting/entity/CanCreateMeeting.java,CanCreateMeeting,Entity,lyyd.meeting,9,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,3,a(needs-audit);a(needs-audit);c(needs-audit),,needs-audit
+com/lysoft/android/lyyd/meeting/entity/Entry.java,Entry,Entity,lyyd.meeting,30,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,2,CompereAdapter(needs-audit);PersonAdapter(needs-audit),,needs-audit
+com/lysoft/android/lyyd/meeting/entity/SendWay.java,SendWay,Entity,lyyd.meeting,9,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,3,a(needs-audit);a(needs-audit);AddMeetingActivity(mapped-covered),,needs-audit
+com/lysoft/android/lyyd/meeting/f/a.java,a,Other,lyyd.meeting,68,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/meeting/f/b.java,b,Other,lyyd.meeting,148,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/meeting/f/c.java,c,Other,lyyd.meeting,140,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/meeting/widget/AnnouncementEditText.java,AnnouncementEditText,Widget,lyyd.meeting,26,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/meeting/widget/BaseOutsidePersonItemView.java,BaseOutsidePersonItemView,Widget,lyyd.meeting,126,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,8,OPPNameImpl(needs-audit);OPPNameMailImpl(needs-audit);OPPNameSmsEmailImpl(needs-audit);OPPNameSmsImpl(needs-audit);OutsidePersonNItemView(needs-audit);OutsidePersonNMItemView(needs-audit),,needs-audit
+com/lysoft/android/lyyd/meeting/widget/InputEditText.java,InputEditText,Widget,lyyd.meeting,46,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/meeting/widget/OPPNameImpl.java,OPPNameImpl,Model,lyyd.meeting,65,page-model,会议外部人员姓名展示策略实现（被 OutsidePersonLayout 引用）；HAP 会议页外部人员展示承接，未逐行核对该装饰策略,1,OutsidePersonLayout(needs-audit),,needs-audit
+com/lysoft/android/lyyd/meeting/widget/OPPNameMailImpl.java,OPPNameMailImpl,Model,lyyd.meeting,73,page-model,会议外部人员邮箱展示策略实现（被 OutsidePersonLayout 引用）；HAP 会议页外部人员展示承接，未逐行核对该装饰策略,1,OutsidePersonLayout(needs-audit),,needs-audit
+com/lysoft/android/lyyd/meeting/widget/OPPNameSmsEmailImpl.java,OPPNameSmsEmailImpl,Model,lyyd.meeting,80,page-model,会议外部人员短信/邮箱展示策略实现（被 OutsidePersonLayout 引用）；HAP 会议页外部人员展示承接，未逐行核对该装饰策略,1,OutsidePersonLayout(needs-audit),,needs-audit
+com/lysoft/android/lyyd/meeting/widget/OPPNameSmsImpl.java,OPPNameSmsImpl,Model,lyyd.meeting,73,page-model,会议外部人员短信展示策略实现（被 OutsidePersonLayout 引用）；HAP 会议页外部人员展示承接，未逐行核对该装饰策略,1,OutsidePersonLayout(needs-audit),,needs-audit
+com/lysoft/android/lyyd/meeting/widget/OutsidePersonLayout.java,OutsidePersonLayout,Widget,lyyd.meeting,130,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,6,AddMeetingActivity(mapped-covered);OPPNameImpl(needs-audit);OPPNameMailImpl(needs-audit);OPPNameSmsEmailImpl(needs-audit);OPPNameSmsImpl(needs-audit);a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/meeting/widget/OutsidePersonNItemView.java,OutsidePersonNItemView,Widget,lyyd.meeting,57,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,4,OPPNameImpl(needs-audit);OutsidePersonNMItemView(needs-audit);OutsidePersonNSItemView(needs-audit);OutsidePersonNSMItemView(needs-audit),,needs-audit
+com/lysoft/android/lyyd/meeting/widget/OutsidePersonNMItemView.java,OutsidePersonNMItemView,Widget,lyyd.meeting,56,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,OPPNameMailImpl(needs-audit),,needs-audit
+com/lysoft/android/lyyd/meeting/widget/OutsidePersonNSItemView.java,OutsidePersonNSItemView,Widget,lyyd.meeting,56,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,2,OPPNameSmsImpl(needs-audit);OutsidePersonNSMItemView(needs-audit),,needs-audit
+com/lysoft/android/lyyd/meeting/widget/OutsidePersonNSMItemView.java,OutsidePersonNSMItemView,Widget,lyyd.meeting,55,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,OPPNameSmsEmailImpl(needs-audit),,needs-audit
+com/lysoft/android/lyyd/meeting/widget/a/a.java,a,Interface,lyyd.meeting,14,support-interface,接口/回调契约（非页面）,4,OPPNameImpl(needs-audit);OPPNameMailImpl(needs-audit);OPPNameSmsEmailImpl(needs-audit);OPPNameSmsImpl(needs-audit),,needs-audit
+com/lysoft/android/lyyd/meeting/widget/b.java,b,Dialog,lyyd.meeting,202,page-dialog,模块内弹窗实现类（混淆名 b，包 lyyd/meeting/widget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/meeting/widget/c.java,c,Widget,lyyd.meeting,41,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/meeting/widget/d.java,d,Widget,lyyd.meeting,52,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/meeting/widget/e.java,e,Widget,lyyd.meeting,134,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/a/a.java,a,Other,lyyd.oa.a,28,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/a/b/a.java,a,Network,lyyd.oa.a,100,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/a/c/a.java,a,Other,lyyd.oa.a,462,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/b/a.java,a,Other,lyyd.oa.b,28,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/b/b.java,b,Other,lyyd.oa.b,28,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/oa/b/c/a.java,a,Network,lyyd.oa.b,79,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/b/d/a.java,a,Other,lyyd.oa.b,540,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/c/a.java,a,Other,lyyd.oa.c,28,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/c/b.java,b,Other,lyyd.oa.c,198,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/c/c/a.java,a,Other,lyyd.oa.c,51,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/c/c/b.java,b,Other,lyyd.oa.c,25,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/c/d/a.java,a,Network,lyyd.oa.c,170,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/c/e/a.java,a,Other,lyyd.oa.c,808,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/d/a.java,a,Other,lyyd.oa.d,28,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/d/b/a.java,a,Network,lyyd.oa.d,54,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/d/c/a.java,a,Other,lyyd.oa.d,286,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/d/d/a.java,a,Other,lyyd.oa.d,30,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/issue/adapter/a.java,a,Adapter,lyyd.oa.issue,209,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/issue/widget/IssueDetailItemView.java,IssueDetailItemView,Widget,lyyd.oa.issue,48,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/selector/adapter/a.java,a,Adapter,lyyd.oa.selector,239,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/todo/adapter/EntryAdapter.java,EntryAdapter,Adapter,lyyd.oa.todo,189,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,2,SelectorLayout(covered-indirect);j(needs-audit),,needs-audit
+com/lysoft/android/lyyd/oa/todo/adapter/TodoFastreplyAdapter.java,TodoFastreplyAdapter,Adapter,lyyd.oa.todo,73,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/todo/adapter/a.java,a,Adapter,lyyd.oa.todo,213,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/todo/entity/ElectronicSignDetailBean.java,ElectronicSignDetailBean,Entity,lyyd.oa.todo,389,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,4,a(needs-audit);TodoDetailActivity(mapped-covered);TodoProcedureActivity(mapped-covered);g(needs-audit),,needs-audit
+com/lysoft/android/lyyd/oa/todo/entity/ElectronicSignHtmlBean.java,ElectronicSignHtmlBean,Entity,lyyd.oa.todo,26,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,2,a(needs-audit);TodoProcedureActivity(mapped-covered),,needs-audit
+com/lysoft/android/lyyd/oa/todo/entity/Entry.java,Entry,Entity,lyyd.oa.todo,30,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,5,EntryAdapter(needs-audit);SelectorLayout(covered-indirect);i(covered-indirect);j(needs-audit);WorkApplyFormConfigActivity(mapped-covered),,needs-audit
+com/lysoft/android/lyyd/oa/todo/entity/a.java,a,Entity,lyyd.oa.todo,46,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/todo/view/a.java,a,Interface,lyyd.oa.todo,8,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/todo/view/b.java,b,Other,lyyd.oa.todo,346,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/todo/widget/DocNumberItemView.java,DocNumberItemView,Widget,lyyd.oa.todo,44,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/todo/widget/DownloadDialog.java,DownloadDialog,Dialog,lyyd.oa.todo,18,page-dialog,待办附件下载弹窗（内嵌 Todo 模块）；HAP TodoDetailPage 附件经 FilePreviewHelper 打开，下载进度弹窗未单独迁移（残余）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/oa/todo/widget/SelectWidgetDialog.java,SelectWidgetDialog,Dialog,lyyd.oa.todo,74,page-dialog,待办小组件选择弹窗；HAP R7 已有 2x2 待办/考试卡片，选择弹窗未单独迁移（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/todo/widget/a.java,a,Widget,lyyd.oa.todo,52,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/todo/widget/b.java,b,Widget,lyyd.oa.todo,135,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/todo/widget/c.java,c,Widget,lyyd.oa.todo,208,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/todo/widget/d.java,d,Widget,lyyd.oa.todo,262,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/todo/widget/e.java,e,Dialog,lyyd.oa.todo,206,page-dialog,模块内弹窗实现类（混淆名 e，包 lyyd/oa/todo/widget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/todo/widget/g.java,g,Dialog,lyyd.oa.todo,76,page-dialog,模块内弹窗实现类（混淆名 g，包 lyyd/oa/todo/widget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/todo/widget/j.java,j,Widget,lyyd.oa.todo,239,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,4,EditTodoDetailActivity(mapped-covered);b(needs-audit);WorkApplyEditActivity(mapped-covered);WorkApplyFormConfigActivity(mapped-covered),,needs-audit
+com/lysoft/android/lyyd/oa/todo/widget/k.java,k,Widget,lyyd.oa.todo,87,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/todo/widget/l.java,l,Widget,lyyd.oa.todo,47,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/todo/widget/r/a.java,a,Interface,lyyd.oa.todo,10,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/todo/widget/r/b.java,b,Interface,lyyd.oa.todo,10,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/todo/widget/r/c.java,c,Widget,lyyd.oa.todo,38,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/todo/widget/s/a.java,a,Widget,lyyd.oa.todo,26,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/workapply/adapter/a.java,a,Adapter,lyyd.oa.workapply,162,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/workapply/adapter/b.java,b,Adapter,lyyd.oa.workapply,227,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/workapply/entity/ScreenGroup.java,ScreenGroup,Entity,lyyd.oa.workapply,11,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,2,a(needs-audit);WorkApplyScreenActivity(mapped-covered),,needs-audit
+com/lysoft/android/lyyd/oa/workapply/widget/AutoExpandableListView.java,AutoExpandableListView,Widget,lyyd.oa.workapply,27,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/oa/workapply/widget/AutoGridView.java,AutoGridView,Widget,lyyd.oa.workapply,110,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/reimburse/a.java,a,Other,lyyd.reimburse,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/reimburse/b.java,b,Other,lyyd.reimburse,40,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/reimburse/d/a.java,a,Network,lyyd.reimburse,16,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/reimburse/d/b.java,b,Network,lyyd.reimburse,36,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/reimburse/e/a.java,a,Other,lyyd.reimburse,62,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/DataBinderMapperImpl.java,DataBinderMapperImpl,Model,lyyd.report,78,page-model,Android DataBinding 生成胶水（编译期产物）；不迁移,0,,,needs-audit
+com/lysoft/android/lyyd/report/MainActivity.java,MainActivity,Activity,lyyd.report,53,page-activity,非产品测试壳（52行 WebView 测试页；HAP Index 映射的是 mobile_campus.module.MainActivity）；不迁移,0,,,needs-audit
+com/lysoft/android/lyyd/report/a/a.java,a,Other,lyyd.report,16,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,MyApplication(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/a/b/a/a.java,a,Other,lyyd.report,162,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/a/b/a/b.java,b,Other,lyyd.report,16,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/a/b/a/c.java,c,Other,lyyd.report,156,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/a/a/a/a.java,a,Other,lyyd.report.baseapp,90,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/a/a/b/a.java,a,Interface,lyyd.report.baseapp,27,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/a/a/b/b.java,b,Other,lyyd.report.baseapp,74,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,DayCourseWidgetProvider(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/a/a/b/c.java,c,Other,lyyd.report.baseapp,10,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,DBYBG3_SQLiteOpenHelper(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/a/a/b/d.java,d,Other,lyyd.report.baseapp,44,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,5,a(needs-audit);a(needs-audit);a(needs-audit);a(needs-audit);b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/a/a/b/e.java,e,Other,lyyd.report.baseapp,20,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,MyExamAlarmReceiver(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/a/a/b/g/b.java,b,Other,lyyd.report.baseapp,44,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/a/b/a/a.java,a,Util,lyyd.report.baseapp,49,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/a/b/a/c.java,c,Other,lyyd.report.baseapp,41,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,2,WebViewFragment(covered-indirect);a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/a/b/a/d.java,d,Other,lyyd.report.baseapp,36,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,c(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/a/b/a/e.java,e,Other,lyyd.report.baseapp,39,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/a/b/b/b/a.java,a,Other,lyyd.report.baseapp,13,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/a/b/b/b/c/a.java,a,Network,lyyd.report.baseapp,25,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/a/b/b/b/c/b.java,b,Interface,lyyd.report.baseapp,12,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/a/b/b/c/a.java,a,Other,lyyd.report.baseapp,25,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/a/b/b/c/b/a.java,a,Other,lyyd.report.baseapp,135,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/a/b/b/c/b/b/a.java,a,Other,lyyd.report.baseapp,14,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/a/b/b/c/b/c/a.java,a,Other,lyyd.report.baseapp,24,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/a/b/b/c/b/d/a.java,a,Other,lyyd.report.baseapp,74,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/a/b/b/c/c/a.java,a,Other,lyyd.report.baseapp,63,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/a/b/b/c/c/c.java,c,Other,lyyd.report.baseapp,42,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,6,ContactFragment(mapped-covered);WeekPagerAdapter(covered-indirect);SchoolEntityUtils(covered-indirect);ChooseEnvironmentActivity(non-product);DispatchActivity(covered-indirect);ScheduleHeadAdapter(covered-indirect),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/b/a.java,a,Dialog,lyyd.report.baseapp,124,page-dialog,模块内弹窗实现类（混淆名 a，包 lyyd/report/baseapp/b）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/b/b.java,b,Dialog,lyyd.report.baseapp,107,page-dialog,模块内弹窗实现类（混淆名 b，包 lyyd/report/baseapp/b）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/b/d.java,d,Dialog,lyyd.report.baseapp,105,page-dialog,模块内弹窗实现类（混淆名 d，包 lyyd/report/baseapp/b）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/b/e.java,e,Dialog,lyyd.report.baseapp,112,page-dialog,模块内弹窗实现类（混淆名 e，包 lyyd/report/baseapp/b）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/a/a/a.java,a,Other,lyyd.report.baseapp,43,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/a/b/a/a.java,a,Dialog,lyyd.report.baseapp,61,page-dialog,模块内弹窗实现类（混淆名 a，包 lyyd/report/baseapp/c/a/b/a）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/a/c/a/a.java,a,Other,lyyd.report.baseapp,35,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/a/c/a/b/a.java,a,Other,lyyd.report.baseapp,83,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/a/a.java,a,Other,lyyd.report.baseapp,7,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/a/b.java,b,Interface,lyyd.report.baseapp,14,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/a/c.java,c,Interface,lyyd.report.baseapp,16,support-interface,接口/回调契约（非页面）,8,a(needs-audit);b(needs-audit);a(needs-audit);a(needs-audit);a(needs-audit);a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/b/a/a.java,a,Other,lyyd.report.baseapp,44,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/b/a/b/a.java,a,Interface,lyyd.report.baseapp,14,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/b/a/b/b.java,b,Interface,lyyd.report.baseapp,25,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/b/a/b/c.java,c,Network,lyyd.report.baseapp,20,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/b/a/b/d.java,d,Network,lyyd.report.baseapp,63,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/b/a/c/a.java,a,Other,lyyd.report.baseapp,34,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/b/a/c/b.java,b,Other,lyyd.report.baseapp,331,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/b/a/d/a.java,a,Other,lyyd.report.baseapp,578,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/b/a/e/a.java,a,Interface,lyyd.report.baseapp,18,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/b/a/e/b.java,b,Interface,lyyd.report.baseapp,10,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/b/b/a.java,a,Other,lyyd.report.baseapp,22,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/b/b/b/a.java,a,Network,lyyd.report.baseapp,48,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/b/b/b/b.java,b,Interface,lyyd.report.baseapp,11,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/b/c/a/a.java,a,Interface,lyyd.report.baseapp,12,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/b/c/b/a.java,a,Other,lyyd.report.baseapp,93,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/b/c/b/b.java,b,Other,lyyd.report.baseapp,62,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/b/d/a.java,a,Interface,lyyd.report.baseapp,11,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/b/d/c.java,c,Interface,lyyd.report.baseapp,21,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/b/d/d/a.java,a,Interface,lyyd.report.baseapp,10,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/b/d/d/b.java,b,Network,lyyd.report.baseapp,13,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/b/e/a.java,a,Other,lyyd.report.baseapp,45,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/b/e/b/a.java,a,Interface,lyyd.report.baseapp,12,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/b/e/b/b.java,b,Network,lyyd.report.baseapp,41,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/c/a.java,a,Other,lyyd.report.baseapp,23,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/c/b/a.java,a,Interface,lyyd.report.baseapp,16,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/c/b/b.java,b,Network,lyyd.report.baseapp,49,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/c/c/a.java,a,Other,lyyd.report.baseapp,54,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/c/c/b.java,b,Other,lyyd.report.baseapp,80,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/c/d/a.java,a,Interface,lyyd.report.baseapp,12,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/c/d/b.java,b,Interface,lyyd.report.baseapp,14,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/d/a.java,a,Other,lyyd.report.baseapp,209,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/d/b.java,b,Other,lyyd.report.baseapp,84,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/d/c.java,c,Other,lyyd.report.baseapp,25,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/c/b/d/d.java,d,Other,lyyd.report.baseapp,16,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/common/constant/normalconstant/netconstant/a.java,a,Other,lyyd.report.baseapp,72,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/common/constant/normalconstant/netconstant/b.java,b,Other,lyyd.report.baseapp,83,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,2,a(needs-audit);a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/common/constant/normalconstant/netconstant/c.java,c,Interface,lyyd.report.baseapp,13,support-interface,接口/回调契约（非页面）,34,a(needs-audit);b(needs-audit);b(needs-audit);a(needs-audit);a(needs-audit);a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/common/constant/normalconstant/netconstant/d.java,d,Other,lyyd.report.baseapp,63,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,25,a(needs-audit);a(covered-indirect);b(needs-audit);a(needs-audit);a(needs-audit);a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/common/util/datautil/dbutil/DBYBG3_SQLiteOpenHelper.java,DBYBG3_SQLiteOpenHelper,Util,lyyd.report.baseapp,77,support-util,工具类（非页面）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/common/util/datautil/dbutil/a/a.java,a,Util,lyyd.report.baseapp,35,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/common/util/datautil/dbutil/b/a.java,a,Util,lyyd.report.baseapp,31,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/common/util/datautil/dbutil/c/a.java,a,Util,lyyd.report.baseapp,42,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/common/util/datautil/netutil/b.java,b,Util,lyyd.report.baseapp,52,support-util,工具类（非页面）,7,a(needs-audit);a(needs-audit);a(needs-audit);a(needs-audit);a(needs-audit);a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/common/util/datautil/netutil/d.java,d,Util,lyyd.report.baseapp,18,support-util,工具类（非页面）,2,b(covered-indirect);a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/common/util/datautil/netutil/e.java,e,Util,lyyd.report.baseapp,55,support-util,工具类（非页面）,49,a(needs-audit);b(needs-audit);a(needs-audit);a(needs-audit);a(needs-audit);b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/common/util/datautil/netutil/f.java,f,Util,lyyd.report.baseapp,425,support-util,工具类（非页面）,5,BaseActivityEx(covered-indirect);a(needs-audit);c(needs-audit);b(covered-indirect);b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/common/util/datautil/schoolutil/SchoolEntity.java,SchoolEntity,Entity,lyyd.report.baseapp,220,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,7,a(covered-indirect);SchoolEntityUtils(covered-indirect);a(needs-audit);SchoolItemAdapter(covered-indirect);ChooseSchoolActivity(mapped-covered);MobileCampusLoginNewActivity(mapped-covered),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/lifemanager/a.java,a,Interface,lyyd.report.baseapp,16,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/lifemanager/b.java,b,Interface,lyyd.report.baseapp,10,support-interface,接口/回调契约（非页面）,2,a(needs-audit);MyApplication(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/lifemanager/c.java,c,Interface,lyyd.report.baseapp,17,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/lifemanager/d/a.java,a,Other,lyyd.report.baseapp,110,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/lifemanager/d/b.java,b,Other,lyyd.report.baseapp,16,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,7,a(needs-audit);a(needs-audit);a(needs-audit);CommomAlarmReceiver(covered-indirect);a(needs-audit);JPushRouteUtil(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/module/login/entity/SumbitCommonEntity.java,SumbitCommonEntity,Entity,lyyd.report.baseapp,134,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,3,InitSumbitCommonEntity(covered-indirect);CommonLoginBySSOSumbitEntity(needs-audit);LoginSumbitEntity(covered-indirect),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/module/main/index/entity/GetHomePageListEntity.java,GetHomePageListEntity,Entity,lyyd.report.baseapp,93,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,3,a(needs-audit);MainMessageItem(needs-audit);WebViewLayout(deprecated),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/module/main/index/widget/a.java,a,Widget,lyyd.report.baseapp,34,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/module/main/index/widget/b.java,b,Widget,lyyd.report.baseapp,106,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/entity/OddEvenWeek.java,OddEvenWeek,Enum,lyyd.report.baseapp,20,support-enum,枚举/常量（含个别误归类的工具类；非页面）,3,ChooseCourseWeekAdapter(covered-indirect);b(needs-audit);i(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/entity/SchoolEntity.java,SchoolEntity,Entity,lyyd.report.baseapp,144,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,2,c(needs-audit);DispatchActivity(covered-indirect),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/entity/a.java,a,Entity,lyyd.report.baseapp,187,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/module/gettimetable/entity/CheckUpdateEntity.java,CheckUpdateEntity,Entity,lyyd.report.baseapp,17,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,3,b(needs-audit);d(needs-audit);b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/module/gettimetable/entity/SingleDayCourseEntity.java,SingleDayCourseEntity,Entity,lyyd.report.baseapp,28,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,18,a(needs-audit);c(needs-audit);a(needs-audit);a(needs-audit);h(covered-indirect);j(covered-indirect),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/module/lbs/entity/AmapLocationEntity.java,AmapLocationEntity,Entity,lyyd.report.baseapp,17,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/module/lbs/entity/BDLocationEntity.java,BDLocationEntity,Entity,lyyd.report.baseapp,27,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,1,b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/module/lbs/entity/LocationEntity.java,LocationEntity,Entity,lyyd.report.baseapp,75,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,11,a(needs-audit);AmapLocationEntity(needs-audit);BDLocationEntity(needs-audit);a(needs-audit);b(needs-audit);LightAppActivity(deprecated),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/module/lbs/sdk/ILBSSdkFactory$LSBTYPE.java,ILBSSdkFactory$LSBTYPE,Enum,lyyd.report.baseapp,8,support-enum,枚举/常量（含个别误归类的工具类；非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/module/lbs/sdk/a.java,a,Interface,lyyd.report.baseapp,10,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/module/lbs/sdk/b.java,b,Interface,lyyd.report.baseapp,12,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/module/lbs/sdk/c/a.java,a,Other,lyyd.report.baseapp,139,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/module/lbs/sdk/c/b.java,b,Other,lyyd.report.baseapp,141,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/module/sso/impl/common/CommonLoginBySSOSumbitEntity.java,CommonLoginBySSOSumbitEntity,Entity,lyyd.report.baseapp,45,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,1,b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/module/sso/impl/common/a.java,a,Other,lyyd.report.baseapp,42,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/push/entity/MessageInfo.java,MessageInfo,Entity,lyyd.report.baseapp,17,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,8,a(needs-audit);b(needs-audit);a(needs-audit);a(needs-audit);SocialFragment(deprecated);SocialFragmentEx(covered-indirect),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/push/entity/MessageReportItem.java,MessageReportItem,Entity,lyyd.report.baseapp,80,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,2,MobileCampusMessageReportItemBinding(needs-audit);MobileCampusMessageReportItemBindingImpl(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/webview/a.java,a,Other,lyyd.report.baseapp,22,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/webview/b/a.java,a,Other,lyyd.report.baseapp,75,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/webview/c/a.java,a,Interface,lyyd.report.baseapp,10,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/webview/c/b.java,b,Network,lyyd.report.baseapp,14,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/webview/c/c.java,c,Network,lyyd.report.baseapp,92,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/webview/c/d.java,d,Network,lyyd.report.baseapp,24,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,1,b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/webview/d/a.java,a,Other,lyyd.report.baseapp,40,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/webview/d/b.java,b,Other,lyyd.report.baseapp,21,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/webview/entity/JsInterFaceAccessIPEntity.java,JsInterFaceAccessIPEntity,Entity,lyyd.report.baseapp,17,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,4,a(needs-audit);a(needs-audit);b(needs-audit);a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/webview/widget/LocationAccessDialog.java,LocationAccessDialog,Dialog,lyyd.report.baseapp,78,page-dialog,WebView 定位权限提示弹窗（通用基础弹窗）；HAP 系统授权/WebView 权限提示替代,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/webview/widget/a.java,a,Widget,lyyd.report.baseapp,20,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/weiget/GuideView/BuildException.java,BuildException,Widget,lyyd.report.baseapp,21,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,e(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/weiget/GuideView/MaskView.java,MaskView,Widget,lyyd.report.baseapp,387,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,2,a(needs-audit);d(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/weiget/GuideView/a.java,a,Widget,lyyd.report.baseapp,30,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/weiget/GuideView/b.java,b,Interface,lyyd.report.baseapp,19,support-interface,接口/回调契约（非页面）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/weiget/GuideView/c.java,c,Entity,lyyd.report.baseapp,97,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/weiget/GuideView/d.java,d,Widget,lyyd.report.baseapp,228,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/weiget/GuideView/e.java,e,Widget,lyyd.report.baseapp,134,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/weiget/GuideView/f.java,f,Interface,lyyd.report.baseapp,8,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/weiget/SocialDialog.java,SocialDialog,Dialog,lyyd.report.baseapp,142,page-dialog,动态/集市分享弹窗（被 MyPostAdapter/MarketItemAdapter 等 covered/mapped 类引用）；HAP 以系统 ShareKit/分享能力替代,7,o(covered-indirect);MyPostAdapter(covered-indirect);MarketItemAdapter(covered-indirect);MarkDetailActivity(mapped-covered);NewsAdapter(covered-indirect);PostItemAdapter(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/weiget/a.java,a,Dialog,lyyd.report.baseapp,270,page-dialog,模块内弹窗实现类（混淆名 a，包 lyyd/report/baseapp/work/multimodule/weiget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/weiget/b.java,b,Dialog,lyyd.report.baseapp,229,page-dialog,模块内弹窗实现类（混淆名 b，包 lyyd/report/baseapp/work/multimodule/weiget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/weiget/c.java,c,Dialog,lyyd.report.baseapp,192,page-dialog,模块内弹窗实现类（混淆名 c，包 lyyd/report/baseapp/work/multimodule/weiget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/weiget/d.java,d,Widget,lyyd.report.baseapp,204,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/weiget/dialog/AbstractOnlyListViewDialog.java,AbstractOnlyListViewDialog,Dialog,lyyd.report.baseapp,56,page-dialog,通用列表选择弹窗基类（框架 UI 基建）,3,d(needs-audit);f(needs-audit);b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/weiget/dialog/OnlyTextListViewDialogAdapter.java,OnlyTextListViewDialogAdapter,Adapter,lyyd.report.baseapp,19,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,2,d(needs-audit);b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/weiget/dialog/a.java,a,Widget,lyyd.report.baseapp,36,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/weiget/dialog/b.java,b,Interface,lyyd.report.baseapp,10,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/weiget/dialog/c.java,c,Interface,lyyd.report.baseapp,8,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/weiget/dialog/d.java,d,Dialog,lyyd.report.baseapp,50,page-dialog,模块内弹窗实现类（混淆名 d，包 lyyd/report/baseapp/work/multimodule/weiget/dialog）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/weiget/f.java,f,Dialog,lyyd.report.baseapp,9,page-dialog,模块内弹窗实现类（混淆名 f，包 lyyd/report/baseapp/work/multimodule/weiget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baseapp/work/multimodule/weiget/g.java,g,Dialog,lyyd.report.baseapp,59,page-dialog,模块内弹窗实现类（混淆名 g，包 lyyd/report/baseapp/work/multimodule/weiget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/a/a/a.java,a,Other,lyyd.report.baselibrary,23,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/b/a/a.java,a,Other,lyyd.report.baselibrary,10,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/b/a/b.java,b,Interface,lyyd.report.baselibrary,30,support-interface,接口/回调契约（非页面）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/b/a/c/a.java,a,Other,lyyd.report.baselibrary,89,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/b/b/a/a.java,a,Other,lyyd.report.baselibrary,10,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/b/b/a/b.java,b,Interface,lyyd.report.baselibrary,27,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/b/b/a/c.java,c,Interface,lyyd.report.baselibrary,14,support-interface,接口/回调契约（非页面）,4,a(needs-audit);a(needs-audit);a(needs-audit);a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/b/b/a/d/a.java,a,Other,lyyd.report.baselibrary,25,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,DBYBG3_SQLiteOpenHelper(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/b/b/a/d/b.java,b,Other,lyyd.report.baselibrary,194,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/b/c/a.java,a,Interface,lyyd.report.baselibrary,17,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/b/c/b.java,b,Interface,lyyd.report.baselibrary,10,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/b/c/c.java,c,Interface,lyyd.report.baselibrary,19,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/b/c/d.java,d,Other,lyyd.report.baselibrary,10,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/b/c/f/a.java,a,Other,lyyd.report.baselibrary,230,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/b/c/f/b.java,b,Other,lyyd.report.baselibrary,139,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/b/c/f/c.java,c,Other,lyyd.report.baselibrary,109,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/b/d/a.java,a,Other,lyyd.report.baselibrary,23,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/b/d/b/a.java,a,Other,lyyd.report.baselibrary,17,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/b/d/c/a.java,a,Other,lyyd.report.baselibrary,7,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/c/a.java,a,Other,lyyd.report.baselibrary,7,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/common/activity/b.java,b,Interface,lyyd.report.baselibrary,10,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/common/activity/c.java,c,Interface,lyyd.report.baselibrary,10,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/common/activity/controller/stateview/a.java,a,Other,lyyd.report.baselibrary,58,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/common/activity/controller/stateview/b.java,b,Other,lyyd.report.baselibrary,112,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/common/activity/d.java,d,Interface,lyyd.report.baselibrary,10,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/common/activity/e.java,e,Interface,lyyd.report.baselibrary,8,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/common/adapter/b/a.java,a,Adapter,lyyd.report.baselibrary,12,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/common/adapter/b/b/a.java,a,Adapter,lyyd.report.baselibrary,31,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/common/adapter/b/b/b.java,b,Adapter,lyyd.report.baselibrary,31,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/common/adapter/b/b/c.java,c,Adapter,lyyd.report.baselibrary,32,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,1,RVSimpleAdapter(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/common/adapter/b/b/d.java,d,Adapter,lyyd.report.baselibrary,31,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,1,RVSimpleAdapter(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/common/adapter/b/b/e.java,e,Adapter,lyyd.report.baselibrary,60,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/common/adapter/recycler/base/RVBaseAdapter.java,RVBaseAdapter,Adapter,lyyd.report.baselibrary,59,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,1,RVSimpleAdapter(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/common/adapter/recycler/base/RVBaseViewHolder.java,RVBaseViewHolder,Adapter,lyyd.report.baselibrary,22,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,7,a(needs-audit);b(needs-audit);c(needs-audit);d(needs-audit);e(needs-audit);RVBaseAdapter(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/common/adapter/recycler/base/RVSimpleAdapter.java,RVSimpleAdapter,Adapter,lyyd.report.baselibrary,71,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/common/adapter/recycler/base/a.java,a,Interface,lyyd.report.baselibrary,14,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/common/adapter/recycler/base/b.java,b,Adapter,lyyd.report.baselibrary,17,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,1,RVBaseAdapter(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/common/interfaces/a.java,a,Other,lyyd.report.baselibrary,21,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/polymerization/PolymerizationBean.java,PolymerizationBean,Entity,lyyd.report.baselibrary,56,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/polymerization/a.java,a,Other,lyyd.report.baselibrary,13,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/sdk/crashcollector/CrashReportService.java,CrashReportService,Service,lyyd.report.baselibrary,73,page-service,第三方崩溃采集 SDK 服务（无按名引用）；非业务页面，不迁移（残余：崩溃上报能力未对齐）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/sdk/crashcollector/CrashService.java,CrashService,Service,lyyd.report.baselibrary,12,page-service,第三方崩溃采集 SDK 服务（无按名引用）；非业务页面，不迁移（残余：崩溃上报能力未对齐）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/sdk/dao/net/a.java,a,Network,lyyd.report.baselibrary,12,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/sdk/dao/net/c.java,c,Interface,lyyd.report.baselibrary,19,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/sdk/dao/net/d.java,d,Interface,lyyd.report.baselibrary,12,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/sdk/dao/net/e.java,e,Network,lyyd.report.baselibrary,20,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/sdk/dao/net/f.java,f,Network,lyyd.report.baselibrary,10,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,8,a(needs-audit);c(needs-audit);c(needs-audit);a(needs-audit);a(needs-audit);c(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/sdk/dao/net/impl/a.java,a,Network,lyyd.report.baselibrary,10,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/sdk/tuikit/TuikitFileProvider.java,TuikitFileProvider,Provider,lyyd.report.baselibrary,8,page-provider,腾讯 IM SDK FileProvider（无按名引用）；SDK 内部，不迁移,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/sdk/umeng/MeizuTestReceiver.java,MeizuTestReceiver,Receiver,lyyd.report.baselibrary,8,page-receiver,友盟/魅族推送 SDK 测试接收器（无按名引用）；SDK 内部，不迁移,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/DBUtil.java,DBUtil,Util,lyyd.report.baselibrary,141,support-util,工具类（非页面）,3,a(needs-audit);b(needs-audit);a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/DeviceUuidFactory.java,DeviceUuidFactory,Util,lyyd.report.baselibrary,43,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/a.java,a,Util,lyyd.report.baselibrary,62,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/album/a.java,a,Util,lyyd.report.baselibrary,70,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/album/b.java,b,Util,lyyd.report.baselibrary,27,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/album/c.java,c,Interface,lyyd.report.baselibrary,11,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/b.java,b,Util,lyyd.report.baselibrary,41,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/g.java,g,Util,lyyd.report.baselibrary,394,support-util,工具类（非页面）,5,a(deprecated);b(needs-audit);a(needs-audit);a(needs-audit);a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/h.java,h,Util,lyyd.report.baselibrary,27,support-util,工具类（非页面）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/j0/a.java,a,Util,lyyd.report.baselibrary,195,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/k0/a.java,a,Util,lyyd.report.baselibrary,41,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/l0/a.java,a,Util,lyyd.report.baselibrary,56,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/l0/b.java,b,Interface,lyyd.report.baselibrary,12,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/l0/c.java,c,Util,lyyd.report.baselibrary,106,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/l0/d.java,d,Util,lyyd.report.baselibrary,102,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/l0/e.java,e,Util,lyyd.report.baselibrary,109,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/l0/f.java,f,Interface,lyyd.report.baselibrary,12,support-interface,接口/回调契约（非页面）,1,MarketFragment(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/l0/h/a.java,a,Util,lyyd.report.baselibrary,25,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/m0/a.java,a,Interface,lyyd.report.baselibrary,14,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/m0/b.java,b,Util,lyyd.report.baselibrary,211,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/m0/c.java,c,Util,lyyd.report.baselibrary,135,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/m0/d.java,d,Interface,lyyd.report.baselibrary,14,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/m0/e.java,e,Util,lyyd.report.baselibrary,105,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/m0/f.java,f,Util,lyyd.report.baselibrary,260,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/n0/a.java,a,Util,lyyd.report.baselibrary,52,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/o.java,o,Util,lyyd.report.baselibrary,52,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/permission/widget/PermissionGrantDialog.java,PermissionGrantDialog,Dialog,lyyd.report.baselibrary,126,page-dialog,权限授权提示弹窗（框架权限基建，被 ScreenShotService 引用）；HAP 使用系统权限弹窗,1,ScreenShotService(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/permission/widget/a.java,a,Dialog,lyyd.report.baselibrary,79,page-dialog,模块内弹窗实现类（混淆名 a，包 lyyd/report/baselibrary/framework/util/permission/widget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/txAiHelper/a.java,a,Util,lyyd.report.baselibrary,95,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/txAiHelper/b.java,b,Util,lyyd.report.baselibrary,18,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/u.java,u,Util,lyyd.report.baselibrary,44,support-util,工具类（非页面）,1,f(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/xpopup/LoadingDialog.java,LoadingDialog,Dialog,lyyd.report.baselibrary,51,page-dialog,xpopup 加载中弹窗（通用 UI 基建）；HAP LoadingView/LoadingProgress 替代,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/xpopup/a.java,a,Util,lyyd.report.baselibrary,131,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/util/z.java,z,Util,lyyd.report.baselibrary,99,support-util,工具类（非页面）,2,c(needs-audit);b(covered-indirect),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/webLocationApi/LocationChangeBean.java,LocationChangeBean,Entity,lyyd.report.baselibrary,44,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/webLocationApi/a.java,a,Other,lyyd.report.baselibrary,13,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/CustomInsetLinearLayout.java,CustomInsetLinearLayout,Widget,lyyd.report.baselibrary,46,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/CustomInsetRelativeLayout.java,CustomInsetRelativeLayout,Widget,lyyd.report.baselibrary,46,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/DragFloatActionButton.java,DragFloatActionButton,Widget,lyyd.report.baselibrary,101,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/IOSToggleButton/IOSToggleButton.java,IOSToggleButton,Widget,lyyd.report.baselibrary,327,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,14,a(needs-audit);b(needs-audit);c(needs-audit);d(needs-audit);e(needs-audit);f(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/IOSToggleButton/a/a/a.java,a,Widget,lyyd.report.baselibrary,134,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/IOSToggleButton/a/a/b.java,b,Widget,lyyd.report.baselibrary,102,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/IOSToggleButton/a/a/c.java,c,Widget,lyyd.report.baselibrary,34,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/IOSToggleButton/a/a/d.java,d,Widget,lyyd.report.baselibrary,18,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,IOSToggleButton(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/IOSToggleButton/a/a/e.java,e,Widget,lyyd.report.baselibrary,248,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,IOSToggleButton(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/IOSToggleButton/a/a/f.java,f,Widget,lyyd.report.baselibrary,25,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,IOSToggleButton(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/IOSToggleButton/a/a/g.java,g,Widget,lyyd.report.baselibrary,45,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,SpringConfiguratorView(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/IOSToggleButton/a/a/h.java,h,Interface,lyyd.report.baselibrary,14,support-interface,接口/回调契约（非页面）,1,SpringConfiguratorView(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/IOSToggleButton/a/a/i.java,i,Widget,lyyd.report.baselibrary,18,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/IOSToggleButton/a/a/j.java,j,Widget,lyyd.report.baselibrary,14,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,2,IOSToggleButton(needs-audit);SpringConfiguratorView(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/IOSToggleButton/a/a/k.java,k,Interface,lyyd.report.baselibrary,10,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/IOSToggleButton/a/a/l.java,l,Widget,lyyd.report.baselibrary,10,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,IOSToggleButton(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/IOSToggleButton/facebook/rebound/ui/SpringConfiguratorView.java,SpringConfiguratorView,Widget,lyyd.report.baselibrary,341,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/IOSToggleButton/facebook/rebound/ui/a.java,a,Widget,lyyd.report.baselibrary,26,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/JazzyViewpager/JazzyViewPager.java,JazzyViewPager,Widget,lyyd.report.baselibrary,615,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,2,OutlineContainer(needs-audit);AutoScrollViewPager(covered-indirect),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/JazzyViewpager/OutlineContainer.java,OutlineContainer,Widget,lyyd.report.baselibrary,134,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,JazzyViewPager(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/JazzyViewpager/a.java,a,Widget,lyyd.report.baselibrary,13,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/NoTouchFrameLayout.java,NoTouchFrameLayout,Widget,lyyd.report.baselibrary,25,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/PhotoPicker/b/a.java,a,Interface,lyyd.report.baselibrary,8,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/PhotoPicker/utils/PhotoDirectoryLoader.java,PhotoDirectoryLoader,Widget,lyyd.report.baselibrary,28,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/PhotoPicker/utils/PhotoPickerIntent.java,PhotoPickerIntent,Widget,lyyd.report.baselibrary,20,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/PhotoPicker/utils/a.java,a,Widget,lyyd.report.baselibrary,89,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/PhotoPicker/widget/TouchImageView.java,TouchImageView,Widget,lyyd.report.baselibrary,1004,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/SwipeRefresh/PullToRefreshLayoutEx.java,PullToRefreshLayoutEx,Widget,lyyd.report.baselibrary,42,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/SwipeRefresh/a.java,a,Interface,lyyd.report.baselibrary,10,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/TagView/FlowLayout.java,FlowLayout,Widget,lyyd.report.baselibrary,318,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,2,d(needs-audit);TagListView(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/TagView/Tag.java,Tag,Entity,lyyd.report.baselibrary,109,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/TagView/TagListView.java,TagListView,Widget,lyyd.report.baselibrary,322,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/TagView/TagView.java,TagView,Widget,lyyd.report.baselibrary,52,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,3,FlowLayout(needs-audit);Tag(needs-audit);TagListView(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/ViewPagerIndicator/CirclePageMaxIntRecyleIndicator.java,CirclePageMaxIntRecyleIndicator,Widget,lyyd.report.baselibrary,572,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/ViewPagerIndicator/TabPageIndicator.java,TabPageIndicator,Widget,lyyd.report.baselibrary,298,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/ViewPagerIndicator/UnderlinePageIndicator.java,UnderlinePageIndicator,Widget,lyyd.report.baselibrary,396,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/ViewPagerIndicator/a.java,a,Interface,lyyd.report.baselibrary,8,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/ViewPagerIndicator/b.java,b,Widget,lyyd.report.baselibrary,140,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/a.java,a,Widget,lyyd.report.baselibrary,39,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,3,c(needs-audit);d(needs-audit);g(covered-indirect),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/FixedScroller.java,FixedScroller,Widget,lyyd.report.baselibrary,27,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/PageIndicatorView.java,PageIndicatorView,Widget,lyyd.report.baselibrary,525,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,4,AppBannerView2(covered-indirect);BannerViewLayout(deprecated);DialogBannerViewLayout(covered-indirect);MainBannerView2(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/a.java,a,Widget,lyyd.report.baselibrary,53,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/animation/type/AnimationType.java,AnimationType,Enum,lyyd.report.baselibrary,15,support-enum,枚举/常量（含个别误归类的工具类；非页面）,9,PageIndicatorView(needs-audit);DropAnimation(needs-audit);a(needs-audit);a(needs-audit);b(needs-audit);c(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/animation/type/DropAnimation.java,DropAnimation,Widget,lyyd.report.baselibrary,163,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,2,a(needs-audit);b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/animation/type/a.java,a,Widget,lyyd.report.baselibrary,56,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/animation/type/b.java,b,Widget,lyyd.report.baselibrary,103,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/animation/type/c.java,c,Widget,lyyd.report.baselibrary,117,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/animation/type/d.java,d,Widget,lyyd.report.baselibrary,94,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/animation/type/e.java,e,Widget,lyyd.report.baselibrary,89,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/animation/type/f.java,f,Widget,lyyd.report.baselibrary,92,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/animation/type/g.java,g,Widget,lyyd.report.baselibrary,109,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/animation/type/h.java,h,Widget,lyyd.report.baselibrary,182,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,2,a(needs-audit);b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/b/a.java,a,Widget,lyyd.report.baselibrary,39,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/b/b/a.java,a,Widget,lyyd.report.baselibrary,247,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/b/b/b.java,b,Widget,lyyd.report.baselibrary,107,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,2,a(needs-audit);a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/b/c/a.java,a,Interface,lyyd.report.baselibrary,7,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/b/c/b/a.java,a,Widget,lyyd.report.baselibrary,29,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/b/c/b/b.java,b,Widget,lyyd.report.baselibrary,40,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/b/c/b/c.java,c,Widget,lyyd.report.baselibrary,47,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/b/c/b/d.java,d,Widget,lyyd.report.baselibrary,29,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/b/c/b/e.java,e,Widget,lyyd.report.baselibrary,18,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/b/c/b/f.java,f,Widget,lyyd.report.baselibrary,29,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/b/c/b/g.java,g,Widget,lyyd.report.baselibrary,18,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/b/c/b/h.java,h,Widget,lyyd.report.baselibrary,29,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/c/a.java,a,Widget,lyyd.report.baselibrary,60,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/c/b/a.java,a,Widget,lyyd.report.baselibrary,123,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/c/b/b/a.java,a,Widget,lyyd.report.baselibrary,142,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/c/b/b/b.java,b,Widget,lyyd.report.baselibrary,135,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/c/b/b/c.java,c,Widget,lyyd.report.baselibrary,65,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/c/b/c/a.java,a,Widget,lyyd.report.baselibrary,21,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/c/b/c/b.java,b,Widget,lyyd.report.baselibrary,49,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/c/b/c/c.java,c,Widget,lyyd.report.baselibrary,38,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/c/b/c/d.java,d,Widget,lyyd.report.baselibrary,32,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/c/b/c/e.java,e,Widget,lyyd.report.baselibrary,60,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/c/b/c/f.java,f,Widget,lyyd.report.baselibrary,42,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/c/b/c/g.java,g,Widget,lyyd.report.baselibrary,35,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/c/b/c/h.java,h,Widget,lyyd.report.baselibrary,51,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/c/b/c/i.java,i,Widget,lyyd.report.baselibrary,49,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/c/b/c/j.java,j,Widget,lyyd.report.baselibrary,52,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/d/a.java,a,Widget,lyyd.report.baselibrary,93,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/d/c.java,c,Widget,lyyd.report.baselibrary,33,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,PageIndicatorView(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/draw/drawer/data/RtlMode.java,RtlMode,Enum,lyyd.report.baselibrary,9,support-enum,枚举/常量（含个别误归类的工具类；非页面）,3,PageIndicatorView(needs-audit);a(needs-audit);a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/draw/drawer/data/a.java,a,Widget,lyyd.report.baselibrary,238,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/autoScrollViewPager/indicator/draw/drawer/data/b.java,b,Widget,lyyd.report.baselibrary,86,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/b.java,b,Widget,lyyd.report.baselibrary,61,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/calendarview/SingleMonthView.java,SingleMonthView,Widget,lyyd.report.baselibrary,81,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/calendarview/SingleWeekView.java,SingleWeekView,Widget,lyyd.report.baselibrary,79,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/circleloadingview/a.java,a,Adapter,lyyd.report.baselibrary,57,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/circleloadingview/b.java,b,Widget,lyyd.report.baselibrary,20,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/dialog/AbstractCustomContentCancelSureDialog.java,AbstractCustomContentCancelSureDialog,Dialog,lyyd.report.baselibrary,88,page-dialog,通用确认弹窗基类（框架 UI 基建）,2,b(needs-audit);b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/dialog/a.java,a,Dialog,lyyd.report.baselibrary,95,page-dialog,模块内弹窗实现类（混淆名 a，包 lyyd/report/baselibrary/framework/widget/dialog）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/dialog/b.java,b,Dialog,lyyd.report.baselibrary,66,page-dialog,模块内弹窗实现类（混淆名 b，包 lyyd/report/baselibrary/framework/widget/dialog）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/dialog/c.java,c,Dialog,lyyd.report.baselibrary,116,page-dialog,模块内弹窗实现类（混淆名 c，包 lyyd/report/baselibrary/framework/widget/dialog）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,1,b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/dialog/d.java,d,Interface,lyyd.report.baselibrary,8,support-interface,接口/回调契约（非页面）,2,a(needs-audit);ModifyTipsDialog(covered-indirect),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/emojicon/a.java,a,Widget,lyyd.report.baselibrary,359,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/emojicon/b.java,b,Widget,lyyd.report.baselibrary,83,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/emoticonskeyboard/EmoticonsKeyBoardPopWindow.java,EmoticonsKeyBoardPopWindow,Widget,lyyd.report.baselibrary,142,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/emoticonskeyboard/XhsEmoticonsKeyBoardBar.java,XhsEmoticonsKeyBoardBar,Widget,lyyd.report.baselibrary,500,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/emoticonskeyboard/a/a.java,a,Widget,lyyd.report.baselibrary,45,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,DBHelper(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/emoticonskeyboard/a/b.java,b,Widget,lyyd.report.baselibrary,99,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/emoticonskeyboard/db/DBHelper.java,DBHelper,Util,lyyd.report.baselibrary,100,support-util,工具类（非页面）,1,EmoticonsEditText(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/emoticonskeyboard/utils/XmlUtil.java,XmlUtil,Util,lyyd.report.baselibrary,15,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/emoticonskeyboard/utils/a.java,a,Widget,lyyd.report.baselibrary,10,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/emoticonskeyboard/utils/b.java,b,Widget,lyyd.report.baselibrary,36,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/emoticonskeyboard/utils/c.java,c,Widget,lyyd.report.baselibrary,56,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/emoticonskeyboard/utils/imageloader/ImageBase$Scheme.java,ImageBase$Scheme,Enum,lyyd.report.baselibrary,50,support-enum,枚举/常量（含个别误归类的工具类；非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/emoticonskeyboard/view/AutoHeightLayout.java,AutoHeightLayout,Widget,lyyd.report.baselibrary,149,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,XhsEmoticonsKeyBoardBar(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/emoticonskeyboard/view/EmoticonsEditText.java,EmoticonsEditText,Widget,lyyd.report.baselibrary,175,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,XhsEmoticonsKeyBoardBar(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/emoticonskeyboard/view/ResizeLayout.java,ResizeLayout,Widget,lyyd.report.baselibrary,93,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,2,XhsEmoticonsKeyBoardBar(needs-audit);AutoHeightLayout(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/emoticonskeyboard/view/a/a.java,a,Interface,lyyd.report.baselibrary,12,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/emoticonskeyboard/view/b.java,b,Widget,lyyd.report.baselibrary,43,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/finger/FingerDialog.java,FingerDialog,Dialog,lyyd.report.baselibrary,138,page-dialog,指纹验证弹窗（框架指纹基建）；HAP 使用系统用户认证/指纹能力,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/finger/a.java,a,Widget,lyyd.report.baselibrary,164,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/flowlayout/FlowLayout.java,FlowLayout,Widget,lyyd.report.baselibrary,173,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,TagFlowLayout(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/flowlayout/TagFlowLayout.java,TagFlowLayout,Widget,lyyd.report.baselibrary,239,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/flowlayout/TagView.java,TagView,Widget,lyyd.report.baselibrary,49,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,TagFlowLayout(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/flowlayout/a.java,a,Widget,lyyd.report.baselibrary,7,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/percent/PercentFrameLayout.java,PercentFrameLayout,Widget,lyyd.report.baselibrary,68,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/percent/PercentLinearLayout.java,PercentLinearLayout,Widget,lyyd.report.baselibrary,80,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/percent/PercentRelativeLayout.java,PercentRelativeLayout,Widget,lyyd.report.baselibrary,68,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/percent/a.java,a,Widget,lyyd.report.baselibrary,449,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/photoview/HackyViewPager.java,HackyViewPager,Widget,lyyd.report.baselibrary,51,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/photoview/a.java,a,Widget,lyyd.report.baselibrary,38,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/photoview/b.java,b,Widget,lyyd.report.baselibrary,75,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/photoview/c.java,c,Interface,lyyd.report.baselibrary,7,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/photoview/d.java,d,Widget,lyyd.report.baselibrary,892,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/photoview/e/a.java,a,Widget,lyyd.report.baselibrary,14,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/photoview/e/b.java,b,Interface,lyyd.report.baselibrary,10,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/photoview/e/c.java,c,Widget,lyyd.report.baselibrary,18,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/photoview/gestures/CupcakeGestureDetector.java,CupcakeGestureDetector,Widget,lyyd.report.baselibrary,111,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,3,EclairGestureDetector(needs-audit);FroyoGestureDetector(needs-audit);c(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/photoview/gestures/EclairGestureDetector.java,EclairGestureDetector,Widget,lyyd.report.baselibrary,60,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,2,FroyoGestureDetector(needs-audit);c(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/photoview/gestures/FroyoGestureDetector.java,FroyoGestureDetector,Widget,lyyd.report.baselibrary,53,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,c(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/photoview/gestures/a.java,a,Interface,lyyd.report.baselibrary,16,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/photoview/gestures/b.java,b,Interface,lyyd.report.baselibrary,12,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/photoview/gestures/c.java,c,Widget,lyyd.report.baselibrary,21,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/photoview/scrollerproxy/GingerScroller.java,GingerScroller,Widget,lyyd.report.baselibrary,55,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,2,IcsScroller(needs-audit);a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/photoview/scrollerproxy/IcsScroller.java,IcsScroller,Widget,lyyd.report.baselibrary,18,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/photoview/scrollerproxy/PreGingerScroller.java,PreGingerScroller,Widget,lyyd.report.baselibrary,46,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/photoview/scrollerproxy/a.java,a,Widget,lyyd.report.baselibrary,29,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/popup/AbstractBaseListPopup.java,AbstractBaseListPopup,Widget,lyyd.report.baselibrary,37,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,3,c(needs-audit);d(needs-audit);f(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/popup/AbstractBasePopup.java,AbstractBasePopup,Widget,lyyd.report.baselibrary,31,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,7,c(needs-audit);d(needs-audit);AbstractBaseListPopup(needs-audit);a(needs-audit);c(needs-audit);f(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/ratingbar/RotationRatingBar.java,RotationRatingBar,Widget,lyyd.report.baselibrary,103,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/ratingbar/ScaleRatingBar.java,ScaleRatingBar,Widget,lyyd.report.baselibrary,107,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/swipemenulistview/SwipeMenuLayout.java,SwipeMenuLayout,Widget,lyyd.report.baselibrary,258,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,3,SwipeMenuListView(covered-indirect);SwipeMenuView(covered-indirect);a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/swipemenulistview/a.java,a,Widget,lyyd.report.baselibrary,110,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/swipemenulistview/b.java,b,Interface,lyyd.report.baselibrary,8,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/webview/a.java,a,Widget,lyyd.report.baselibrary,32,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/wheelview/a.java,a,Widget,lyyd.report.baselibrary,38,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/wheelview/b.java,b,Interface,lyyd.report.baselibrary,8,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/wheelview/c.java,c,Interface,lyyd.report.baselibrary,8,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/wheelview/d.java,d,Interface,lyyd.report.baselibrary,10,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/wheelview/e.java,e,Widget,lyyd.report.baselibrary,92,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/wheelview/f.java,f,Widget,lyyd.report.baselibrary,168,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/wheelview/g/a.java,a,Widget,lyyd.report.baselibrary,30,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/wheelview/g/b.java,b,Widget,lyyd.report.baselibrary,124,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/wheelview/g/c.java,c,Widget,lyyd.report.baselibrary,56,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/wheelview/g/d.java,d,Interface,lyyd.report.baselibrary,20,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/zxing/a.java,a,Widget,lyyd.report.baselibrary,202,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/zxing/b.java,b,Widget,lyyd.report.baselibrary,133,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/zxing/c/a.java,a,Widget,lyyd.report.baselibrary,39,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/zxing/c/b.java,b,Widget,lyyd.report.baselibrary,210,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/zxing/c/c.java,c,Widget,lyyd.report.baselibrary,196,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,ViewfinderView(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/zxing/c/d.java,d,Widget,lyyd.report.baselibrary,107,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/zxing/c/e.java,e,Widget,lyyd.report.baselibrary,84,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/zxing/c/f.java,f,Widget,lyyd.report.baselibrary,50,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/zxing/decoding/a.java,a,Widget,lyyd.report.baselibrary,48,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/zxing/decoding/b.java,b,Widget,lyyd.report.baselibrary,79,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/zxing/decoding/c.java,c,Widget,lyyd.report.baselibrary,62,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/zxing/decoding/d.java,d,Widget,lyyd.report.baselibrary,32,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/zxing/view/ViewfinderView.java,ViewfinderView,Widget,lyyd.report.baselibrary,146,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,2,ScanBookQRActivity(deprecated);a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/report/baselibrary/framework/widget/zxing/view/a.java,a,Widget,lyyd.report.baselibrary,22,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/report/config/dispatch/MyApplication.java,MyApplication,Other,lyyd.report.config,49,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/schedule/a.java,a,Other,lyyd.schedule,28,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/schedule/b/a.java,a,Other,lyyd.schedule,14,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/schedule/c/a.java,a,Network,lyyd.schedule,111,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/schedule/e/a.java,a,Other,lyyd.schedule,235,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/schedule/entity/CourseDetail.java,CourseDetail,Entity,lyyd.schedule,19,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,3,a(deprecated);CourseDetailActivity(needs-audit);EditCourseActivity(mapped-covered),,needs-audit
+com/lysoft/android/lyyd/schedule/entity/EmergencyType.java,EmergencyType,Enum,lyyd.schedule,10,support-enum,枚举/常量（含个别误归类的工具类；非页面）,2,ScheduleAdapter(covered-indirect);ScheduleItemAdapterV2(needs-audit),,needs-audit
+com/lysoft/android/lyyd/schedule/entity/ScheduleType.java,ScheduleType,Enum,lyyd.schedule,29,support-enum,枚举/常量（含个别误归类的工具类；非页面）,7,ScheduleAdapter(covered-indirect);ScheduleListFragment(deprecated);ScheduleListNewFragment(covered-indirect);ScheduleItemAdapter(covered-indirect);ScheduleItemAdapterV2(needs-audit);ICampusFragment(covered-indirect),,needs-audit
+com/lysoft/android/lyyd/schedule/view/CourseDetailActivity.java,CourseDetailActivity,Activity,lyyd.schedule,608,page-activity,同名重复/旧实现（schedule 包 607行；APK 内无调用方、无 ARouter；HAP CourseDetailPage 翻译 timetable 版）；不构成用户可达缺口，残余：外部反射调用不保证,0,,,needs-audit
+com/lysoft/android/lyyd/schedule/widget/NoTouchWebView.java,NoTouchWebView,Widget,lyyd.schedule,28,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/schedule/widget/ScheduleContentLayout.java,ScheduleContentLayout,Widget,lyyd.schedule,55,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/schedule/widget/WeekPager.java,WeekPager,Widget,lyyd.schedule,51,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/schedule/widget/a.java,a,Widget,lyyd.schedule,40,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/school/ViewItemDecoration.java,ViewItemDecoration,Other,lyyd.school,8,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/school/a.java,a,Other,lyyd.school,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/school/adapter/SearchListAdpater.java,SearchListAdpater,Adapter,lyyd.school,115,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/school/b.java,b,Other,lyyd.school,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/school/c.java,c,Other,lyyd.school,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/school/d.java,d,Other,lyyd.school,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/school/e/a.java,a,Other,lyyd.school,102,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/school/e/b.java,b,Other,lyyd.school,69,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/school/entity/Index.java,Index,Entity,lyyd.school,17,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,2,a(needs-audit);SchoolSituationActivity(mapped-covered),,needs-audit
+com/lysoft/android/lyyd/school/f/a.java,a,Other,lyyd.school,58,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/school/g/a.java,a,Network,lyyd.school,19,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/school/g/b.java,b,Network,lyyd.school,32,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/school/g/c.java,c,Network,lyyd.school,44,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/school/overlay/RouteOverlay.java,RouteOverlay,Other,lyyd.school,202,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,6,a(needs-audit);b(needs-audit);c(needs-audit);SchoolFunctionMapActivity(mapped-covered);a(needs-audit);b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/school/overlay/a.java,a,Other,lyyd.school,219,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/school/overlay/b.java,b,Other,lyyd.school,101,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/school/overlay/c.java,c,Other,lyyd.school,84,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/school/presenter/a.java,a,Other,lyyd.school,67,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/school/presenter/b.java,b,Other,lyyd.school,220,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/school/util/a.java,a,Util,lyyd.school,25,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/school/util/b.java,b,Util,lyyd.school,306,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/school/widget/AutoFixedTabLayout.java,AutoFixedTabLayout,Widget,lyyd.school,60,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/school/widget/RouteHeaderView.java,RouteHeaderView,Widget,lyyd.school,220,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/school/widget/a.java,a,Widget,lyyd.school,91,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/school/widget/b.java,b,Widget,lyyd.school,258,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/school/widget/c.java,c,Widget,lyyd.school,16,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/school/widget/d.java,d,Interface,lyyd.school,10,support-interface,接口/回调契约（非页面）,2,a(needs-audit);b(needs-audit),,needs-audit
+com/lysoft/android/lyyd/school/widget/e.java,e,Widget,lyyd.school,182,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/score/a.java,a,Other,lyyd.score,28,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/score/adapter/TableViewAdapter.java,TableViewAdapter,Adapter,lyyd.score,112,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,1,TableLayout(needs-audit),,needs-audit
+com/lysoft/android/lyyd/score/adapter/a.java,a,Adapter,lyyd.score,165,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/score/b/a.java,a,Other,lyyd.score,26,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/score/c/a.java,a,Network,lyyd.score,32,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/score/c/b.java,b,Network,lyyd.score,39,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/score/d/a.java,a,Other,lyyd.score,162,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/score/entity/FailAndPass.java,FailAndPass,Entity,lyyd.score,20,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,2,TableViewAdapter(needs-audit);TableLayout(needs-audit),,needs-audit
+com/lysoft/android/lyyd/score/entity/HasSubject.java,HasSubject,Entity,lyyd.score,9,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,2,a(needs-audit);ScoreMainFragment(mapped-covered),,needs-audit
+com/lysoft/android/lyyd/score/entity/ScoreFragment.java,ScoreFragment,Fragment,lyyd.score,12,page-fragment,成绩页内嵌子视图（被 FragmentTabAdapter/StudentListActivity 引用，均 covered）；HAP StudentScore/ScorePage 内嵌渲染承接,3,FragmentTabAdapter(covered-indirect);StudentListActivity(mapped-covered);CombinedChartView(needs-audit),,needs-audit
+com/lysoft/android/lyyd/score/entity/SubAndCls.java,SubAndCls,Entity,lyyd.score,16,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,1,BarChartView(needs-audit),,needs-audit
+com/lysoft/android/lyyd/score/entity/SubScore.java,SubScore,Entity,lyyd.score,12,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,2,a(needs-audit);CombinedChartFragment(deprecated),,needs-audit
+com/lysoft/android/lyyd/score/widget/BarChartView.java,BarChartView,Widget,lyyd.score,93,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/score/widget/CombinedChartView.java,CombinedChartView,Widget,lyyd.score,92,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/score/widget/TableLayout.java,TableLayout,Widget,lyyd.score,64,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,SpringConfiguratorView(needs-audit),,needs-audit
+com/lysoft/android/lyyd/social/a.java,a,Network,lyyd.social.a,27,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/b.java,b,Other,lyyd.social.b,148,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/base/a.java,a,Interface,lyyd.social.base,8,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/social/base/b/a.java,a,Other,lyyd.social.base,139,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/c/a.java,a,Other,lyyd.social.c,29,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/c/b/a.java,a,Network,lyyd.social.c,263,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/c/c/a.java,a,Other,lyyd.social.c,313,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/c/c/b.java,b,Other,lyyd.social.c,1207,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/d/a.java,a,Other,lyyd.social.d,66,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/d/b/a.java,a,Interface,lyyd.social.d,69,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/social/d/b/b.java,b,Network,lyyd.social.d,319,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/d/c/a.java,a,Other,lyyd.social.d,311,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/d/c/b.java,b,Other,lyyd.social.d,456,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/d/c/c.java,c,Other,lyyd.social.d,57,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/d/c/d.java,d,Other,lyyd.social.d,377,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/d/c/e.java,e,Other,lyyd.social.d,47,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/d/c/f.java,f,Other,lyyd.social.d,43,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/d/c/g.java,g,Other,lyyd.social.d,65,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/d/c/h.java,h,Other,lyyd.social.d,44,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/d/c/i.java,i,Other,lyyd.social.d,50,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/friendship/a.java,a,Other,lyyd.social.friendship,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/friendship/b.java,b,Interface,lyyd.social.friendship,17,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/social/friendship/c.java,c,Interface,lyyd.social.friendship,13,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/social/friendship/d.java,d,Interface,lyyd.social.friendship,13,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/social/friendship/e.java,e,Other,lyyd.social.friendship,36,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/friendship/entity/RelationObj.java,RelationObj,Entity,lyyd.social.friendship,26,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,6,UserDetailActivity(mapped-covered);FriendshipUserListAdapter(covered-indirect);b(needs-audit);a(needs-audit);b(needs-audit);a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/social/friendship/f/a.java,a,Network,lyyd.social.friendship,97,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/friendship/f/b.java,b,Interface,lyyd.social.friendship,22,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/social/friendship/g/a.java,a,Other,lyyd.social.friendship,195,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/friendship/g/b.java,b,Other,lyyd.social.friendship,142,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/friendship/g/c.java,c,Other,lyyd.social.friendship,80,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/friendship/g/d.java,d,Other,lyyd.social.friendship,78,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/friendship/widget/a.java,a,Dialog,lyyd.social.friendship,48,page-dialog,模块内弹窗实现类（混淆名 a，包 lyyd/social/friendship/widget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/social/friendship/widget/b.java,b,Dialog,lyyd.social.friendship,93,page-dialog,模块内弹窗实现类（混淆名 b，包 lyyd/social/friendship/widget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/social/friendship/widget/d.java,d,Interface,lyyd.social.friendship,10,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/social/market/view/a.java,a,Interface,lyyd.social.market,23,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/social/market/widget/MarketPostTimeView.java,MarketPostTimeView,Widget,lyyd.social.market,135,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/market/widget/a.java,a,Widget,lyyd.social.market,437,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/market/widget/b.java,b,Dialog,lyyd.social.market,299,page-dialog,模块内弹窗实现类（混淆名 b，包 lyyd/social/market/widget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/social/market/widget/c.java,c,Dialog,lyyd.social.market,81,page-dialog,模块内弹窗实现类（混淆名 c，包 lyyd/social/market/widget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/social/market/widget/d.java,d,Dialog,lyyd.social.market,59,page-dialog,模块内弹窗实现类（混淆名 d，包 lyyd/social/market/widget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/social/market/widget/e.java,e,Dialog,lyyd.social.market,219,page-dialog,模块内弹窗实现类（混淆名 e，包 lyyd/social/market/widget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/social/social/adapter/PostItemAdapter.java,PostItemAdapter,Adapter,lyyd.social.social,707,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,1,PostListFragment(needs-audit),,needs-audit
+com/lysoft/android/lyyd/social/social/adapter/SocialMessageListAdapter.java,SocialMessageListAdapter,Adapter,lyyd.social.social,114,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/social/entity/BannerInfo.java,BannerInfo,Entity,lyyd.social.social,35,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,7,a(needs-audit);b(needs-audit);i(needs-audit);SocialPageBannerAdapter(covered-indirect);SocialFragment(deprecated);SocialFragmentEx(covered-indirect),,needs-audit
+com/lysoft/android/lyyd/social/social/view/PostListFragment.java,PostListFragment,Fragment,lyyd.social.social,413,page-fragment,校园动态页内嵌帖子列表子视图（SocialFragmentEx covered；SocialFragment deprecated）；HAP 动态页内嵌渲染承接，未逐行核对,3,PostItemAdapter(needs-audit);SocialFragment(deprecated);SocialFragmentEx(covered-indirect),,needs-audit
+com/lysoft/android/lyyd/social/social/view/a/a.java,a,Interface,lyyd.social.social,20,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/social/social/view/a/b.java,b,Interface,lyyd.social.social,29,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/social/social/view/a/c.java,c,Interface,lyyd.social.social,10,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/social/social/view/a/d.java,d,Interface,lyyd.social.social,17,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/social/social/view/a/e.java,e,Interface,lyyd.social.social,8,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/social/social/view/a/i.java,i,Interface,lyyd.social.social,11,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/social/social/weiget/Social2ListView.java,Social2ListView,Widget,lyyd.social.social,124,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/social/weiget/SocialListView.java,SocialListView,Widget,lyyd.social.social,77,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/social/social/weiget/a.java,a,Dialog,lyyd.social.social,278,page-dialog,模块内弹窗实现类（混淆名 a，包 lyyd/social/social/weiget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/TypeInfo.java,TypeInfo,Entity,lyyd.student_report.TypeInfo,53,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,12,a(needs-audit);b(needs-audit);a(needs-audit);a(needs-audit);b(needs-audit);a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/student_report/a.java,a,Other,lyyd.student_report.a,88,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/breakfastReport/view/a/a.java,a,Interface,lyyd.student_report.breakfastReport,10,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/c/a.java,a,Other,lyyd.student_report.c,35,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/c/b/a.java,a,Network,lyyd.student_report.c,32,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/c/b/b.java,b,Interface,lyyd.student_report.c,13,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/c/c/a.java,a,Other,lyyd.student_report.c,73,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/d/a.java,a,Other,lyyd.student_report.d,35,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/d/b/a.java,a,Network,lyyd.student_report.d,32,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/d/b/b.java,b,Interface,lyyd.student_report.d,13,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/d/c/a.java,a,Other,lyyd.student_report.d,73,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/e/a.java,a,Other,lyyd.student_report.e,38,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/e/b/a.java,a,Interface,lyyd.student_report.e,16,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/e/b/b.java,b,Network,lyyd.student_report.e,40,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/e/c/a.java,a,Other,lyyd.student_report.e,99,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/f/a.java,a,Other,lyyd.student_report.f,35,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/f/b/a.java,a,Interface,lyyd.student_report.f,13,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/f/b/b.java,b,Network,lyyd.student_report.f,32,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/f/c/a.java,a,Other,lyyd.student_report.f,73,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/g/a.java,a,Other,lyyd.student_report.g,32,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/g/b/a.java,a,Interface,lyyd.student_report.g,11,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/g/b/b.java,b,Network,lyyd.student_report.g,19,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,1,a(needs-audit),,needs-audit
+com/lysoft/android/lyyd/student_report/g/c/a.java,a,Other,lyyd.student_report.g,48,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/gradeReport/view/a/a.java,a,Interface,lyyd.student_report.gradeReport,10,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/libraryReport/view/a/a.java,a,Interface,lyyd.student_report.libraryReport,13,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/onecardReport/view/a/a.java,a,Interface,lyyd.student_report.onecardReport,10,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/student_report/studyReport/view/a/a.java,a,Interface,lyyd.student_report.studyReport,11,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/student_score/a.java,a,Other,lyyd.student_score,28,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/student_score/b/a.java,a,Interface,lyyd.student_score,29,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/student_score/b/b.java,b,Network,lyyd.student_score,93,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/student_score/c/a.java,a,Other,lyyd.student_score,92,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/student_score/c/b.java,b,Other,lyyd.student_score,148,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/student_score/c/d.java,d,Other,lyyd.student_score,47,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/student_score/view/a.java,a,Interface,lyyd.student_score,13,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/student_score/view/b.java,b,Interface,lyyd.student_score,19,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/student_score/view/c.java,c,Interface,lyyd.student_score,18,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/student_score/view/d.java,d,Interface,lyyd.student_score,8,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/student_score/widget/a.java,a,Dialog,lyyd.student_score,158,page-dialog,模块内弹窗实现类（混淆名 a，包 lyyd/student_score/widget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/student_score/widget/b.java,b,Dialog,lyyd.student_score,53,page-dialog,模块内弹窗实现类（混淆名 b，包 lyyd/student_score/widget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/supervise/a.java,a,Other,lyyd.supervise,28,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/supervise/b/a.java,a,Other,lyyd.supervise,50,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/supervise/b/b.java,b,Other,lyyd.supervise,25,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/supervise/c/a.java,a,Network,lyyd.supervise,95,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/supervise/d/a.java,a,Other,lyyd.supervise,520,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/supervise/widget/LectureEvaluateShowView.java,LectureEvaluateShowView,Widget,lyyd.supervise,56,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/a.java,a,Other,lyyd.timetable,47,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/adapter/a.java,a,Adapter,lyyd.timetable,402,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/adapter/b.java,b,Adapter,lyyd.timetable,29,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/adapter/c.java,c,Adapter,lyyd.timetable,59,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/b.java,b,Other,lyyd.timetable,18,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/c.java,c,Other,lyyd.timetable,38,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/d/a.java,a,Network,lyyd.timetable,54,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/d/b.java,b,Network,lyyd.timetable,27,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/d/c.java,c,Network,lyyd.timetable,48,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/d/d.java,d,Network,lyyd.timetable,34,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/d/e.java,e,Network,lyyd.timetable,28,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/d/f.java,f,Network,lyyd.timetable,82,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/d/g.java,g,Interface,lyyd.timetable,14,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/d/h.java,h,Interface,lyyd.timetable,14,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/d/i.java,i,Interface,lyyd.timetable,18,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/d/j.java,j,Interface,lyyd.timetable,12,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/d/k.java,k,Interface,lyyd.timetable,12,support-interface,接口/回调契约（非页面）,1,e(needs-audit),,needs-audit
+com/lysoft/android/lyyd/timetable/d/l.java,l,Interface,lyyd.timetable,12,support-interface,接口/回调契约（非页面）,1,i(needs-audit),,needs-audit
+com/lysoft/android/lyyd/timetable/e/a.java,a,Other,lyyd.timetable,176,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/e/b.java,b,Other,lyyd.timetable,117,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/e/c.java,c,Other,lyyd.timetable,146,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/e/d.java,d,Other,lyyd.timetable,72,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/e/e.java,e,Other,lyyd.timetable,89,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/e/f.java,f,Network,lyyd.timetable,22,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/e/g.java,g,Other,lyyd.timetable,10,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,2,DayCourseWidgetProvider(needs-audit);WidgetProvider(covered-indirect),,needs-audit
+com/lysoft/android/lyyd/timetable/e/i.java,i,Other,lyyd.timetable,108,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/entity/a.java,a,Entity,lyyd.timetable,186,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/entity/b.java,b,Entity,lyyd.timetable,27,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/f/a.java,a,Other,lyyd.timetable,21,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/f/c.java,c,Other,lyyd.timetable,37,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/view/a.java,a,Interface,lyyd.timetable,21,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/view/b.java,b,Interface,lyyd.timetable,22,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/view/c.java,c,Interface,lyyd.timetable,27,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/view/d.java,d,Interface,lyyd.timetable,17,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/view/e.java,e,Interface,lyyd.timetable,10,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/view/f.java,f,Interface,lyyd.timetable,16,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/wear/DataLayerListenerService.java,DataLayerListenerService,Service,lyyd.timetable,205,page-service,Android Wear 手表数据层服务（无按名引用）；穿戴伴生能力不迁移,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/wear/SingleCourse.java,SingleCourse,Entity,lyyd.timetable,45,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,1,DataLayerListenerService(needs-audit),,needs-audit
+com/lysoft/android/lyyd/timetable/wear/TimeTableWearAlarmReceiver.java,TimeTableWearAlarmReceiver,Receiver,lyyd.timetable,129,page-receiver,Android Wear 手表课表闹钟接收器（无按名引用）；穿戴伴生能力不迁移,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/wear/a.java,a,Util,lyyd.timetable,57,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/wear/b.java,b,Other,lyyd.timetable,16,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/widget/TimeTableAlarmReceiver.java,TimeTableAlarmReceiver,Receiver,lyyd.timetable,230,page-receiver,课表闹钟广播接收器（无按名引用）；HAP 未迁移同等系统闹钟广播（残余：后台提醒能力，非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/widget/a.java,a,Widget,lyyd.timetable,82,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/widget/b.java,b,Widget,lyyd.timetable,13,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/widget/c.java,c,Widget,lyyd.timetable,249,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/widget/d.java,d,Dialog,lyyd.timetable,131,page-dialog,模块内弹窗实现类（混淆名 d，包 lyyd/timetable/widget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/widget/desk/DayCourseWidgetProvider.java,DayCourseWidgetProvider,Provider,lyyd.timetable,283,page-provider,桌面课程卡片 Provider（HAP 提及为负向线索）；HAP 以 ArkTS 卡片承接（R7），Android AppWidget 机制不迁移,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/widget/desk/DeskWidgetLaunchService.java,DeskWidgetLaunchService,Service,lyyd.timetable,67,page-service,桌面课程卡片启动服务（被 WidgetProvider/WeekCourseWidgetProvider covered-indirect 引用）；HAP 以 ArkTS 卡片（R7 2x2 待办/考试卡片）承接部分桌面卡片能力,3,DayCourseWidgetProvider(needs-audit);WeekCourseWidgetProvider(covered-indirect);WidgetProvider(covered-indirect),,needs-audit
+com/lysoft/android/lyyd/timetable/widget/desk/a.java,a,Widget,lyyd.timetable,203,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/widget/e.java,e,Interface,lyyd.timetable,8,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/widget/f.java,f,Widget,lyyd.timetable,198,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/widget/g.java,g,Dialog,lyyd.timetable,97,page-dialog,模块内弹窗实现类（混淆名 g，包 lyyd/timetable/widget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/lyyd/timetable/widget/j.java,j,Widget,lyyd.timetable,29,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,b(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/DataBinderMapperImpl.java,DataBinderMapperImpl,Model,mobile_campus.DataBinderMapperImpl,119,page-model,Android DataBinding 生成胶水（编译期产物）；不迁移,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/a.java,a,Other,mobile_campus.a,13,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,2,MobileCampusFragmentMyPageBindingImpl(needs-audit);MobileCampusMessageReportItemBindingImpl(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/b/a.java,a,Other,mobile_campus.b,13,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/b/b.java,b,Network,mobile_campus.b,18,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/b/c.java,c,Network,mobile_campus.b,18,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/b/d/a.java,a,Other,mobile_campus.b,10,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/commond/jpush/JPushExtraBean.java,JPushExtraBean,Entity,mobile_campus.commond,12,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,5,JPushRouteUtil(needs-audit);a(needs-audit);MainActivity(mapped-partial);CampusFirstActivity(mapped-covered);LoginedLaunchActivity(mapped-covered),,needs-audit
+com/lysoft/android/report/mobile_campus/commond/jpush/JPushRouteUtil.java,JPushRouteUtil,Enum,mobile_campus.commond,34,support-enum,枚举/常量（含个别误归类的工具类；非页面）,2,a(needs-audit);MainActivity(mapped-partial),,needs-audit
+com/lysoft/android/report/mobile_campus/commond/umeng/UmengPushBean.java,UmengPushBean,Entity,mobile_campus.commond,48,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,1,a(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/commond/umeng/UmengResBean.java,UmengResBean,Entity,mobile_campus.commond,102,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,1,a(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/commond/umeng/a.java,a,Other,mobile_campus.commond,333,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/commond/widget/SingleItemCheckLayout.java,SingleItemCheckLayout,Widget,mobile_campus.commond,46,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/commond/widget/TipsDialog.java,TipsDialog,Dialog,mobile_campus.commond,21,page-dialog,通用提示弹窗（mobile_campus 公共组件，被 MainActivity/AppSearchActivity 引用）；HAP 以 AlertDialog/PromptAction 替代,5,MainActivity(mapped-partial);AppSearchActivity(mapped-covered);AppSearchActivity(needs-audit);MainFragmentV3(covered-indirect);WMHFragment(covered-indirect),,needs-audit
+com/lysoft/android/report/mobile_campus/commond/widget/a.java,a,Widget,mobile_campus.commond,21,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/commond/widget/b.java,b,Widget,mobile_campus.commond,21,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/databinding/MobileCampusActivitySettingBinding.java,MobileCampusActivitySettingBinding,Other,mobile_campus.generated,81,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,MobileCampusActivitySettingBindingImpl(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/databinding/MobileCampusActivitySettingBindingImpl.java,MobileCampusActivitySettingBindingImpl,Model,mobile_campus.generated,93,page-model,Android DataBinding 生成胶水（被 DataBinderMapperImpl 引用）；不迁移,1,DataBinderMapperImpl(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/databinding/MobileCampusFragmentMyPageBindingImpl.java,MobileCampusFragmentMyPageBindingImpl,Model,mobile_campus.generated,158,page-model,Android DataBinding 生成胶水（被 DataBinderMapperImpl 引用）；不迁移,1,DataBinderMapperImpl(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/databinding/MobileCampusMessageReportItemBinding.java,MobileCampusMessageReportItemBinding,Other,mobile_campus.generated,36,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,MobileCampusMessageReportItemBindingImpl(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/databinding/MobileCampusMessageReportItemBindingImpl.java,MobileCampusMessageReportItemBindingImpl,Model,mobile_campus.generated,108,page-model,Android DataBinding 生成胶水（被 DataBinderMapperImpl 引用）；不迁移,1,DataBinderMapperImpl(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/SDAdaptiveTextView.java,SDAdaptiveTextView,Widget,mobile_campus.module.SDAdaptiveTextView,58,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/a/a.java,a,Other,mobile_campus.module.a,28,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/a/b.java,b,Other,mobile_campus.module.a,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/a/c.java,c,Other,mobile_campus.module.a,28,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/a/d.java,d,Other,mobile_campus.module.a,35,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/a/e.java,e,Other,mobile_campus.module.a,80,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/a/f/a.java,a,Other,mobile_campus.module.a,94,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/a/f/b.java,b,Other,mobile_campus.module.a,57,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/a/g/a.java,a,Other,mobile_campus.module.a,10,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/a/g/b.java,b,Other,mobile_campus.module.a,110,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/a/g/c.java,c,Other,mobile_campus.module.a,60,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/a/g/e.java,e,Other,mobile_campus.module.a,125,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,3,CampusJsInteraction(covered-indirect);a(needs-audit);WebViewWithHtmlActivity(covered-indirect),,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/adapter/AppAdapterV2.java,AppAdapterV2,Adapter,mobile_campus.module.app,255,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,5,YDAppInfoExtra(needs-audit);AppFragmentV2(needs-audit);WMHFragment(covered-indirect);YiBanAppAdapter(covered-indirect);YiBanFragment(mapped-covered),,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/adapter/AppBannerAdapterV2.java,AppBannerAdapterV2,Adapter,mobile_campus.module.app,59,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,1,AppFragmentV2(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/adapter/AppDividerAdapter.java,AppDividerAdapter,Adapter,mobile_campus.module.app,48,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,1,AppFragmentV2(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/adapter/AppEmptyAdapter.java,AppEmptyAdapter,Adapter,mobile_campus.module.app,46,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/adapter/AppSearchAdapter.java,AppSearchAdapter,Adapter,mobile_campus.module.app,79,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,1,AppSearchActivity(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/adapter/AppSearchCacheAdapter.java,AppSearchCacheAdapter,Adapter,mobile_campus.module.app,116,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,1,AppSearchActivity(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/adapter/AppTitleAdapter.java,AppTitleAdapter,Adapter,mobile_campus.module.app,220,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,2,AppFragmentV2(needs-audit);YiBanAppTitleAdapter(covered-indirect),,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/adapter/BottomAdapter.java,BottomAdapter,Adapter,mobile_campus.module.app,53,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,1,AppFragmentV2(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/adapter/MainMinAppAdapter.java,MainMinAppAdapter,Adapter,mobile_campus.module.app,180,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/adapter/MobileCampusAppItemAdapter.java,MobileCampusAppItemAdapter,Adapter,mobile_campus.module.app,90,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/adapter/b.java,b,Adapter,mobile_campus.module.app,323,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/entity/SingleAppStore.java,SingleAppStore,Entity,mobile_campus.module.app,12,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,2,c(needs-audit);MarketFragment(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/entity/UnOpenApplication.java,UnOpenApplication,Entity,mobile_campus.module.app,11,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,2,d(covered-indirect);AppFragmentV2(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/entity/UnreadNum.java,UnreadNum,Entity,mobile_campus.module.app,20,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,17,MainActivity(mapped-partial);d(covered-indirect);AppAdapterV2(needs-audit);MainMinAppAdapter(needs-audit);YDXYAppItemAdapter(deprecated);a(deprecated),,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/entity/YDAppInfoExtra.java,YDAppInfoExtra,Entity,mobile_campus.module.app,28,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,2,AppTitleAdapter(needs-audit);AppFragmentV2(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/entity/YDXYAppInfo.java,YDXYAppInfo,Entity,mobile_campus.module.app,18,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,1,MobileCampusAppItemAdapter(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/jsInteraction/a.java,a,Other,mobile_campus.module.app,115,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/model/MiniProgressBean.java,MiniProgressBean,Entity,mobile_campus.module.app,26,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,1,a(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/model/a.java,a,Network,mobile_campus.module.app,10,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/model/b.java,b,Network,mobile_campus.module.app,18,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/model/c.java,c,Network,mobile_campus.module.app,18,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/model/d.java,d,Network,mobile_campus.module.app,25,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/model/e.java,e,Network,mobile_campus.module.app,38,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/util/AppJumpInterceptor.java,AppJumpInterceptor,Enum,mobile_campus.module.app,23,support-enum,枚举/常量（含个别误归类的工具类；非页面）,1,a(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/util/a.java,a,Util,mobile_campus.module.app,430,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/util/b.java,b,Util,mobile_campus.module.app,218,support-util,工具类（非页面）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/view/AppFragmentV2.java,AppFragmentV2,Fragment,mobile_campus.module.app,703,page-fragment,工作台应用宫格子视图（被 WorkFragment covered-indirect 引用）；HAP Index/AppsTab 承接，非独立路由页,2,d(needs-audit);WorkFragment(covered-indirect),,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/view/AppSearchActivity.java,AppSearchActivity,Activity,mobile_campus.module.app,670,page-activity,旧版 ARouter /app/search 入口（APK 内无调用方；HAP AppSearchPage 仅覆盖 newUI 版 /app/AppSearchActivity）；残余：外部旧链接可能不可达,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/view/MarketFragment.java,MarketFragment,Fragment,mobile_campus.module.app,398,page-fragment,工作台应用市场子视图（被 WorkFragment covered-indirect 引用）；HAP 应用宫格承接，非独立路由页,2,d(needs-audit);WorkFragment(covered-indirect),,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/view/NullFragment.java,NullFragment,Fragment,mobile_campus.module.app,45,page-fragment,空占位 Fragment（无 UI；仅被混淆类 d 引用）；不迁移,1,d(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/widget/AppBannerView.java,AppBannerView,Widget,mobile_campus.module.app,88,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,AppBannerAdapterV2(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/widget/CollapseAppView.java,CollapseAppView,Widget,mobile_campus.module.app,72,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/widget/a.java,a,Dialog,mobile_campus.module.app,247,page-dialog,模块内弹窗实现类（混淆名 a，包 report/mobile_campus/module/app/widget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/app/widget/b.java,b,Dialog,mobile_campus.module.app,67,page-dialog,模块内弹窗实现类（混淆名 b，包 report/mobile_campus/module/app/widget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/b/a.java,a,Other,mobile_campus.module.b,34,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/b/b.java,b,Other,mobile_campus.module.b,32,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/b/c.java,c,Other,mobile_campus.module.b,35,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/b/d.java,d,Other,mobile_campus.module.b,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/b/e.java,e,Other,mobile_campus.module.b,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/b/g/a.java,a,Network,mobile_campus.module.b,20,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/b/g/b.java,b,Network,mobile_campus.module.b,26,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/b/g/c.java,c,Interface,mobile_campus.module.b,8,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/b/g/d.java,d,Interface,mobile_campus.module.b,14,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/b/g/e.java,e,Interface,mobile_campus.module.b,12,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/b/g/g.java,g,Network,mobile_campus.module.b,48,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,1,b(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/b/g/j.java,j,Network,mobile_campus.module.b,160,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,1,e(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/b/h/a.java,a,Other,mobile_campus.module.b,125,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/b/h/b.java,b,Other,mobile_campus.module.b,260,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/b/i/a.java,a,Other,mobile_campus.module.b,35,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/b/i/b.java,b,Other,mobile_campus.module.b,91,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/b/i/c.java,c,Other,mobile_campus.module.b,13,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/b/j/a.java,a,Other,mobile_campus.module.b,203,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/b/j/b.java,b,Other,mobile_campus.module.b,50,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/c/a.java,a,Other,mobile_campus.module.c,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/c/b.java,b,Other,mobile_campus.module.c,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/c/c.java,c,Other,mobile_campus.module.c,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/c/d.java,d,Other,mobile_campus.module.c,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/c/e.java,e,Other,mobile_campus.module.c,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/c/f.java,f,Other,mobile_campus.module.c,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/c/g.java,g,Other,mobile_campus.module.c,28,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,f(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/c/h/a.java,a,Other,mobile_campus.module.c,22,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/c/h/b/a.java,a,Network,mobile_campus.module.c,33,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/c/i/a.java,a,Network,mobile_campus.module.c,26,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/c/i/b.java,b,Network,mobile_campus.module.c,21,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/c/i/c.java,c,Network,mobile_campus.module.c,28,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/c/i/e.java,e,Network,mobile_campus.module.c,14,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/c/i/f.java,f,Network,mobile_campus.module.c,42,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/c/j/a.java,a,Other,mobile_campus.module.c,103,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/c/j/b.java,b,Other,mobile_campus.module.c,61,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/c/j/c.java,c,Other,mobile_campus.module.c,116,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/c/j/d.java,d,Other,mobile_campus.module.c,59,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/c/j/e.java,e,Other,mobile_campus.module.c,93,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/c/j/f.java,f,Other,mobile_campus.module.c,164,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/c/j/g.java,g,Other,mobile_campus.module.c,100,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/c/j/i.java,i,Other,mobile_campus.module.c,121,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,c(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/d/a.java,a,Other,mobile_campus.module.d,44,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/d/c.java,c,Other,mobile_campus.module.d,189,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/d/d.java,d,Other,mobile_campus.module.d,25,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/d/e.java,e,Other,mobile_campus.module.d,68,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/d/f.java,f,Other,mobile_campus.module.d,123,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/e/a.java,a,Other,mobile_campus.module.e,28,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/e/b/a.java,a,Network,mobile_campus.module.e,47,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/e/c/a.java,a,Other,mobile_campus.module.e,214,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/launch/entity/PassTips.java,PassTips,Entity,mobile_campus.module.launch,17,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,2,b(needs-audit);MobileCampusLoginNewActivity(mapped-covered),,needs-audit
+com/lysoft/android/report/mobile_campus/module/launch/entity/PassWordErrorEntity.java,PassWordErrorEntity,Entity,mobile_campus.module.launch,26,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,1,b(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/launch/view/a.java,a,Other,mobile_campus.module.launch,23,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/launch/widget/MVerificationCodeInputView.java,MVerificationCodeInputView,Widget,mobile_campus.module.launch,256,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/launch/widget/a.java,a,Widget,mobile_campus.module.launch,11,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/launch/widget/b.java,b,Dialog,mobile_campus.module.launch,149,page-dialog,模块内弹窗实现类（混淆名 b，包 report/mobile_campus/module/launch/widget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/a.java,a,Other,mobile_campus.module.main,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/adapter/BannerWorkAdapter.java,BannerWorkAdapter,Adapter,mobile_campus.module.main,65,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,1,AppBannerView(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/adapter/CustomBigIconAdapter.java,CustomBigIconAdapter,Adapter,mobile_campus.module.main,120,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/adapter/MainAppAdapter.java,MainAppAdapter,Adapter,mobile_campus.module.main,125,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/adapter/MainAppAdapter2.java,MainAppAdapter2,Adapter,mobile_campus.module.main,90,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/adapter/MainAppBigAdapter.java,MainAppBigAdapter,Adapter,mobile_campus.module.main,124,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/adapter/MainBannerAdapter2.java,MainBannerAdapter2,Adapter,mobile_campus.module.main,52,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/adapter/MainBannerPagerAdapter.java,MainBannerPagerAdapter,Adapter,mobile_campus.module.main,151,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,1,MainBannerView2(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/adapter/MainGroupTitleCdjsAdapter.java,MainGroupTitleCdjsAdapter,Adapter,mobile_campus.module.main,74,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/adapter/MainModuleAppAdapter.java,MainModuleAppAdapter,Adapter,mobile_campus.module.main,91,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/adapter/MessageListAdapter.java,MessageListAdapter,Adapter,mobile_campus.module.main,193,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/adapter/ScheduleItemAdapterV2.java,ScheduleItemAdapterV2,Adapter,mobile_campus.module.main,395,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/adapter/UnifyNotificationDialogTabAdapter.java,UnifyNotificationDialogTabAdapter,Adapter,mobile_campus.module.main,42,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,1,f(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/adapter/UnifyTodoDetailAdapter.java,UnifyTodoDetailAdapter,Adapter,mobile_campus.module.main,223,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/adapter/UnifyTodoItemAdapter.java,UnifyTodoItemAdapter,Adapter,mobile_campus.module.main,327,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/adapter/UnifyTodoYBAdapter.java,UnifyTodoYBAdapter,Adapter,mobile_campus.module.main,244,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/adapter/a.java,a,Adapter,mobile_campus.module.main,315,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/adapter/b/a.java,a,Adapter,mobile_campus.module.main,22,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/adapter/b/b.java,b,Adapter,mobile_campus.module.main,14,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/adapter/b/c.java,c,Adapter,mobile_campus.module.main,14,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/adapter/b/d.java,d,Adapter,mobile_campus.module.main,14,support-adapter,视图适配器（ArkUI 声明式渲染承接；未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/adapter/b/e.java,e,Interface,mobile_campus.module.main,8,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/b.java,b,Other,mobile_campus.module.main,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/c.java,c,Other,mobile_campus.module.main,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/d.java,d,Other,mobile_campus.module.main,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/e.java,e,Other,mobile_campus.module.main,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/entity/ICampusList.java,ICampusList,Entity,mobile_campus.module.main,213,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,11,CourseItemAdapter(covered-indirect);DutyPalnItemAdapter(covered-indirect);DutyPlanPersonAdapter(covered-indirect);ExamItemAdapter(covered-indirect);PushScrollAdapter(covered-indirect);ScheduleHeadAdapter(covered-indirect),,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/entity/MainMessageItem.java,MainMessageItem,Entity,mobile_campus.module.main,66,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,14,BouncedPicturesDialog(covered-indirect);MainActivity(mapped-partial);BannerPagerAdapter(deprecated);MainAdapter(deprecated);c(needs-audit);a(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/f.java,f,Other,mobile_campus.module.main,27,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/g/a.java,a,Network,mobile_campus.module.main,27,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/g/b.java,b,Network,mobile_campus.module.main,48,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/g/c.java,c,Network,mobile_campus.module.main,17,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/g/d.java,d,Network,mobile_campus.module.main,18,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/g/e.java,e,Network,mobile_campus.module.main,71,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/g/g.java,g,Network,mobile_campus.module.main,72,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/h/a.java,a,Other,mobile_campus.module.main,298,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/h/b.java,b,Other,mobile_campus.module.main,61,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/i/a.java,a,Other,mobile_campus.module.main,14,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/view/a/a.java,a,Interface,mobile_campus.module.main,11,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/widget/CommonEmptyView.java,CommonEmptyView,Widget,mobile_campus.module.main,100,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/widget/CommonTitleView.java,CommonTitleView,Widget,mobile_campus.module.main,77,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/widget/CustomMainAppView.java,CustomMainAppView,Widget,mobile_campus.module.main,141,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,CustomBigIconAdapter(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/widget/FlowLayout.java,FlowLayout,Widget,mobile_campus.module.main,86,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,4,AppSearchActivity(mapped-covered);EditCommonAppSearchActivity(mapped-covered);KeywordSearchActivity(mapped-covered);h(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/widget/HorizontalListView.java,HorizontalListView,Widget,mobile_campus.module.main,35,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/widget/MainAppBigView.java,MainAppBigView,Widget,mobile_campus.module.main,132,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,MainAppBigAdapter(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/widget/MainAppView.java,MainAppView,Widget,mobile_campus.module.main,123,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,MainAppAdapter(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/widget/MainAppView2.java,MainAppView2,Widget,mobile_campus.module.main,44,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,MainAppAdapter2(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/widget/MainBannerView2.java,MainBannerView2,Widget,mobile_campus.module.main,153,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,MainBannerAdapter2(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/widget/MainGroupTitleCdjsView.java,MainGroupTitleCdjsView,Widget,mobile_campus.module.main,86,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,MainGroupTitleCdjsAdapter(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/widget/MainModuleAppView.java,MainModuleAppView,Widget,mobile_campus.module.main,60,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,1,MainModuleAppAdapter(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/widget/MainPopupWindow.java,MainPopupWindow,Widget,mobile_campus.module.main,87,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/widget/QuickEnterView.java,QuickEnterView,Widget,mobile_campus.module.main,132,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/widget/SpaceItemDecoration.java,SpaceItemDecoration,Widget,mobile_campus.module.main,27,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/widget/TriangleView.java,TriangleView,Widget,mobile_campus.module.main,105,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/widget/UnTouchFrameLayout.java,UnTouchFrameLayout,Widget,mobile_campus.module.main,23,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/widget/X5MainNewsScrollWebView.java,X5MainNewsScrollWebView,Widget,mobile_campus.module.main,165,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/widget/b.java,b,Interface,mobile_campus.module.main,11,support-interface,接口/回调契约（非页面）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/widget/c.java,c,Interface,mobile_campus.module.main,10,support-interface,接口/回调契约（非页面）,13,MainMinAppAdapter(needs-audit);CustomBigIconAdapter(needs-audit);MainAppAdapter(needs-audit);MainAppAdapter2(needs-audit);MainAppBigAdapter(needs-audit);MainAppListAdapter(covered-indirect),,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/widget/f.java,f,Dialog,mobile_campus.module.main,163,page-dialog,模块内弹窗实现类（混淆名 f，包 report/mobile_campus/module/main/widget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/widget/g.java,g,Dialog,mobile_campus.module.main,138,page-dialog,模块内弹窗实现类（混淆名 g，包 report/mobile_campus/module/main/widget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/main/widget/h.java,h,Dialog,mobile_campus.module.main,242,page-dialog,模块内弹窗实现类（混淆名 h，包 report/mobile_campus/module/main/widget）；无独立路由/无按名可解析引用；非页面级缺口，未逐行核对语义（残余）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/module/my/entity/ChangePasswByOldPassw.java,ChangePasswByOldPassw,Entity,mobile_campus.module.my,9,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,2,f(needs-audit);ModifyPwdActivity(mapped-covered),,needs-audit
+com/lysoft/android/report/mobile_campus/module/my/entity/GetChangePasswUrl.java,GetChangePasswUrl,Entity,mobile_campus.module.my,10,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,2,f(needs-audit);MyPageFragment(mapped-covered),,needs-audit
+com/lysoft/android/report/mobile_campus/module/my/entity/NewestVersioin.java,NewestVersioin,Entity,mobile_campus.module.my,11,support-entity,数据实体/DTO（非页面；字段级对应见 HAP model）,2,MainActivity(mapped-partial);i(needs-audit),,needs-audit
+com/lysoft/android/report/mobile_campus/module/my/widget/ClearableEditTextEx.java,ClearableEditTextEx,Widget,mobile_campus.module.my,62,support-widget,UI 支撑组件（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/reading/a.java,a,Other,mobile_campus.reading,29,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/reading/b/a.java,a,Network,mobile_campus.reading,59,support-network,网络/协议支撑（经 HAP API 层统一承接；类级引用图归并，未逐行核对）,0,,,needs-audit
+com/lysoft/android/report/mobile_campus/reading/c/a.java,a,Other,mobile_campus.reading,305,support-other,内部/混淆支撑类（非独立页面；按 kind+模块聚合归类，未逐行核对）,0,,,needs-audit
