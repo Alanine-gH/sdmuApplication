@@ -9,7 +9,7 @@ export class GithubReleaseInfo {
   available: boolean = false;
   /** 远端版本新于本地 */
   hasUpdate: boolean = false;
-  /** Release tag_name（如 v3.4.0） */
+/** Release tag_name（如 v3.6.0） */
   latestVersion: string = '';
   /** Release 说明（body，可为空） */
   releaseNotes: string = '';
@@ -26,7 +26,7 @@ export class GithubReleaseInfo {
  * 【请求】GET api.github.com/.../releases/latest（GitHub API 强制要求 User-Agent 头）。
  * 【降级】非 200（含 404 仓库未建/未发 Release、403 限流）与网络异常统一 available=false，
  *  UI 层按"暂未获取到更新信息"如实提示。
- * 【对比】tag_name（v3.4.0）与本地 versionName（3.4.0）去 v 前缀后逐段数值比较。
+ * 【对比】tag_name（v3.6.0）与本地 versionName（3.6.0）去 v 前缀后逐段数值比较。
  */
 export class UpdateChecker {
   private static readonly GITHUB_OWNER: string = 'Alanine-gH';

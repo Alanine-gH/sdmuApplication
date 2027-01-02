@@ -27,7 +27,7 @@ import { GithubReleaseInfo, UpdateChecker } from '../common/UpdateChecker';
 struct SettingPage {
   @State cacheSize: string = '0.00M';
   /** 源码 version_name：显示当前版本号，主色红 */
-  @State versionName: string = 'V3.4.0';
+  @State versionName: string = 'V3.6.0';
 
   aboutToAppear(): void {
     try {
@@ -35,7 +35,7 @@ struct SettingPage {
         bundleManager.getBundleInfoForSelfSync(bundleManager.BundleFlag.GET_BUNDLE_INFO_DEFAULT);
       this.versionName = 'V' + info.versionName;
     } catch {
-      this.versionName = 'V3.4.0';
+      this.versionName = 'V3.6.0';
     }
     this.calcCacheSize();
     const ctx = this.getUIContext().getHostContext() as common.UIAbilityContext;

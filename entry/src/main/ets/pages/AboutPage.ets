@@ -29,7 +29,7 @@ struct AboutPage {
         bundleManager.getBundleInfoForSelfSync(bundleManager.BundleFlag.GET_BUNDLE_INFO_DEFAULT);
       this.appVersion = '当前版本号：V' + this.versionNameSuffix(info.versionName);
     } catch {
-      this.appVersion = '当前版本号：V3.4.0';
+      this.appVersion = '当前版本号：V3.6.0';
     }
   }
 

@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 <img src="AppScope/resources/base/media/app_icon.png" width="120" alt="山管校园鸿蒙版 · sdmuApplication" />
 
@@ -6,10 +6,10 @@
 
 **山东管理学院校园移动服务客户端 HarmonyOS NEXT 原生 ArkTS 复刻版**
 
-当前版本 v3.4.0（VersionCode 70），面向 HarmonyOS NEXT（API 12+，arm64）。
+当前版本 v3.6.0（VersionCode 72），面向 HarmonyOS NEXT（API 12+，arm64）。
 将原 Android 混合架构客户端逐页面重构为 ArkTS 原生页面与轻应用跳板，覆盖门户、课表、一卡通、通讯录与消息待办等核心模块。
 
-[![Release](https://img.shields.io/github/v/release/Alanine-gH/sdmuApplication?style=flat-square&label=release&color=4C8BF5)](https://github.com/Alanine-gH/sdmuApplication/releases/latest) [![Stars](https://img.shields.io/github/stars/Alanine-gH/sdmuApplication?style=flat-square&logo=github&color=4C8BF5)](https://github.com/Alanine-gH/sdmuApplication/stargazers) [![License](https://img.shields.io/badge/license-未声明-lightgrey?style=flat-square)](#许可证) ![platform](https://img.shields.io/badge/platform-HarmonyOS%20NEXT-0A59F7?style=flat-square) ![ArkTS](https://img.shields.io/badge/ArkTS-Native-3178C6?style=flat-square) ![version](https://img.shields.io/badge/version-3.4.0%20%2870%29-10B981?style=flat-square)
+[![Release](https://img.shields.io/github/v/release/Alanine-gH/sdmuApplication?style=flat-square&label=release&color=4C8BF5)](https://github.com/Alanine-gH/sdmuApplication/releases/latest) [![Stars](https://img.shields.io/github/stars/Alanine-gH/sdmuApplication?style=flat-square&logo=github&color=4C8BF5)](https://github.com/Alanine-gH/sdmuApplication/stargazers) [![License](https://img.shields.io/badge/license-未声明-lightgrey?style=flat-square)](#许可证) ![platform](https://img.shields.io/badge/platform-HarmonyOS%20NEXT-0A59F7?style=flat-square) ![ArkTS](https://img.shields.io/badge/ArkTS-Native-3178C6?style=flat-square) ![version](https://img.shields.io/badge/version-3.6.0%20%2872%29-10B981?style=flat-square)
 
 [简介](#简介) · [功能](#功能概览) · [架构](#技术架构) · [构建](#构建与运行) · [许可](#许可证)
 

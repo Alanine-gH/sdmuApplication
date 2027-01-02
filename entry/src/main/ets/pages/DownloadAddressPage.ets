@@ -11,7 +11,7 @@ import { TitleBar } from '../components/TitleBar';
 @Entry
 @Component
 struct DownloadAddressPage {
-  @State versionName: string = 'V3.4.0';
+  @State versionName: string = 'V3.6.0';
   @StorageProp('currentBreakpoint') currentBreakpoint: string = 'sm';
   @StorageProp('avoidAreaBottomVp') avoidAreaBottomVp: number = 0;
 
@@ -21,7 +21,7 @@ struct DownloadAddressPage {
         bundleManager.getBundleInfoForSelfSync(bundleManager.BundleFlag.GET_BUNDLE_INFO_DEFAULT);
       this.versionName = 'V' + info.versionName;
     } catch {
-      this.versionName = 'V3.4.0';
+      this.versionName = 'V3.6.0';
     }
   }
 
