@@ -21,6 +21,7 @@
     "pages/MeetingPage",
     "pages/MinePage",
     "pages/SettingPage",
+    "pages/UpdateGuidePage",
     "pages/PersonalDetailPage",
     "pages/ExamPage",
     "pages/AttendancePage",

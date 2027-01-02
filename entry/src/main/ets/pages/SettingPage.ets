@@ -10,6 +10,7 @@ import { ApiResponse } from '../model/ResponseModel';
 import { GestureManager, GesturePwdBean } from '../model/GestureManager';
 import { PrivacyWindowHelper } from '../common/PrivacyWindowHelper';
 import { BiometricAuthHelper, BiometricCapability } from '../common/BiometricAuthHelper';
+import { GithubReleaseInfo, UpdateChecker } from '../common/UpdateChecker';
 
 /**
  * 设置页 — 1:1 复刻 mobile_campus_activity_setting.xml
@@ -359,9 +360,34 @@ struct SettingPage {
     this.calcCacheSize();
   }
 
+  /** [2027-01-02] 检测更新接 GitHub Releases（UpdateChecker，Hokit/sdmuApplication）：
+   *  有新版本 → UpdateGuidePage（版本对比+更新说明+侧载教程）；已最新 → 源码同款 toast；
+   *  仓库未建/无 Release/网络异常 → 如实提示（不编造版本号） */
   private checkUpdate(): void {
-    // 服务端不可达时按 Android 端无新版本分支处理
-    this.getUIContext().getPromptAction().showToast({ message: '当前已经是最新版本' });
+    this.getUIContext().getPromptAction().showToast({ message: '正在检查更新...' });
+    UpdateChecker.check()
+      .then((info: GithubReleaseInfo) => {
+        if (info.hasUpdate) {
+          router.pushUrl({
+            url: 'pages/UpdateGuidePage',
+            params: {
+              'latestVersion': info.latestVersion,
+              'releaseNotes': info.releaseNotes,
+              'releasePageUrl': info.releasePageUrl,
+              'hapAssetUrl': info.hapAssetUrl
+            } as Record<string, string>
+          });
+          return;
+        }
+        if (info.available) {
+          this.getUIContext().getPromptAction().showToast({ message: '当前已经是最新版本' });
+        } else {
+          this.getUIContext().getPromptAction().showToast({ message: '暂未获取到更新信息，请稍后重试' });
+        }
+      })
+      .catch(() => {
+        this.getUIContext().getPromptAction().showToast({ message: '检查更新失败，请稍后重试' });
+      });
   }
 
   @Builder
