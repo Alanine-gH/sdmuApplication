@@ -221,6 +221,7 @@
     "pages/StudentSearchPage",
     "pages/TodoDetailPage",
     "pages/FeedbackDetailPage",
-    "pages/ScheduleOADetailPage"
+    "pages/ScheduleOADetailPage",
+    "pages/AuditCourseListPage"
   ]
 }
