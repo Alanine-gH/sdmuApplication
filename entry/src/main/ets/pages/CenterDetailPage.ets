@@ -1,208 +1,218 @@
-import { router } from '@kit.ArkUI';
-import { Constants } from '../data/Constants';
+﻿import { display, router } from '@kit.ArkUI';
+import { BusinessError } from '@kit.BasicServicesKit';
 import { BreakpointSystem } from '../common/BreakpointSystem';
 import { AdaptiveLayoutHelper } from '../common/AdaptiveLayoutHelper';
+import { ApiService } from '../network/ApiService';
+import { ZhyApi } from '../network/ZhyApi';
+import {
+  ZhyAllApp,
+  ZhyCenter,
+  ZhyCourseBanner,
+  ZhyNews,
+  ZhyStyleBanner,
+  ZhySubModule
+} from '../model/ZhyModel';
 
 /**
- * 中心详情页 — 源码级复刻 CenterDetailActivity（main 包，主页中心模块 y(Intent jsonStr) 进入）。
- * 源码：mobile_campus_activity_student_center 布局 = toolbar_normal(title=CenterBean.name) +
- * VirtualLayoutManager/DelegateAdapter（无网络请求，全量渲染路由参 jsonStr 的 ZhyBean.CenterBean）；
- * O2：背景 = colors.split(",")[0]（ACCEPT_TIME_SEPARATOR_SP=","），subModuleList 按 type 分发：
- *   "1" → OfficeHallView（mobile_campus_view_main_office_hall：标题行 3dip 白条+20sp 白组名
- *   marginTop 20 + 4 列宫格 padH5；item 白圆角 12 图标 24vp marginT 16dip + 名称 12sp bold 黑
- *   lines2 marginT 15dip；点击 → module/app/util/a.f(AppBean{LX:2,YYID:id,YYMC:name})）；
- *   "2" → StudentStyleView（横滚 item 宽 size>3?(w-10)*5/17:(w-10)/3、RoundedImageView 圆角8
- *   高 160dip + 底部 #99000000 user_name 14sp / dept_name 12sp；点击 → e.a.v LightApp{LX:2}）；
- *   "3" → CourseShowView（标题行 XML gone 保真省略 + Banner 130dip CardView 圆角 10dip margin(20,20,20,10)
- *   轮播 3s CircleIndicator；点击 → e.a.v + YYID=h5_credit_clever）；
- *   "4" → CenterNewsView（白卡圆角8 margin(12,10,12)：≤5 条 NewsBean 15sp 黑 pad(12,10)
- *   + 分隔线 0.5dip color[0] marginH10 + tvMore"查看更多" 14sp color[0]；item 点击 → a.k(url)
- *   WebView；tvMore → /main/NewsActivity（HAP 未翻译，按钮保真无跳转））；
- *   底部 CenterBottomAdapter = 20dip 空白。
+ * 中心详情页 — 源码级复刻 CenterDetailActivity（module/main/view，252 行）
+ * + 同文件双模式承载 NewsActivity（同包，77 行，“动态”列表）。
+ *
+ * 【源码证据】temp/jadx_final/sources/com/lysoft/android/report/mobile_campus/module/main/view/
+ *   CenterDetailActivity：
+ *     L245-L251 y(Intent)：jsonStr → Gson(ZhyBean.CenterBean) 赋给字段 o（无网络请求）
+ *     L214-L221 T1：toolbar 标题 = centerBean.getName()
+ *     L228-L243 f1：RecyclerView + DelegateAdapter；o 非空才 clear + O2(o)
+ *     L187-L202 O2：背景 = colors.split(",")[0]（ACCEPT_TIME_SEPARATOR_SP）；subModuleList 逐条 J2
+ *     L135-L152 J2：type 分发 "1"→M2(OfficeHall)、"2"→N2(StudentStyle)、
+ *                    "3"→K2(CourseShow)、"4"→L2(CenterNews)
+ *     L131-L133 I2：末尾追加 CenterBottomAdapter（mobile_campus_activity_center_bottom = 20dp 空白）
+ *     L37-L62  CenterNewsAdapter 回调：i != -1 → a.k(K1(),"",news.url)（H5）；
+ *              i == -1（tvMore“查看更多”）→ bundle{jsonStr=news 整组, from=center.name}
+ *              → "/main/NewsActivity"
+ *     L64-L86  CourseShow 回调：AppBean{LX:"2",YYID:"h5_credit_clever",YYMC,URL}+h5:true → e.a.v
+ *     L88-L109 StudentStyle 回调：AppBean{LX:"2",YYMC,URL}+h5:true → e.a.v
+ *     L111-L129 OfficeHall 回调：a.f(AppBean{LX:"2",YYID:id,YYMC:name}) → springboard 免登
+ *   NewsActivity（“动态”列表）：
+ *     L57-L58 T1：toolbar 标题固定 "动态"
+ *     L63-L70 y(Intent)：from = getStringExtra("from")；jsonStr → Gson(List<NewsBean>)
+ *     L51-L54 列表项点击 → a.k(K1(),"",news.url)
+ *   - 布局 mobile_campus_activity_student_center.xml：toolbar_normal + RecyclerView 撑满；
+ *   - 布局 mobile_campus_activity_news.xml：toolbar_normal + RecyclerView(LinearLayoutManager)；
+ *   - adapter/NewsListAdapter L86-L93（mobile_campus_news_list_item.xml）：
+ *       tvTitle 16sp #000000 maxLines1；tvFrom 14sp #999999 weight1 paddingRight10；
+ *       tvTime 14sp #999999（create_time 按 "yyyy-MM-dd"）；容器白底 padding10；分隔线 #f5f5f5 0.5dp marginTop10。
+ *
+ * 【子模块视图尺寸】
+ *   - OfficeHallView（mobile_campus_view_main_office_hall.xml）：标题行 3dp 白条 + 20sp 白组名
+ *     marginTop 20 paddingH 12；4 列 GridLayoutManager；
+ *   - StudentStyleView：横滑 item 宽 = size>3 ? (w-10)*5/17 : (w-10)/3；
+ *     RoundedImageView 高 160dp 圆角 8dp + 底部 #99000000 user_name 14sp / dept_name 12sp；
+ *   - CourseShowView：标题行 XML 可见性 gone（保真省略）；Banner 130dp 圆角 10dp CardView margin(20,20,20,10)；
+ *   - CenterNewsView：白卡圆角 8dp margin(12,10,12)，≤5 条 15sp 黑 pad(12,10)，
+ *     分隔线 0.5dp 取 colors[0] marginH 10，tvMore“查看更多” 14sp 取 colors[0]。
+ *
+ * 【HAP 适配说明】
+ *   1. 路由参：中心模式 {jsonStr}（同 APK intent extra）；动态模式 {newsJson, from}（对应 NewsActivity intent）。
+ *      两者同页双模式，等价原两 Activity 的前后栈；缺参安全空态。
+ *   2. type2/3 按源码 h5:true 传 LightAppPage{h5:'1'} 直载 URL（原实现缺 h5 会误走 springboard）。
+ *   3. 20dp 底部空白（CenterBottomAdapter）以固定高度行等价。
  */
-class CenterAllApp {
-  icon: string = '';
-  id: string = '';
-  name: string = '';
-  type: string = '';
-  url: string = '';
-}
 
-class CenterStyleBanner {
-  icon: string = '';
-  user_name: string = '';
-  dept_name: string = '';
-  url: string = '';
-}
-
-class CenterCourseBanner {
-  icon: string = '';
-  id: string = '';
-  name: string = '';
-  url: string = '';
-}
-
-class CenterNewsItem {
-  id: string = '';
-  name: string = '';
-  url: string = '';
-}
-
-class CenterSubModule {
-  type: string = '';
-  name: string = '';
-  allApps: CenterAllApp[] = [];
-  styleBanner: CenterStyleBanner[] = [];
-  courseBanner: CenterCourseBanner[] = [];
-  news: CenterNewsItem[] = [];
-}
-
-class CenterBeanData {
-  name: string = '';
-  colors: string = '';
-  subModuleList: CenterSubModule[] = [];
-}
+/** 合法颜色串校验（#RRGGBB / #AARRGGBB），服务端脏数据回退白底 */
+const COLOR_PATTERN: RegExp = /^#([0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
 
 @Entry
 @Component
 struct CenterDetailPage {
-  @State center: CenterBeanData = new CenterBeanData();
+  /** y(Intent) 结果；缺参保持空 Bean */
+  @State center: ZhyCenter = new ZhyCenter();
   /** O2：colors.split(",")[0] → RecyclerView 背景 */
-  @State bgColor: string = '#ffffff';
-  /** 每个学生风采 item 宽（px）：size>3 ? (w-10)*5/17 : (w-10)/3 —— vp 化后 /2 */
-  @State styleItemWidth: number = 100;
+  @State bgColor: string = '#FFFFFF';
+  /** NewsActivity 模式（“动态”列表） */
+  @State newsMode: boolean = false;
+  @State newsList: ZhyNews[] = [];
+  @State newsFrom: string = '';
+
   @StorageProp('currentBreakpoint') currentBreakpoint: string = 'sm';
   @StorageProp('avoidAreaLeftVp') avoidAreaLeftVp: number = 0;
   @StorageProp('avoidAreaRightVp') avoidAreaRightVp: number = 0;
   @StorageProp('avoidAreaBottomVp') avoidAreaBottomVp: number = 0;
 
   aboutToAppear(): void {
-    const params: object | undefined = router.getParams() as object | undefined;
-    if (params !== null && params !== undefined) {
-      const record = params as Record<string, Object>;
-      const json: Object = record['jsonStr'];
-      if (typeof json === 'string' && (json as string) !== '') {
-        this.parseCenter(json as string);
-      }
-    }
-  }
-
-  /** y(Intent)：jsonStr → ZhyBean.CenterBean（含 subModuleList 按 type 分桶） */
-  private parseCenter(json: string): void {
-    try {
-      const rec = JSON.parse(json) as Record<string, Object>;
-      const bean = new CenterBeanData();
-      const pick = (r: Record<string, Object>, k: string): string => {
-        const v: Object = r[k];
-        return typeof v === 'string' ? v as string : '';
-      };
-      bean.name = pick(rec, 'name');
-      bean.colors = pick(rec, 'colors');
-      const subs: Object[] = Array.isArray(rec['subModuleList']) ? rec['subModuleList'] as Object[] : [];
-      for (const s of subs) {
-        const sr = s as Record<string, Object>;
-        const sub = new CenterSubModule();
-        sub.type = pick(sr, 'type');
-        sub.name = pick(sr, 'name');
-        const allAppsArr: Object[] = Array.isArray(sr['allApps']) ? sr['allApps'] as Object[] : [];
-        for (const a of allAppsArr) {
-          const ar = a as Record<string, Object>;
-          const app = new CenterAllApp();
-          app.icon = pick(ar, 'icon');
-          app.id = pick(ar, 'id');
-          app.name = pick(ar, 'name');
-          app.type = pick(ar, 'type');
-          app.url = pick(ar, 'url');
-          sub.allApps.push(app);
-        }
-        const styleArr: Object[] = Array.isArray(sr['styleBanner']) ? sr['styleBanner'] as Object[] : [];
-        for (const a of styleArr) {
-          const ar = a as Record<string, Object>;
-          const item = new CenterStyleBanner();
-          item.icon = pick(ar, 'icon');
-          item.user_name = pick(ar, 'user_name');
-          item.dept_name = pick(ar, 'dept_name');
-          item.url = pick(ar, 'url');
-          sub.styleBanner.push(item);
-        }
-        const courseArr: Object[] = Array.isArray(sr['courseBanner']) ? sr['courseBanner'] as Object[] : [];
-        for (const a of courseArr) {
-          const ar = a as Record<string, Object>;
-          const item = new CenterCourseBanner();
-          item.icon = pick(ar, 'icon');
-          item.id = pick(ar, 'id');
-          item.name = pick(ar, 'name');
-          item.url = pick(ar, 'url');
-          sub.courseBanner.push(item);
-        }
-        const newsArr: Object[] = Array.isArray(sr['news']) ? sr['news'] as Object[] : [];
-        for (const a of newsArr) {
-          const ar = a as Record<string, Object>;
-          const item = new CenterNewsItem();
-          item.id = pick(ar, 'id');
-          item.name = pick(ar, 'name');
-          item.url = pick(ar, 'url');
-          sub.news.push(item);
-        }
-        bean.subModuleList.push(sub);
-      }
-      this.center = bean;
-      // O2：colors.split(",")[0] 背景
-      if (bean.colors !== '') {
-        const first: string = bean.colors.split(',')[0];
-        if (first !== '') {
-          this.bgColor = first;
-        }
-      }
-    } catch (err) {
-      // 解析失败保持空态（禁 mock）
-    }
-  }
-
-  /** 图标 URL：http(s) 原样，否则服务端图标公式（ServerIcon 同口径） */
-  private iconUrl(icon: string): string {
-    if (icon === '') {
-      return '';
-    }
-    if (icon.startsWith('http://') || icon.startsWith('https://')) {
-      return icon;
-    }
-    return Constants.SOCKET_HOST + '/mobileapi_ydxy/open/image/' + icon;
-  }
-
-  /** type1 点击：a.f(AppBean{LX:"2",YYID:id,YYMC:name}) → LightAppPage（springboard yyid） */
-  private openHallApp(app: CenterAllApp): void {
-    router.pushUrl({
-      url: 'pages/LightAppPage',
-      params: { title: app.name, url: app.url, yyid: app.id, lx: '2' }
-    });
-  }
-
-  /** type2 点击：w.g(e.a.v, bundle{appInfo{LX:2,YYMC,URL},h5:true}) */
-  private openStyle(item: CenterStyleBanner, name: string): void {
-    router.pushUrl({
-      url: 'pages/LightAppPage',
-      params: { title: name, url: item.url, yyid: '', lx: '2' }
-    });
-  }
-
-  /** type3 点击：w.g(e.a.v, bundle{appInfo{LX:2,YYID:h5_credit_clever,YYMC,URL},h5:true}) */
-  private openCourse(item: CenterCourseBanner, name: string): void {
-    router.pushUrl({
-      url: 'pages/LightAppPage',
-      params: { title: name, url: item.url, yyid: 'h5_credit_clever', lx: '2' }
-    });
-  }
-
-  /** type4 item 点击：a.k(K1(), "", news.url) → WebView */
-  private openNewsUrl(item: CenterNewsItem): void {
-    if (item.url === '') {
+    const params: Record<string, Object> | undefined =
+      router.getParams() as Record<string, Object> | undefined;
+    if (params === undefined || params === null) {
       return;
     }
-    router.pushUrl({ url: 'pages/WebViewPage', params: { url: item.url } });
+    // NewsActivity.y(Intent)：{"jsonStr": NewsBean[], "from": center.name}
+    const newsJson: string = CenterDetailPage.pickStr(params, 'newsJson');
+    if (newsJson !== '') {
+      this.newsMode = true;
+      this.newsList = ZhyApi.parseNewsJson(newsJson);
+      this.newsFrom = CenterDetailPage.pickStr(params, 'from');
+      return;
+    }
+    // CenterDetailActivity.y(Intent)：{"jsonStr": CenterBean}
+    const json: string = CenterDetailPage.pickStr(params, 'jsonStr');
+    if (json !== '') {
+      this.applyCenter(json);
+    }
   }
 
-  /** 组标题行：3dip 白条 + 20sp 白组名（paddingH 12 marginTop 20） */
+  /** y(Intent)·O2 背景：jsonStr → ZhyBean.CenterBean（解析失败保持空态） */
+  private applyCenter(json: string): void {
+    const bean: ZhyCenter | null = ZhyApi.parseCenterJson(json);
+    if (bean === null) {
+      return;
+    }
+    this.center = bean;
+    this.bgColor = CenterDetailPage.firstColor(bean.colors);
+  }
+
+  /** O2 L188-L192：colors.split(",")[0] 作为页面底色 */
+  private static firstColor(colors: string): string {
+    if (colors === '') {
+      return '#FFFFFF';
+    }
+    const parts: string[] = colors.split(',');
+    const first: string = parts.length > 0 ? parts[0].trim() : '';
+    return COLOR_PATTERN.test(first) ? first : '#FFFFFF';
+  }
+
+  /** 路由参取值（只接受非空字符串，其他类型忽略） */
+  private static pickStr(params: Record<string, Object>, key: string): string {
+    const value: Object = params[key];
+    return typeof value === 'string' ? value as string : '';
+  }
+
+  /** StudentStyleItemAdapter L81：size>3 ? (w-10)*5/17 : (w-10)/3 */
+  private styleItemWidth(count: number): number {
+    const width: number = this.screenWidthVp() - 10;
+    const itemWidth: number = count > 3 ? (width * 5) / 17 : width / 3;
+    return itemWidth > 0 ? itemWidth : 100;
+  }
+
+  private screenWidthVp(): number {
+    try {
+      return this.getUIContext().px2vp(display.getDefaultDisplaySync().width);
+    } catch (error) {
+      const err = error as BusinessError;
+      ApiService.logError('CenterDetailPage screenWidth fail: ' + err.message);
+      return 360;
+    }
+  }
+
+  /** 图标 URL：http(s) 原样，否则补 /mobileapi_ydxy/open/image/（同 ZhyApi 口径） */
+  private iconUrl(icon: string): string {
+    return ZhyApi.iconUrl(icon);
+  }
+
+  /** type1：a.f(AppBean{LX:"2",YYID:id,YYMC:name}) → springboard 免登 */
+  private openHallApp(app: ZhyAllApp): void {
+    const params: Record<string, string> = { 'title': app.name, 'url': app.url, 'yyid': app.id, 'lx': '2' };
+    this.pushLightApp(params);
+  }
+
+  /** type2：AppBean{LX:"2",YYMC,URL}+h5:true → e.a.v（直载 URL） */
+  private openStyle(item: ZhyStyleBanner, name: string): void {
+    const params: Record<string, string> = {
+      'title': name, 'url': item.url, 'yyid': '', 'lx': '2', 'h5': '1'
+    };
+    this.pushLightApp(params);
+  }
+
+  /** type3：AppBean{LX:"2",YYID:h5_credit_clever,YYMC,URL}+h5:true → e.a.v */
+  private openCourse(item: ZhyCourseBanner, name: string): void {
+    const params: Record<string, string> = {
+      'title': name, 'url': item.url, 'yyid': 'h5_credit_clever', 'lx': '2', 'h5': '1'
+    };
+    this.pushLightApp(params);
+  }
+
+  private pushLightApp(params: Record<string, string>): void {
+    router.pushUrl({ url: 'pages/LightAppPage', params: params })
+      .catch((error: BusinessError) => {
+        ApiService.logError('CenterDetailPage pushLightApp fail: ' + error.message);
+      });
+  }
+
+  /** type4 item / NewsActivity item：a.k(K1(),"",url) → H5 直载 */
+  private openNewsUrl(url: string): void {
+    if (url === '') {
+      return;
+    }
+    const params: Record<string, string> = {
+      'title': '', 'url': url, 'yyid': 'xgma_yyid', 'lx': '4', 'h5': '1'
+    };
+    this.pushLightApp(params);
+  }
+
+  /** tvMore“查看更多”→ "/main/NewsActivity"{jsonStr=news, from=center.name}（同页动态模式） */
+  private openNewsList(sub: ZhySubModule): void {
+    const params: Record<string, string> = {
+      'newsJson': JSON.stringify(sub.news),
+      'from': this.center.name
+    };
+    router.pushUrl({ url: 'pages/CenterDetailPage', params: params })
+      .catch((error: BusinessError) => {
+        ApiService.logError('CenterDetailPage openNewsList fail: ' + error.message);
+      });
+  }
+
+  /** NewsListAdapter.f(long,String) → "yyyy-MM-dd" */
+  private static formatDate(timestamp: number): string {
+    if (!Number.isFinite(timestamp) || timestamp <= 0) {
+      return '';
+    }
+    const date: Date = new Date(timestamp);
+    const month: number = date.getMonth() + 1;
+    const day: number = date.getDate();
+    const monthText: string = month < 10 ? '0' + month : String(month);
+    const dayText: string = day < 10 ? '0' + day : String(day);
+    return date.getFullYear() + '-' + monthText + '-' + dayText;
+  }
+
+  /** 组标题行：3dp 白条 + 20sp 白组名（paddingH 12 marginTop 20） */
   @Builder
   moduleTitle(name: string) {
     Row() {
@@ -225,13 +235,13 @@ struct CenterDetailPage {
     .alignItems(VerticalAlign.Center)
   }
 
-  /** OfficeHallView：4 列宫格（item 宽 = (100% - 25vp)/4 由 Grid 1fr 等价） */
+  /** OfficeHallView：4 列宫格（item 宽 = (w-25)/4 由 Grid 1fr 等价） */
   @Builder
-  officeHall(sub: CenterSubModule) {
+  officeHall(sub: ZhySubModule) {
     Column() {
       this.moduleTitle(sub.name)
       Grid() {
-        ForEach(sub.allApps, (app: CenterAllApp) => {
+        ForEach(sub.allApps, (app: ZhyAllApp) => {
           GridItem() {
             Column() {
               if (this.iconUrl(app.icon) === '') {
@@ -266,7 +276,7 @@ struct CenterDetailPage {
               this.openHallApp(app);
             })
           }
-        }, (app: CenterAllApp) => 'hall_' + app.id + '_' + app.name)
+        }, (app: ZhyAllApp) => 'hall_' + app.id + '_' + app.name)
       }
       .columnsTemplate(AdaptiveLayoutHelper.buildColumnsTemplate(
         BreakpointSystem.getGridColumns(this.currentBreakpoint, 4)
@@ -287,23 +297,23 @@ struct CenterDetailPage {
     .width('100%')
   }
 
-  /** StudentStyleView：横滚学生风采（RoundedImageView 圆角 8 高 80vp + 底部黑半透明姓名/学院） */
+  /** StudentStyleView：横滚学生风采（圆角 8 高 80vp + 底部黑半透明姓名/学院） */
   @Builder
-  studentStyle(sub: CenterSubModule) {
+  studentStyle(sub: ZhySubModule) {
     Column() {
       this.moduleTitle(sub.name)
       Scroll() {
         Row() {
-          ForEach(sub.styleBanner, (item: CenterStyleBanner) => {
+          ForEach(sub.styleBanner, (item: ZhyStyleBanner) => {
             Stack({ alignContent: Alignment.Bottom }) {
               if (this.iconUrl(item.icon) === '') {
                 Column()
-                  .width(this.styleItemWidth)
+                  .width(this.styleItemWidth(sub.styleBanner.length))
                   .height(80)
                   .backgroundColor(Color.White)
               } else {
                 Image(this.iconUrl(item.icon))
-                  .width(this.styleItemWidth)
+                  .width(this.styleItemWidth(sub.styleBanner.length))
                   .height(80)
                   .objectFit(ImageFit.Cover)
                   .borderRadius(4)
@@ -329,12 +339,12 @@ struct CenterDetailPage {
               .backgroundColor('#99000000')
               .borderRadius({ bottomLeft: 4, bottomRight: 4 })
             }
-            .width(this.styleItemWidth)
+            .width(this.styleItemWidth(sub.styleBanner.length))
             .margin({ left: 2.5, right: 2.5 })
             .onClick(() => {
               this.openStyle(item, sub.name);
             })
-          }, (item: CenterStyleBanner) => 'style_' + item.user_name + '_' + item.dept_name)
+          }, (item: ZhyStyleBanner) => 'style_' + item.user_name + '_' + item.dept_name)
         }
         .padding({ left: 2.5, right: 2.5 })
       }
@@ -348,10 +358,10 @@ struct CenterDetailPage {
 
   /** CourseShowView：Banner 轮播 65vp（标题行 XML gone 保真省略） */
   @Builder
-  courseShow(sub: CenterSubModule) {
+  courseShow(sub: ZhySubModule) {
     Column() {
       Swiper() {
-        ForEach(sub.courseBanner, (item: CenterCourseBanner) => {
+        ForEach(sub.courseBanner, (item: ZhyCourseBanner) => {
           Stack() {
             if (this.iconUrl(item.icon) === '') {
               Image($r('app.media.default_app_icon'))
@@ -370,11 +380,11 @@ struct CenterDetailPage {
           .onClick(() => {
             this.openCourse(item, sub.name);
           })
-        }, (item: CenterCourseBanner) => 'course_' + item.id + '_' + item.name)
+        }, (item: ZhyCourseBanner) => 'course_' + item.id + '_' + item.name)
       }
       .autoPlay(true)
       .interval(3000)
-      .indicator(new DotIndicator().selectedColor('#ffffff'))
+      .indicator(new DotIndicator().selectedColor('#FFFFFF'))
       .borderRadius(5)
       .width('100%')
       .height(65)
@@ -386,13 +396,13 @@ struct CenterDetailPage {
 
   /** CenterNewsView：白卡圆角 8 ≤5 条新闻 + 查看更多 */
   @Builder
-  centerNews(sub: CenterSubModule, accent: string) {
+  centerNews(sub: ZhySubModule, accent: string) {
     Column() {
       this.moduleTitle(sub.name)
       Column() {
         Column() {
           List() {
-            ForEach(sub.news.slice(0, 5), (item: CenterNewsItem) => {
+            ForEach(sub.news.slice(0, 5), (item: ZhyNews) => {
               ListItem() {
                 Column() {
                   Text(item.name)
@@ -413,10 +423,10 @@ struct CenterDetailPage {
                 }
                 .width('100%')
                 .onClick(() => {
-                  this.openNewsUrl(item);
+                  this.openNewsUrl(item.url);
                 })
               }
-            }, (item: CenterNewsItem) => 'news_' + item.id + '_' + item.name)
+            }, (item: ZhyNews) => 'news_' + item.id + '_' + item.name)
           }
           .width('100%')
           .height(Math.min(sub.news.length, 5) * 26 + 6)
@@ -429,7 +439,8 @@ struct CenterDetailPage {
             .width('100%')
             .padding({ top: 5, bottom: 5 })
             .onClick(() => {
-              // tvMore → /main/NewsActivity（HAP 页集无该页，按钮保真不跳转）
+              // CenterDetailActivity L56-L61 → /main/NewsActivity{jsonStr, from}
+              this.openNewsList(sub);
             })
         }
         .width('100%')
@@ -443,43 +454,124 @@ struct CenterDetailPage {
     .width('100%')
   }
 
-  build() {
+  /** NewsActivity 列表项（mobile_campus_news_list_item.xml + NewsListAdapter） */
+  @Builder
+  newsCell(item: ZhyNews) {
     Column() {
-      // toolbar_normal：title = CenterBean.name（无参缺省"中心详情"）
-      Row() {
-        Row() {
-          Image($r('app.media.nav_back_btn'))
-            .width(20)
-            .height(20)
-            .objectFit(ImageFit.Contain)
-            .padding({ left: 15, right: 5 })
-            .hoverEffect(HoverEffect.Highlight)
-            .onClick(() => {
-              router.back();
-            })
-          Text(this.center.name === '' ? '中心详情' : this.center.name)
-            .fontSize(17)
-            .fontColor($r('app.color.common_color_1'))
-            .layoutWeight(1)
-            .textAlign(TextAlign.Center)
-            .maxLines(1)
-            .textOverflow({ overflow: TextOverflow.Ellipsis })
-          Blank()
-            .width(30)
-        }
+      Text(item.name)
+        .fontSize(16)
+        .fontColor(Color.Black)
+        .maxLines(1)
+        .textOverflow({ overflow: TextOverflow.Ellipsis })
         .width('100%')
-        .height(44)
-        .padding({ left: this.avoidAreaLeftVp, right: this.avoidAreaRightVp })
-        .constraintSize({ maxWidth: BreakpointSystem.getContentMaxWidth(this.currentBreakpoint) })
-        .alignItems(VerticalAlign.Center)
+      Row() {
+        Text(this.newsFrom)
+          .fontSize(14)
+          .fontColor('#999999')
+          .maxLines(1)
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
+          .padding({ right: 10 })
+          .layoutWeight(1)
+        Text(CenterDetailPage.formatDate(item.create_time))
+          .fontSize(14)
+          .fontColor('#999999')
+      }
+      .width('100%')
+      .margin({ top: 5 })
+      .alignItems(VerticalAlign.Center)
+      Row()
+        .width('100%')
+        .height(0.5)
+        .backgroundColor('#F5F5F5')
+        .margin({ top: 10 })
+    }
+    .width('100%')
+    .padding(10)
+    .backgroundColor(Color.White)
+    .onClick(() => {
+      this.openNewsUrl(item.url);
+    })
+  }
+
+  /** toolbar_normal：中心模式 = CenterBean.name；动态模式 = "动态"（NewsActivity.T1 固定文案） */
+  @Builder
+  detailToolbar() {
+    Row() {
+      Row() {
+        Image($r('app.media.nav_back_btn'))
+          .width(20)
+          .height(20)
+          .objectFit(ImageFit.Contain)
+          .padding({ left: 15, right: 5 })
+          .hoverEffect(HoverEffect.Highlight)
+          .onClick(() => {
+            router.back();
+          })
+        Text(this.toolbarTitle())
+          .fontSize(17)
+          .fontColor($r('app.color.common_color_1'))
+          .layoutWeight(1)
+          .textAlign(TextAlign.Center)
+          .maxLines(1)
+          .textOverflow({ overflow: TextOverflow.Ellipsis })
+        Blank()
+          .width(30)
       }
       .width('100%')
       .height(44)
-      .justifyContent(FlexAlign.Center)
-      .backgroundColor($r('app.color.main_bg'))
-      .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP])
+      .padding({ left: this.avoidAreaLeftVp, right: this.avoidAreaRightVp })
+      .constraintSize({ maxWidth: BreakpointSystem.getContentMaxWidth(this.currentBreakpoint) })
+      .alignItems(VerticalAlign.Center)
+    }
+    .width('100%')
+    .height(44)
+    .justifyContent(FlexAlign.Center)
+    .backgroundColor($r('app.color.main_bg'))
+    .expandSafeArea([SafeAreaType.SYSTEM], [SafeAreaEdge.TOP])
+  }
 
-      if (this.center.subModuleList.length === 0) {
+  private toolbarTitle(): string {
+    if (this.newsMode) {
+      return '动态';
+    }
+    return this.center.name === '' ? '中心详情' : this.center.name;
+  }
+
+  build() {
+    Column() {
+      this.detailToolbar()
+
+      if (this.newsMode) {
+        if (this.newsList.length === 0) {
+          Scroll() {
+            Column() {
+              Text('暂无内容')
+                .fontSize(14)
+                .fontColor($r('app.color.explain_color'))
+            }
+            .width('100%')
+            .constraintSize({ minHeight: 320 })
+            .justifyContent(FlexAlign.Center)
+            .alignItems(HorizontalAlign.Center)
+          }
+          .width('100%')
+          .layoutWeight(1)
+          .backgroundColor($r('app.color.white'))
+        } else {
+          List() {
+            ForEach(this.newsList, (item: ZhyNews, index: number) => {
+              ListItem() {
+                this.newsCell(item)
+              }
+            }, (item: ZhyNews, index: number) => 'nl_' + item.id + '_' + index)
+          }
+          .width('100%')
+          .layoutWeight(1)
+          .scrollBar(BarState.Off)
+          .padding({ bottom: this.avoidAreaBottomVp })
+          .backgroundColor($r('app.color.white'))
+        }
+      } else if (this.center.subModuleList.length === 0) {
         // 无路由参（y() jsonStr 缺失）→ 空态（禁编造）
         Scroll() {
           Column() {
@@ -498,7 +590,7 @@ struct CenterDetailPage {
       } else {
         Scroll() {
           Column() {
-            ForEach(this.center.subModuleList, (sub: CenterSubModule) => {
+            ForEach(this.center.subModuleList, (sub: ZhySubModule, index: number) => {
               if (sub.type === '1') {
                 this.officeHall(sub)
               } else if (sub.type === '2') {
@@ -508,8 +600,8 @@ struct CenterDetailPage {
               } else if (sub.type === '4') {
                 this.centerNews(sub, this.bgColor)
               }
-            }, (sub: CenterSubModule) => 'sub_' + sub.type + '_' + sub.name)
-            // CenterBottomAdapter：20dip 底部空白
+            }, (sub: ZhySubModule, index: number) => 'sub_' + sub.type + '_' + sub.name + '_' + index)
+            // CenterBottomAdapter：20dp 底部空白
             Row()
               .width('100%')
               .height(Math.max(10, this.avoidAreaBottomVp))
