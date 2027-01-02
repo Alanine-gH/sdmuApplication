@@ -1,3 +1,4 @@
+import { router } from '@kit.ArkUI';
 import { BusinessError, pasteboard } from '@kit.BasicServicesKit';
 import { common } from '@kit.AbilityKit';
 import { TitleBar } from '../components/TitleBar';
@@ -144,7 +145,14 @@ struct SchoolMapPage {
 
   build() {
     Column() {
-      TitleBar({ title: '校园地图', showBack: true })
+      TitleBar({
+        title: '校园地图',
+        showBack: true,
+        rightText: '我的签到',
+        onRightClick: () => {
+          router.pushUrl({ url: 'pages/SchoolLocationPage' });
+        }
+      })
 
       // tl_layout 校区页签（源码 a4()：for AREA → newTab(AREA_NAME)）
       if (this.areas.length > 0) {

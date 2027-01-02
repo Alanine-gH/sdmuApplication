@@ -17,6 +17,12 @@ const DOMAIN = 0x0000;
 /** 与 module.json5 中 EntryAbility 的 viewData/browsable skill 保持一致 */
 const SSO_URI_PREFIX = 'sdgy://mobile.campus.sso';
 const PENDING_SSO_URI_KEY = 'pendingSsoUri';
+/** [v3.6.0 复核整改] APK 隐式 action（manifest sdgy_location_sign_in）→ HAP 页面；
+ *  与 Index/AppSearch YYID_ROUTES 的 location_sign_in 同口径，保证签到页真实可达 */
+const ACTION_ROUTE_MAP: Map<string, string> = new Map([
+  ['sdgy_location_sign_in', 'pages/SchoolLocationPage'],
+  ['sdgy_newProjectReimbursement', 'pages/ReimburseProgramListV2Page']
+]);
 
 export default class EntryAbility extends UIAbility {
   private mainWindow: window.Window | null = null;
@@ -34,6 +40,7 @@ export default class EntryAbility extends UIAbility {
     LoginSession.uiContext = this.context;
     this.handleWidgetWant(want);
     this.handleSsoWantColdStart(want);
+    this.handleActionWant(want, false);
   }
 
   onNewWant(want: Want, _launchParam: AbilityConstant.LaunchParam): void {
@@ -42,6 +49,31 @@ export default class EntryAbility extends UIAbility {
     if (ssoUri !== '') {
       this.handleSsoWantHotStart(ssoUri);
     }
+    this.handleActionWant(want, true);
+  }
+
+  /**
+   * APK 隐式 action 入口（sdgy_*）：冷启动写入 pendingWidgetPage（Index 就绪后 pushUrl）；
+   * 热启动内容已加载时直接 pushUrl。action 不在映射表则忽略（不影响默认启动）。
+   */
+  private handleActionWant(want: Want, hotStart: boolean): void {
+    const action: string | undefined = want.action;
+    if (typeof action !== 'string' || action === '') {
+      return;
+    }
+    const route: string | undefined = ACTION_ROUTE_MAP.get(action);
+    if (route === undefined || route === '') {
+      return;
+    }
+    if (hotStart && this.contentLoaded && this.mainUIContext !== null) {
+      this.mainUIContext.getRouter().pushUrl({ url: route }).catch((error: BusinessError) => {
+        hilog.error(DOMAIN, 'testTag', 'action route failed: %{public}s', error.message);
+      });
+      return;
+    }
+    AppStorage.setOrCreate<string>('pendingWidgetPage', route);
+    AppStorage.setOrCreate<string>('pendingWidgetYyid', '');
+    AppStorage.setOrCreate<string>('pendingWidgetTitle', '');
   }
 
   /** 提取 sdgy://mobile.campus.sso 深链；scheme/host 不匹配或仅有前缀粘连时返回空串 */

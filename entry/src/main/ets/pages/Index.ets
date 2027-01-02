@@ -123,7 +123,9 @@ const YYID_ROUTES: Map<string, string> = new Map([
   // [v3.6.0] manifest action sdgy_newProjectReimbursement → ProgramListActivityV2（报销 V2 全链）
   ['newprojectreimbursement', 'pages/ReimburseProgramListV2Page'],
   // [v3.6.0] manifest action sdgy_ydxyUnionTodo → UnifyTodoActivity（统一待办）
-  ['ydxyuniontodo', 'pages/UnifyTodoPage']
+  ['ydxyuniontodo', 'pages/UnifyTodoPage'],
+  // [v3.6.0 复核整改] manifest action sdgy_location_sign_in → SchoolLocationActivity（我的签到）
+  ['location_sign_in', 'pages/SchoolLocationPage']
 ]);
 
 @Component

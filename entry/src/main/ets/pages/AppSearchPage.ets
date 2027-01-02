@@ -335,6 +335,7 @@ struct AppSearchPage {
       ['dormitorycheck', 'pages/InspectionRecordPage']
       ,['newprojectreimbursement', 'pages/ReimburseProgramListV2Page']
       ,['ydxyuniontodo', 'pages/UnifyTodoPage']
+      ,['location_sign_in', 'pages/SchoolLocationPage']
     ]);
   }
 
