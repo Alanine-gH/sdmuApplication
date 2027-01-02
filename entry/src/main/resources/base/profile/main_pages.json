@@ -217,6 +217,9 @@
     "pages/ReimburseProjectDetailV2Page",
     "pages/FingerBindDeviceForCdjsPage",
     "pages/SchoolLocationPage",
-    "pages/UserSelectorPage"
+    "pages/UserSelectorPage",
+    "pages/StudentSearchPage",
+    "pages/TodoDetailPage",
+    "pages/FeedbackDetailPage"
   ]
 }
