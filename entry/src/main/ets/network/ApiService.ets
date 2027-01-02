@@ -61,6 +61,11 @@ import { BusinessError } from '@kit.BasicServicesKit';
 // [oa-issue-worker] OA 议题实体（源码 oa/issue/entity/IssueList|IssueDetail|Notification|ChangeState 字段 1:1）
 import { IssueList, IssueListRow, IssueListData, IssueDetail, IssueDetailRow,
   Notification, NotificationRow, NotificationData, ChangeState } from '../model/OaIssueModel';
+// [unify-notification-worker] 统一资讯门户通道原始 HTTP + 实体（源码 NetUtils.f.s()/g.java/main/entity）
+import { http } from '@kit.NetworkKit';
+import { UnifyNotificationTabBean, UnifyNotificationConfigBean, UnifyNotificationBean,
+  UnifyNotificationReadBean, UnifyNotificationAttachmentBean, UnifyNotificationPortalContentBean,
+  UnifyNotificationDetailBean } from '../model/UnifyNotificationModel';
 
 /**
  * bizRequest 解密后统一解析结果：code=0 成功，1000 登录失效，其余透传
@@ -5740,6 +5745,223 @@ export class ApiService {
     };
     return ApiService.oaIssueAction(params);
   }
+
+  // ===== [unify-notification-worker] 统一资讯数据层（源码 module/main/g/g.java T0/U0/V0/X0） =====
+  /** 门户通道固定 AES 密钥：NetUtils.f.s() 中 f13170c 含 userAuthType 时 strE 固定为该常量 */
+  private static readonly PORTAL_AES_KEY: string = 'VmxNbUkzTkRBdE5UWmpNaQ==';
+  private static readonly PORTAL_AUTH_TYPE: string = 'YDXY';
+
+  /**
+   * 源码 netutil/e.g()：Access-Token 明文头 = HeadParamsEntity JSON（7 字段）。
+   * 门户通道由 f.s() 再用固定密钥加密该 JSON（标准通道用协商密钥，见 HttpClient.buildEncryptedAccessToken）。
+   */
+  private static buildPortalPlainToken(): string {
+    const token: Record<string, string> = {
+      'clientVersion': Constants.CLIENT_VERSION,
+      'deviceId': Constants.DEVICE_ID,
+      'deviceModel': Constants.DEVICE_MODEL,
+      'sessionKey': LoginSession.sessionKey === '' ? Constants.SESSION_KEY : LoginSession.sessionKey,
+      'userId': LoginSession.userId === '' ? '' : LoginSession.userId,
+      'userType': LoginSession.userType === '' ? '1' : LoginSession.userType,
+      'xxdm': LoginSession.schoolId === '' ? 'sdmu' : LoginSession.schoolId
+    };
+    return JSON.stringify(token);
+  }
+
+  /** 源码 NetUtils.f.s()：g.java 门户三请求头 = {Access-Token(固定密钥加密), Unique-Code, AppType:ydxy, userAuthType:YDXY} */
+  private static buildPortalHeaders(): Record<string, string> {
+    const encryptedToken: string = CryptoUtil.encryptAES(ApiService.buildPortalPlainToken(), ApiService.PORTAL_AES_KEY);
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+      'Access-Token': encryptedToken,
+      'Unique-Code': LoginSession.onlyCode === '' ? Constants.UNIQUE_CODE : LoginSession.onlyCode,
+      'AppType': Constants.APP_TYPE,
+      'userAuthType': ApiService.PORTAL_AUTH_TYPE,
+      'User-Agent': 'Dalvik/2.1.0 (Linux; U; Android 14; 25060RK16C Build/UQ1A.240205.11101510)'
+    };
+    return headers;
+  }
+
+  /**
+   * 门户通道 POST（源码 g.java U0/V0/X0：e.d(fullUrl,null) 后覆写 j=false、k=true、l="application/json"、
+   * f13170c.put("userAuthType","YDXY")、e=k.m(...)；f.s() 因 userAuthType 跳过 body 加密）。
+   * fullUrl = 配置下发 JKDZQZ + 子路径（跨域完整 URL，不能拼 SOCKET_HOST）。
+   */
+  private static async portalPost(fullUrl: string, params: Object): Promise<BizJsonResult> {
+    const client: http.HttpRequest = http.createHttp();
+    try {
+      const options: http.HttpRequestOptions = {
+        method: http.RequestMethod.POST,
+        extraData: JSON.stringify(params),
+        header: ApiService.buildPortalHeaders(),
+        expectDataType: http.HttpDataType.STRING,
+        connectTimeout: 10000,
+        readTimeout: 10000
+      };
+      const response: http.HttpResponse = await client.request(fullUrl, options);
+      if (response.responseCode !== 200) {
+        const httpFail: BizJsonResult = { code: -1, message: 'HTTP ' + response.responseCode, data: new Object() };
+        return httpFail;
+      }
+      const raw: PortalRawResponse = JSON.parse(response.result as string) as PortalRawResponse;
+      return await ApiService.parsePortalResponse(raw, fullUrl);
+    } catch (error) {
+      const be = error as BusinessError;
+      ApiService.logError('portalPost fail @' + fullUrl + ' code=' + be.code + ' msg=' + be.message);
+      const fail: BizJsonResult = { code: ApiService.OFFLINE_CODE, message: '网络请求失败: ' + be.message, data: new Object() };
+      return fail;
+    } finally {
+      client.destroy();
+    }
+  }
+
+  /** 源码 NetUtils.f 响应：j=false 不解密（f.java:407 仅 bVar.j 才 r() AES 解密）；code=1000 仍走统一下线拦截 */
+  private static async parsePortalResponse(raw: PortalRawResponse, url: string): Promise<BizJsonResult> {
+    const code: number = HttpClient.normalizeCode(raw.code);
+    const message: string = raw.msg !== undefined ? raw.msg : (raw.message !== undefined ? raw.message : '');
+    if (code === ApiService.NOT_LOGIN_CODE) {
+      await HttpClient.handleSessionExpired();
+    }
+    let data: Object = raw.data !== undefined ? raw.data : new Object();
+    if (typeof data === 'string' && (data as string) !== '') {
+      try {
+        data = JSON.parse(data as string) as Object;
+      } catch (error) {
+        const be = error as BusinessError;
+        ApiService.logError('portalPost data parse fail @' + url + ': ' + be.message);
+      }
+    }
+    const result: BizJsonResult = { code: code, message: message, data: data };
+    return result;
+  }
+
+  /** 源码 g.T0：POST getInfomationMKConfig {mkid: YYID} → UnifyNotificationConfigBean */
+  static async getUnifyNotificationConfig(mkid: string): Promise<ApiResponse<UnifyNotificationConfigBean>> {
+    const params: Record<string, Object> = { 'mkid': mkid };
+    const result: BizJsonResult = await ApiService.bizJson(Api.UNIFY_NOTIFICATION_CONFIG, 'POST', params);
+    if (result.code === 0) {
+      return new ApiResponse<UnifyNotificationConfigBean>(0, result.message,
+        ApiService.parseUnifyNotificationConfig(result.data));
+    }
+    return new ApiResponse<UnifyNotificationConfigBean>(result.code, result.message, new UnifyNotificationConfigBean());
+  }
+
+  /** 源码 g.U0：POST JKDZQZ+listFromPortal {id:"test",type:"2",columnId:LMLX,inforTile:关键词,page,size} → 列表 */
+  static async getUnifyNotificationList(baseUrl: string, columnId: string, inforTile: string,
+    page: string, size: string): Promise<ApiResponse<UnifyNotificationBean[]>> {
+    if (baseUrl === '') {
+      return new ApiResponse<UnifyNotificationBean[]>(ApiService.OFFLINE_CODE, '配置出错请重试！', []);
+    }
+    const params: Record<string, Object> = {
+      'id': 'test',
+      'type': '2',
+      'columnId': columnId,
+      'inforTile': inforTile,
+      'page': page,
+      'size': size
+    };
+    const result: BizJsonResult = await ApiService.portalPost(baseUrl + Api.UNIFY_NOTIFICATION_PORTAL_LIST, params);
+    if (result.code === 0) {
+      const list: UnifyNotificationBean[] = [];
+      for (const one of ApiService.extractArray(result.data)) {
+        list.push(ApiService.parseUnifyNotificationItem(one));
+      }
+      return new ApiResponse<UnifyNotificationBean[]>(0, result.message, list);
+    }
+    return new ApiResponse<UnifyNotificationBean[]>(result.code, result.message, []);
+  }
+
+  /** 源码 g.V0：POST JKDZQZ+detailFromPortal {id,type:"2"} → UnifyNotificationDetailBean */
+  static async getUnifyNotificationDetail(baseUrl: string, id: string): Promise<ApiResponse<UnifyNotificationDetailBean>> {
+    const empty: UnifyNotificationDetailBean = new UnifyNotificationDetailBean();
+    if (baseUrl === '') {
+      return new ApiResponse<UnifyNotificationDetailBean>(ApiService.OFFLINE_CODE, '配置出错请重试！', empty);
+    }
+    const params: Record<string, Object> = { 'id': id, 'type': '2' };
+    const result: BizJsonResult = await ApiService.portalPost(baseUrl + Api.UNIFY_NOTIFICATION_PORTAL_DETAIL, params);
+    if (result.code === 0) {
+      return new ApiResponse<UnifyNotificationDetailBean>(0, result.message,
+        ApiService.parseUnifyNotificationDetail(result.data));
+    }
+    return new ApiResponse<UnifyNotificationDetailBean>(result.code, result.message, empty);
+  }
+
+  /** 源码 g.X0：POST JKDZQZ+setRead [{id,type:"2"}]（body 为 JSON 数组，k.m(list)）→ 已读上报 */
+  static async setUnifyNotificationRead(baseUrl: string, items: UnifyNotificationReadBean[]): Promise<ApiResponse<Object>> {
+    if (baseUrl === '') {
+      return new ApiResponse<Object>(ApiService.OFFLINE_CODE, '配置出错请重试！', new Object());
+    }
+    const result: BizJsonResult = await ApiService.portalPost(baseUrl + Api.UNIFY_NOTIFICATION_PORTAL_SET_READ, items);
+    return new ApiResponse<Object>(result.code, result.message, result.data);
+  }
+
+  /** UnifyNotificationConfigBean 解析（大写 Gson 字段 JKDZQZ/MKID/MKMC/LMS 1:1） */
+  static parseUnifyNotificationConfig(data: Object): UnifyNotificationConfigBean {
+    const rec: Record<string, Object> = ApiService.asRecord(data);
+    const bean: UnifyNotificationConfigBean = new UnifyNotificationConfigBean();
+    bean.JKDZQZ = ApiService.pick(rec, ['JKDZQZ']);
+    bean.MKID = ApiService.pick(rec, ['MKID']);
+    bean.MKMC = ApiService.pick(rec, ['MKMC']);
+    const rawLms: Object[] = ApiService.extractArray(rec['LMS'] === undefined ? new Object() : rec['LMS']);
+    for (const one of rawLms) {
+      bean.LMS.push(ApiService.parseUnifyNotificationTab(one));
+    }
+    return bean;
+  }
+
+  /** MainList.Data17Bean.TabBean 解析（LMLX/LMMC/LMSSMKID/SFXSSY/SFXSYD/ZXLMID） */
+  static parseUnifyNotificationTab(data: Object): UnifyNotificationTabBean {
+    const rec: Record<string, Object> = ApiService.asRecord(data);
+    const tab: UnifyNotificationTabBean = new UnifyNotificationTabBean();
+    tab.LMLX = ApiService.pick(rec, ['LMLX']);
+    tab.LMMC = ApiService.pick(rec, ['LMMC']);
+    tab.LMSSMKID = ApiService.pick(rec, ['LMSSMKID']);
+    tab.SFXSSY = ApiService.pickNumber(rec, ['SFXSSY']);
+    tab.SFXSYD = ApiService.pickNumber(rec, ['SFXSYD']);
+    tab.ZXLMID = ApiService.pick(rec, ['ZXLMID']);
+    return tab;
+  }
+
+  /** UnifyNotificationBean 解析（creator/date/id/isReaded/pic/title/top/type/url/website） */
+  static parseUnifyNotificationItem(data: Object): UnifyNotificationBean {
+    const rec: Record<string, Object> = ApiService.asRecord(data);
+    const bean: UnifyNotificationBean = new UnifyNotificationBean();
+    bean.creator = ApiService.pick(rec, ['creator']);
+    bean.date = ApiService.pick(rec, ['date']);
+    bean.id = ApiService.pick(rec, ['id']);
+    bean.isReaded = ApiService.pick(rec, ['isReaded']);
+    bean.pic = ApiService.pick(rec, ['pic']);
+    bean.title = ApiService.pick(rec, ['title']);
+    bean.top = ApiService.pick(rec, ['top']);
+    bean.type = ApiService.pick(rec, ['type']);
+    bean.url = ApiService.pick(rec, ['url']);
+    bean.website = ApiService.pick(rec, ['website']);
+    return bean;
+  }
+
+  /** UnifyNotificationDetailBean + PortalContentBean + AttachmentBean 解析（字段 1:1） */
+  static parseUnifyNotificationDetail(data: Object): UnifyNotificationDetailBean {
+    const rec: Record<string, Object> = ApiService.asRecord(data);
+    const bean: UnifyNotificationDetailBean = new UnifyNotificationDetailBean();
+    bean.activityTitle = ApiService.pick(rec, ['activityTitle']);
+    bean.creator = ApiService.pick(rec, ['creator']);
+    bean.date = ApiService.pick(rec, ['date']);
+    bean.title = ApiService.pick(rec, ['title']);
+    bean.website = ApiService.pick(rec, ['website']);
+    const rawPortal: Object = rec['portalContent'] === undefined ? new Object() : rec['portalContent'];
+    const portalRec: Record<string, Object> = ApiService.asRecord(rawPortal);
+    bean.portalContent.content = ApiService.pick(portalRec, ['content']);
+    const rawAttach: Object[] = ApiService.extractArray(
+      portalRec['attachmentList'] === undefined ? new Object() : portalRec['attachmentList']);
+    for (const one of rawAttach) {
+      const attRec: Record<string, Object> = ApiService.asRecord(one);
+      const att: UnifyNotificationAttachmentBean = new UnifyNotificationAttachmentBean();
+      att.attachmentName = ApiService.pick(attRec, ['attachmentName']);
+      att.attachmentUrl = ApiService.pick(attRec, ['attachmentUrl']);
+      bean.portalContent.attachmentList.push(att);
+    }
+    return bean;
+  }
 }
 
 /** buildTodoFormMap 输出（C3 bundle data+allSubmitFiles 等价） */
@@ -5818,4 +6040,12 @@ export class SchoolMapBubble {
   LAN: string = '';
   LAT: string = '';
   XLH: string = '';
+}
+
+/** [unify-notification-worker] 门户通道原始响应（NetUtils.f：JSONObject{code,msg,data}；j=false 时 data 为明文） */
+interface PortalRawResponse {
+  code: number | string;
+  msg?: string;
+  message?: string;
+  data?: Object;
 }

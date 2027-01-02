@@ -707,4 +707,17 @@ static readonly USER_PLACE_PERMISSION: string = '/mobileapi_ydxy/api/userplace/f
   //     U0 汇总单删除 R_S017_B081 {docunid}                 → String（IssuePImpl.g）
   //   参数名 rule 键来自 com.heytap.mcssdk.constant.b.p="rule"。
   static readonly OA_ISSUE_RUN_RULE: string = '/mobileapi_ydxy/api/java/todoitem/runRule';
+
+  // ===== [unify-notification-worker] 统一资讯/统一通知端点（module/main/g/g.java T0/U0/V0/X0） =====
+  // 配置 T0：e.d(d.d() + "/mobileapi_ydxy/api/homepageModule/getInfomationMKConfig", k.m({mkid}))
+  //   → POST_CONTENT + j=true（标准加密通道）= ApiService.bizJson POST {mkid} → UnifyNotificationConfigBean
+  //   （2026-11-18 同族 homepageModule 探针：假参 code=0001 真实错误态，端点命名空间已验证）。
+  // 列表 U0 / 详情 V0 / 已读 X0：URL = 配置下发 JKDZQZ(f16894a, g.W0) + 以下 /ly-pd-mb 子路径；
+  //   e.d(url,null) 后覆写 j=false、k=true、请求头 userAuthType=YDXY、l="application/json"、e=k.m(map)。
+  //   NetUtils.f.s()：头含 userAuthType ⇒ AES 密钥固定 + body 明文不加密；j=false ⇒ 响应 data 不解密
+  //   （ApiService.portalPost 逐行复刻该门户通道）。
+  static readonly UNIFY_NOTIFICATION_CONFIG: string = '/mobileapi_ydxy/api/homepageModule/getInfomationMKConfig';
+  static readonly UNIFY_NOTIFICATION_PORTAL_LIST: string = '/ly-pd-mb/information/api/information/listFromPortal';
+  static readonly UNIFY_NOTIFICATION_PORTAL_DETAIL: string = '/ly-pd-mb/information/api/information/detailFromPortal';
+  static readonly UNIFY_NOTIFICATION_PORTAL_SET_READ: string = '/ly-pd-mb/information/api/information/setRead';
 }
