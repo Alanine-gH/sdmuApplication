@@ -2,6 +2,8 @@ import { router } from '@kit.ArkUI';
 import { TitleBar } from '../components/TitleBar';
 import { LoginSession } from '../network/LoginSession';
 import { BreakpointSystem } from '../common/BreakpointSystem';
+import { AdaptiveLayoutHelper } from '../common/AdaptiveLayoutHelper';
+import { HoldingHandHelper, FabHandAlignment } from '../common/HoldingHandHelper';
 
 /**
  * 校圈入口页 — 1:1 复刻 social_main_activity.xml（SocialMainActivity）
@@ -31,6 +33,22 @@ struct SchoolCircleEntryPage {
   @StorageProp('avoidAreaBottomVp') avoidAreaBottomVp: number = 0;
   @StorageProp('avoidAreaLeftVp') avoidAreaLeftVp: number = 0;
   @StorageProp('avoidAreaRightVp') avoidAreaRightVp: number = 0;
+  @StorageProp('holdingHandStatus') holdingHandStatus: number = 16;
+
+  /** 智感握姿：发布动态 FAB 原始 right 15+avoidRight / bottom 20+avoidBottom，左手单手握持时移至左侧（无课表轴偏移） */
+  private getFabHandConfig(): FabHandAlignment {
+    const useTwoPane: boolean = AdaptiveLayoutHelper.getSplitPaneConfig(
+      this.currentBreakpoint, this.windowWidthVp
+    ).useTwoPane;
+    return HoldingHandHelper.computeFabHandAlignmentForPage(
+      this.holdingHandStatus,
+      this.currentBreakpoint,
+      15,
+      this.avoidAreaLeftVp,
+      this.avoidAreaRightVp,
+      useTwoPane
+    );
+  }
 
   build() {
     Stack({ alignContent: Alignment.TopStart }) {
@@ -42,7 +60,7 @@ struct SchoolCircleEntryPage {
             this.showMenu = !this.showMenu;
           } })
 
-        Stack({ alignContent: Alignment.BottomEnd }) {
+        Stack({ alignContent: this.getFabHandConfig().alignLeft ? Alignment.BottomStart : Alignment.BottomEnd }) {
           Scroll() {
             // social_no_pager 空态视图
             Column() {
@@ -74,7 +92,11 @@ struct SchoolCircleEntryPage {
           Image($r('app.media.market_publish'))
             .width(48)
             .height(48)
-            .margin({ right: 15 + this.avoidAreaRightVp, bottom: 20 + this.avoidAreaBottomVp })
+            .margin({
+              left: this.getFabHandConfig().alignLeft ? this.getFabHandConfig().leftMarginVp : 0,
+              right: this.getFabHandConfig().alignLeft ? 0 : this.getFabHandConfig().rightMarginVp,
+              bottom: 20 + this.avoidAreaBottomVp
+            })
             .onClick(() => {
               router.pushUrl({ url: 'pages/PostPublishPage', params: { 'postType': '2' } });
             })

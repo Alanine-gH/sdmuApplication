@@ -7,6 +7,8 @@ import { ApiResponse } from '../model/ResponseModel';
 import { ReadingBookEntry, ReadingHomeData } from '../model/ContactModel';
 import { Constants } from '../data/Constants';
 import { BusinessError } from '@kit.BasicServicesKit';
+import { AdaptiveLayoutHelper } from '../common/AdaptiveLayoutHelper';
+import { HoldingHandHelper, FabHandAlignment } from '../common/HoldingHandHelper';
 
 /**
  * 阅读首页 — 源码级翻译（MobileCampusReadingActivity + MobileCampusReadingFragment +
@@ -50,6 +52,10 @@ struct ReadingPage {
   @State historyPageNum: number = 1;
   @State historyHasMore: boolean = true;
   private lastClickTime: number = 0;
+  @StorageProp('currentBreakpoint') currentBreakpoint: string = 'sm';
+  @StorageProp('windowWidthVp') windowWidthVp: number = 360;
+  @StorageProp('avoidAreaLeftVp') avoidAreaLeftVp: number = 0;
+  @StorageProp('holdingHandStatus') holdingHandStatus: number = 16;
 
   aboutToAppear(): void {
     this.loadHome();
@@ -65,6 +71,21 @@ struct ReadingPage {
       this.loadHistory(true);
       this.loadCollect();
     }
+  }
+
+  /** 智感握姿：借阅搜索 FAB 原始 right 15 / bottom 15，左手单手握持时移至左侧（无课表轴偏移） */
+  private getFabHandConfig(): FabHandAlignment {
+    const useTwoPane: boolean = AdaptiveLayoutHelper.getSplitPaneConfig(
+      this.currentBreakpoint, this.windowWidthVp
+    ).useTwoPane;
+    return HoldingHandHelper.computeFabHandAlignmentForPage(
+      this.holdingHandStatus,
+      this.currentBreakpoint,
+      15,
+      this.avoidAreaLeftVp,
+      0,
+      useTwoPane
+    );
   }
 
   /** 源码 X2() → MobileCampusReadingModel.V0：GET getHomePageData */
@@ -503,7 +524,7 @@ struct ReadingPage {
   }
 
   build() {
-    Stack({ alignContent: Alignment.BottomEnd }) {
+    Stack({ alignContent: this.getFabHandConfig().alignLeft ? Alignment.BottomStart : Alignment.BottomEnd }) {
       Column() {
         TitleBar({ title: '我的借阅', showBack: true })
         this.cardTop()
@@ -526,7 +547,11 @@ struct ReadingPage {
       Image($r('app.media.mobile_campus_reading_btn_library'))
         .width(50)
         .height(50)
-        .margin({ right: 15, bottom: 15 })
+        .margin({
+          left: this.getFabHandConfig().alignLeft ? this.getFabHandConfig().leftMarginVp : 0,
+          right: this.getFabHandConfig().alignLeft ? 0 : this.getFabHandConfig().rightMarginVp,
+          bottom: 15
+        })
         .onClick(() => {
           router.pushUrl({ url: 'pages/ReadingSearchPage' });
         })

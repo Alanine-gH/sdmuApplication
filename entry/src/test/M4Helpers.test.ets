@@ -23,6 +23,12 @@ import {
   HOLDING_HAND_BOTH,
   HOLDING_HAND_UNKNOWN
 } from '../main/ets/common/HoldingHandHelper';
+import {
+  OperatingHandHelper,
+  OPERATING_HAND_UNKNOWN,
+  OPERATING_HAND_LEFT,
+  OPERATING_HAND_RIGHT
+} from '../main/ets/common/OperatingHandHelper';
 import { WidgetDataHelper } from '../main/ets/common/WidgetDataHelper';
 import { ImmersiveLightHelper } from '../main/ets/common/ImmersiveLightHelper';
 
@@ -154,6 +160,172 @@ export default function m4HelpersTest() {
       const rightAlign = HoldingHandHelper.computeFabHandAlignment(HOLDING_HAND_RIGHT, 'sm', 0, 4, 50, false);
       expect(rightAlign.alignLeft).assertFalse();
       expect(rightAlign.rightMarginVp).assertEqual(14);
+    });
+
+    it('holdingHandFabPagesLeftAlignmentChecks', 0, () => {
+      // MarketPage：原 market_post right 15 / bottom 15 → 左手单手握持左停靠，水平边距对称 15/15
+      const market = HoldingHandHelper.computeFabHandAlignmentForPage(HOLDING_HAND_LEFT, 'sm', 15, 0, 0, false);
+      expect(market.alignLeft).assertTrue();
+      expect(market.leftMarginVp).assertEqual(15);
+      expect(market.rightMarginVp).assertEqual(15);
+      const marketXs = HoldingHandHelper.computeFabHandAlignmentForPage(HOLDING_HAND_LEFT, 'xs', 15, 0, 0, false);
+      expect(marketXs.alignLeft).assertTrue();
+      expect(marketXs.leftMarginVp).assertEqual(15);
+
+      // ReadingPage：原 reading_btn_library right 15 / bottom 15
+      const reading = HoldingHandHelper.computeFabHandAlignmentForPage(HOLDING_HAND_LEFT, 'sm', 15, 0, 0, false);
+      expect(reading.alignLeft).assertTrue();
+      expect(reading.leftMarginVp).assertEqual(15);
+      expect(reading.rightMarginVp).assertEqual(15);
+
+      // MeetingPage：原 meeting_add margin 16 → right 16 / bottom 16
+      const meeting = HoldingHandHelper.computeFabHandAlignmentForPage(HOLDING_HAND_LEFT, 'sm', 16, 0, 0, false);
+      expect(meeting.alignLeft).assertTrue();
+      expect(meeting.leftMarginVp).assertEqual(16);
+      expect(meeting.rightMarginVp).assertEqual(16);
+
+      // SupervisePage：原 supervise_supervisor right 12+avoidRight / bottom 12+avoidBottom
+      // 含安全区对称：left = 12+avoidLeft，right = 12+avoidRight（avoidLeft=avoidRight=4 → 16/16）
+      const supervise = HoldingHandHelper.computeFabHandAlignmentForPage(HOLDING_HAND_LEFT, 'sm', 12, 4, 4, false);
+      expect(supervise.alignLeft).assertTrue();
+      expect(supervise.leftMarginVp).assertEqual(16);
+      expect(supervise.rightMarginVp).assertEqual(16);
+      const superviseSafe = HoldingHandHelper.computeFabHandAlignmentForPage(HOLDING_HAND_LEFT, 'sm', 12, 3, 7, false);
+      expect(superviseSafe.leftMarginVp).assertEqual(15);
+      expect(superviseSafe.rightMarginVp).assertEqual(19);
+
+      // SchoolCircleEntryPage：原 market_publish right 15+avoidRight / bottom 20+avoidBottom
+      // 含安全区对称：left = 15+avoidLeft，right = 15+avoidRight（avoidLeft=avoidRight=4 → 19/19）
+      const schoolCircle =
+        HoldingHandHelper.computeFabHandAlignmentForPage(HOLDING_HAND_LEFT, 'sm', 15, 4, 4, false);
+      expect(schoolCircle.alignLeft).assertTrue();
+      expect(schoolCircle.leftMarginVp).assertEqual(19);
+      expect(schoolCircle.rightMarginVp).assertEqual(19);
+      const schoolCircleSafe =
+        HoldingHandHelper.computeFabHandAlignmentForPage(HOLDING_HAND_LEFT, 'xs', 15, 3, 7, false);
+      expect(schoolCircleSafe.leftMarginVp).assertEqual(18);
+      expect(schoolCircleSafe.rightMarginVp).assertEqual(22);
+
+      // 新页面默认 leftAxisOffsetVp=0：不叠加课表 50vp 节次轴偏移
+      const noAxis = HoldingHandHelper.computeFabHandAlignmentForPage(HOLDING_HAND_LEFT, 'sm', 15, 2, 2, false);
+      expect(noAxis.leftMarginVp).assertEqual(17);
+      expect(noAxis.rightMarginVp).assertEqual(17);
+    });
+
+    it('holdingHandFabPagesRightFallbackChecks', 0, () => {
+      const rightStatuses: number[] = [
+        HOLDING_HAND_RIGHT, HOLDING_HAND_BOTH, HOLDING_HAND_UNKNOWN, HOLDING_HAND_NOT_HELD
+      ];
+      for (const status of rightStatuses) {
+        // 5 页右侧原值：Market/Reading 15、Meeting 16、Supervise 12+avoidRight、SchoolCircle 15+avoidRight
+        const market = HoldingHandHelper.computeFabHandAlignmentForPage(status, 'sm', 15, 0, 0, false);
+        expect(market.alignLeft).assertFalse();
+        expect(market.rightMarginVp).assertEqual(15);
+        const reading = HoldingHandHelper.computeFabHandAlignmentForPage(status, 'sm', 15, 0, 0, false);
+        expect(reading.alignLeft).assertFalse();
+        expect(reading.rightMarginVp).assertEqual(15);
+        const meeting = HoldingHandHelper.computeFabHandAlignmentForPage(status, 'sm', 16, 0, 0, false);
+        expect(meeting.alignLeft).assertFalse();
+        expect(meeting.rightMarginVp).assertEqual(16);
+        const supervise = HoldingHandHelper.computeFabHandAlignmentForPage(status, 'sm', 12, 4, 6, false);
+        expect(supervise.alignLeft).assertFalse();
+        expect(supervise.rightMarginVp).assertEqual(18);
+        const schoolCircle = HoldingHandHelper.computeFabHandAlignmentForPage(status, 'sm', 15, 4, 6, false);
+        expect(schoolCircle.alignLeft).assertFalse();
+        expect(schoolCircle.rightMarginVp).assertEqual(21);
+      }
+
+      // md/lg/xl 宽屏：即使左手握持也保持右侧原值
+      const wideBreakpoints: string[] = ['md', 'lg', 'xl'];
+      for (const bp of wideBreakpoints) {
+        const market = HoldingHandHelper.computeFabHandAlignmentForPage(HOLDING_HAND_LEFT, bp, 15, 0, 0, false);
+        expect(market.alignLeft).assertFalse();
+        expect(market.rightMarginVp).assertEqual(15);
+        const reading = HoldingHandHelper.computeFabHandAlignmentForPage(HOLDING_HAND_LEFT, bp, 15, 0, 0, false);
+        expect(reading.alignLeft).assertFalse();
+        expect(reading.rightMarginVp).assertEqual(15);
+        const meeting = HoldingHandHelper.computeFabHandAlignmentForPage(HOLDING_HAND_LEFT, bp, 16, 0, 0, false);
+        expect(meeting.alignLeft).assertFalse();
+        expect(meeting.rightMarginVp).assertEqual(16);
+        const supervise = HoldingHandHelper.computeFabHandAlignmentForPage(HOLDING_HAND_LEFT, bp, 12, 4, 6, false);
+        expect(supervise.alignLeft).assertFalse();
+        expect(supervise.rightMarginVp).assertEqual(18);
+        const schoolCircle = HoldingHandHelper.computeFabHandAlignmentForPage(HOLDING_HAND_LEFT, bp, 15, 4, 6, false);
+        expect(schoolCircle.alignLeft).assertFalse();
+        expect(schoolCircle.rightMarginVp).assertEqual(21);
+      }
+
+      // 双栏分屏：xs/sm 下左手握持也保持右侧原值
+      const splitMarket = HoldingHandHelper.computeFabHandAlignmentForPage(HOLDING_HAND_LEFT, 'sm', 15, 0, 0, true);
+      expect(splitMarket.alignLeft).assertFalse();
+      expect(splitMarket.rightMarginVp).assertEqual(15);
+      const splitReading = HoldingHandHelper.computeFabHandAlignmentForPage(HOLDING_HAND_LEFT, 'sm', 15, 0, 0, true);
+      expect(splitReading.alignLeft).assertFalse();
+      expect(splitReading.rightMarginVp).assertEqual(15);
+      const splitMeeting = HoldingHandHelper.computeFabHandAlignmentForPage(HOLDING_HAND_LEFT, 'sm', 16, 0, 0, true);
+      expect(splitMeeting.alignLeft).assertFalse();
+      expect(splitMeeting.rightMarginVp).assertEqual(16);
+      const splitSupervise = HoldingHandHelper.computeFabHandAlignmentForPage(HOLDING_HAND_LEFT, 'sm', 12, 4, 6, true);
+      expect(splitSupervise.alignLeft).assertFalse();
+      expect(splitSupervise.rightMarginVp).assertEqual(18);
+      const splitSchool =
+        HoldingHandHelper.computeFabHandAlignmentForPage(HOLDING_HAND_LEFT, 'sm', 15, 4, 6, true);
+      expect(splitSchool.alignLeft).assertFalse();
+      expect(splitSchool.rightMarginVp).assertEqual(21);
+    });
+
+    it('operatingHandHelperPureChecks', 0, () => {
+      expect(OperatingHandHelper.normalizeOperatingHandStatus(0)).assertEqual(OPERATING_HAND_UNKNOWN);
+      expect(OperatingHandHelper.normalizeOperatingHandStatus(1)).assertEqual(OPERATING_HAND_LEFT);
+      expect(OperatingHandHelper.normalizeOperatingHandStatus(2)).assertEqual(OPERATING_HAND_RIGHT);
+      expect(OperatingHandHelper.normalizeOperatingHandStatus(3)).assertEqual(OPERATING_HAND_UNKNOWN);
+      expect(OperatingHandHelper.normalizeOperatingHandStatus(99)).assertEqual(OPERATING_HAND_UNKNOWN);
+      expect(OperatingHandHelper.isLeftHandOperated(OPERATING_HAND_LEFT)).assertTrue();
+      expect(OperatingHandHelper.isLeftHandOperated(OPERATING_HAND_RIGHT)).assertFalse();
+      expect(OperatingHandHelper.isLeftHandOperated(OPERATING_HAND_UNKNOWN)).assertFalse();
+
+      expect(OperatingHandHelper.shouldAlignActionLeft(OPERATING_HAND_LEFT, 'sm', false)).assertTrue();
+      expect(OperatingHandHelper.shouldAlignActionLeft(OPERATING_HAND_LEFT, 'xs', false)).assertTrue();
+      expect(OperatingHandHelper.shouldAlignActionLeft(OPERATING_HAND_LEFT, 'md', false)).assertFalse();
+      expect(OperatingHandHelper.shouldAlignActionLeft(OPERATING_HAND_LEFT, 'lg', false)).assertFalse();
+      expect(OperatingHandHelper.shouldAlignActionLeft(OPERATING_HAND_LEFT, 'sm', true)).assertFalse();
+      expect(OperatingHandHelper.shouldAlignActionLeft(OPERATING_HAND_RIGHT, 'sm', false)).assertFalse();
+      expect(OperatingHandHelper.shouldAlignActionLeft(OPERATING_HAND_UNKNOWN, 'sm', false)).assertFalse();
+
+      // 传阅宽按钮：原始 right 0 / bottom avoidAreaBottomVp；左手操作 → 左边距 = avoidLeft，右侧保持原值
+      const leftConfig =
+        OperatingHandHelper.computeActionHandAlignment(OPERATING_HAND_LEFT, 'sm', 0, 6, 0, false, false, false);
+      expect(leftConfig.alignLeft).assertTrue();
+      expect(leftConfig.leftMarginVp).assertEqual(6);
+      expect(leftConfig.rightMarginVp).assertEqual(0);
+      const rightConfig =
+        OperatingHandHelper.computeActionHandAlignment(OPERATING_HAND_RIGHT, 'sm', 0, 6, 0, false, false, false);
+      expect(rightConfig.alignLeft).assertFalse();
+      expect(rightConfig.rightMarginVp).assertEqual(0);
+      const unknownConfig =
+        OperatingHandHelper.computeActionHandAlignment(OPERATING_HAND_UNKNOWN, 'sm', 0, 6, 0, false, false, false);
+      expect(unknownConfig.alignLeft).assertFalse();
+      const wideConfig =
+        OperatingHandHelper.computeActionHandAlignment(OPERATING_HAND_LEFT, 'md', 0, 6, 0, false, false, false);
+      expect(wideConfig.alignLeft).assertFalse();
+      const splitConfig =
+        OperatingHandHelper.computeActionHandAlignment(OPERATING_HAND_LEFT, 'sm', 0, 6, 0, true, false, false);
+      expect(splitConfig.alignLeft).assertFalse();
+
+      // 按压/提交中冻结当前停靠侧：状态变化不迁移用户正操作的目标
+      const frozenRight =
+        OperatingHandHelper.computeActionHandAlignment(OPERATING_HAND_LEFT, 'sm', 0, 6, 0, false, true, false);
+      expect(frozenRight.alignLeft).assertFalse();
+      const frozenLeft =
+        OperatingHandHelper.computeActionHandAlignment(OPERATING_HAND_RIGHT, 'sm', 0, 6, 0, false, true, true);
+      expect(frozenLeft.alignLeft).assertTrue();
+      expect(frozenLeft.leftMarginVp).assertEqual(6);
+
+      // 水平边距对称（含安全区）
+      const symmetric =
+        OperatingHandHelper.computeActionHandAlignment(OPERATING_HAND_LEFT, 'sm', 10, 4, 4, false, false, false);
+      expect(symmetric.leftMarginVp).assertEqual(14);
+      expect(symmetric.rightMarginVp).assertEqual(14);
     });
 
     it('multiDimensionWidgetPureChecks', 0, () => {

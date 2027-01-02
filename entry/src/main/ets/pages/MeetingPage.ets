@@ -10,6 +10,7 @@ import { MeetingTabEntity, JoinListEntity, JoinListItem, WeekPlanEntity,
   CurrentDayEntity, TermParamsEntity, CalendarItemEntity, MeetingObjEntity,
   MeetingWeekDetailEntity } from '../model/MeetingApiModel';
 import { AdaptiveLayoutHelper, SplitPaneConfig } from '../common/AdaptiveLayoutHelper';
+import { HoldingHandHelper, FabHandAlignment } from '../common/HoldingHandHelper';
 
 /**
  * 会议页 — 源码逐行翻译（禁止看图猜；每个 UI 结构标注来源 XML）
@@ -106,6 +107,7 @@ struct MeetingPage {
   @StorageProp('avoidAreaLeftVp') avoidAreaLeftVp: number = 0;
   @StorageProp('avoidAreaRightVp') avoidAreaRightVp: number = 0;
   @StorageProp('avoidAreaBottomVp') avoidAreaBottomVp: number = 0;
+  @StorageProp('holdingHandStatus') holdingHandStatus: number = 16;
   private weekDisplayWeek: number = 0;  // 源码 l（当前展示周）
   private weekCurrentWeek: number = 0;  // 源码 o（当前周）
 
@@ -825,10 +827,25 @@ struct MeetingPage {
     .backgroundColor($r('app.color.white'))
   }
 
+  /** 智感握姿：新增会议 FAB 原始 margin 16（right/bottom 均 16），左手单手握持时移至左侧（无课表轴偏移） */
+  private getFabHandConfig(): FabHandAlignment {
+    const useTwoPane: boolean = AdaptiveLayoutHelper.getSplitPaneConfig(
+      this.currentBreakpoint, this.windowWidthVp
+    ).useTwoPane;
+    return HoldingHandHelper.computeFabHandAlignmentForPage(
+      this.holdingHandStatus,
+      this.currentBreakpoint,
+      16,
+      this.avoidAreaLeftVp,
+      0,
+      useTwoPane
+    );
+  }
+
   /** mobile_campus_meeting_fragment_arrangement.xml：MultiStateView + 列表 + 右下 imgAdd */
   @Builder
   arrangementView() {
-    Stack({ alignContent: Alignment.BottomEnd }) {
+    Stack({ alignContent: this.getFabHandConfig().alignLeft ? Alignment.BottomStart : Alignment.BottomEnd }) {
       if (this.myLoading) {
         LoadingView()
       } else if (this.isJoinListEmpty()) {
@@ -859,7 +876,12 @@ struct MeetingPage {
       Image($r('app.media.mobile_campus_meeting_add'))
         .width(51)
         .height(51)
-        .margin(16)
+        .margin({
+          left: this.getFabHandConfig().alignLeft ? this.getFabHandConfig().leftMarginVp : 0,
+          right: this.getFabHandConfig().alignLeft ? 0 : this.getFabHandConfig().rightMarginVp,
+          top: 16,
+          bottom: 16
+        })
         .hoverEffect(HoverEffect.Highlight)
         .onClick(() => {
           this.openCreateMeeting();

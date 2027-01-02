@@ -6,6 +6,7 @@ import { TitleBar } from '../components/TitleBar';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { BreakpointSystem } from '../common/BreakpointSystem';
 import { AdaptiveLayoutHelper } from '../common/AdaptiveLayoutHelper';
+import { OperatingHandHelper, OperatingActionAlignment } from '../common/OperatingHandHelper';
 
 /**
  * 传阅页 — 源码级翻译（W23，原空占位重写）：
@@ -39,9 +40,15 @@ const COPY_SEPARATOR: string = ',';
 struct CirculateReadPage {
   @State users: OaSubDeptUser[] = [];
   @State canSubmit: boolean = false;
+  @State isPressing: boolean = false;
+  @State isSubmitting: boolean = false;
   @StorageProp('currentBreakpoint') currentBreakpoint: string = 'sm';
+  @StorageProp('windowWidthVp') windowWidthVp: number = 360;
   @StorageProp('avoidAreaBottomVp') avoidAreaBottomVp: number = 0;
+  @StorageProp('avoidAreaLeftVp') avoidAreaLeftVp: number = 0;
+  @StorageProp('operatingHandStatus') operatingHandStatus: number = 0;
   private nav: CirculateNavParams = { processId: '', docUnid: '' };
+  private latchAlignLeft: boolean = false;
 
   aboutToAppear(): void {
     // 源码 y(Intent)：processId/docUnid（HAP 管道 AppStorage 'circulate_nav'）
@@ -76,6 +83,8 @@ struct CirculateReadPage {
   }
 
   onPageShow(): void {
+    // R6 试点：仅页面可见期间订阅交互手识别，隐藏/销毁即注销
+    OperatingHandHelper.subscribeOperatingHandChanged();
     // 源码 onActivityResult(121)：添加返回 list → A.addData + size>0 → enabled
     const result: string | undefined = AppStorage.get<string>('oa_copy_result');
     if (result !== undefined && result !== '') {
@@ -90,6 +99,57 @@ struct CirculateReadPage {
         const err = error as BusinessError;
         ApiService.logError('CirculateRead consume result fail: ' + err.message);
       }
+    }
+  }
+
+  onPageHide(): void {
+    OperatingHandHelper.unsubscribeOperatingHandChanged();
+    this.isPressing = false;
+  }
+
+  aboutToDisappear(): void {
+    OperatingHandHelper.unsubscribeOperatingHandChanged();
+    this.isPressing = false;
+    this.isSubmitting = false;
+  }
+
+  private useTwoPane(): boolean {
+    return AdaptiveLayoutHelper.getSplitPaneConfig(this.currentBreakpoint, this.windowWidthVp).useTwoPane;
+  }
+
+  /**
+   * R6 交互手识别：底部“传阅”宽按钮（113×44）原始 right 0 / bottom avoidAreaBottomVp。
+   * 仅 xs/sm 非双栏且左手操作时左边距 = avoidAreaLeftVp，其余保持右侧原位；
+   * 按压/提交中沿用进入交互时的停靠侧，不迁移用户正操作的目标。
+   */
+  private getActionHandConfig(): OperatingActionAlignment {
+    return OperatingHandHelper.computeActionHandAlignment(
+      this.operatingHandStatus,
+      this.currentBreakpoint,
+      0,
+      this.avoidAreaLeftVp,
+      0,
+      this.useTwoPane(),
+      this.isPressing || this.isSubmitting,
+      this.latchAlignLeft
+    );
+  }
+
+  /** 按压/提交开始时锁定当前停靠侧；已处于交互中则保持首次锁定的位置 */
+  private beginActionPress(): void {
+    if (!this.isPressing && !this.isSubmitting) {
+      this.latchAlignLeft = OperatingHandHelper.shouldAlignActionLeft(
+        this.operatingHandStatus, this.currentBreakpoint, this.useTwoPane()
+      );
+    }
+    this.isPressing = true;
+  }
+
+  private handleActionTouch(event: TouchEvent): void {
+    if (event.type === TouchType.Down) {
+      this.beginActionPress();
+    } else if (event.type === TouchType.Up || event.type === TouchType.Cancel) {
+      this.isPressing = false;
     }
   }
 
@@ -147,8 +207,11 @@ struct CirculateReadPage {
     if (userInfos.length > 0) {
       userInfos = userInfos.substring(0, userInfos.length - 1);
     }
+    this.latchAlignLeft = this.getActionHandConfig().alignLeft;
+    this.isSubmitting = true;
     ApiService.circulateOaTodo(this.nav.processId, this.nav.docUnid, userInfos)
       .then((response: ApiResponse<Object>) => {
+        this.isSubmitting = false;
         if (response.code === 1000) {
           return;
         }
@@ -160,6 +223,7 @@ struct CirculateReadPage {
         }
       })
       .catch((error: BusinessError) => {
+        this.isSubmitting = false;
         ApiService.logError('circulate fail: ' + error.message);
         this.toast('传阅失败');
       });
@@ -173,7 +237,7 @@ struct CirculateReadPage {
     Column() {
       TitleBar({ title: '流程处理', showBack: true })
       Divider().color($r('app.color.common_color_5')).strokeWidth(0.5)
-      Stack({ alignContent: Alignment.BottomEnd }) {
+      Stack({ alignContent: this.getActionHandConfig().alignLeft ? Alignment.BottomStart : Alignment.BottomEnd }) {
         Scroll() {
           Column() {
             this.copyArea()
@@ -195,8 +259,15 @@ struct CirculateReadPage {
           .width(113)
           .height(44)
           .textAlign(TextAlign.Center)
-          .margin({ right: 0, bottom: this.avoidAreaBottomVp })
+          .margin({
+            left: this.getActionHandConfig().alignLeft ? this.getActionHandConfig().leftMarginVp : 0,
+            right: this.getActionHandConfig().alignLeft ? 0 : this.getActionHandConfig().rightMarginVp,
+            bottom: this.avoidAreaBottomVp
+          })
           .hoverEffect(HoverEffect.Highlight)
+          .onTouch((event: TouchEvent) => {
+            this.handleActionTouch(event);
+          })
           .onClick(() => {
             if (this.canSubmit) {
               this.submitCirculate();

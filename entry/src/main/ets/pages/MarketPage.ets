@@ -8,6 +8,8 @@ import { ApiResponse } from '../model/ResponseModel';
 import { LoginSession } from '../network/LoginSession';
 import { SocialPost } from '../model/SocialModels';
 import { Constants } from '../data/Constants';
+import { AdaptiveLayoutHelper } from '../common/AdaptiveLayoutHelper';
+import { HoldingHandHelper, FabHandAlignment } from '../common/HoldingHandHelper';
 
 /**
  * 集市列表页 — 源码级翻译（MarketActivity + MarketItemAdapter + MarketPImpl，[W28 final-b]）。
@@ -53,6 +55,10 @@ struct MarketPage {
   private channelReady: boolean = false;
   private firstShow: boolean = true;
   private avatarMap: Map<string, string> = new Map();
+  @StorageProp('currentBreakpoint') currentBreakpoint: string = 'sm';
+  @StorageProp('windowWidthVp') windowWidthVp: number = 360;
+  @StorageProp('avoidAreaLeftVp') avoidAreaLeftVp: number = 0;
+  @StorageProp('holdingHandStatus') holdingHandStatus: number = 16;
 
   aboutToAppear(): void {
     this.resolveChannel();
@@ -66,6 +72,21 @@ struct MarketPage {
     }
     this.tab = 0;
     this.loadList(true);
+  }
+
+  /** 智感握姿：集市发帖 FAB 原始 right 15 / bottom 15，左手单手握持时移至左侧（无课表轴偏移） */
+  private getFabHandConfig(): FabHandAlignment {
+    const useTwoPane: boolean = AdaptiveLayoutHelper.getSplitPaneConfig(
+      this.currentBreakpoint, this.windowWidthVp
+    ).useTwoPane;
+    return HoldingHandHelper.computeFabHandAlignmentForPage(
+      this.holdingHandStatus,
+      this.currentBreakpoint,
+      15,
+      this.avoidAreaLeftVp,
+      0,
+      useTwoPane
+    );
   }
 
   /** 源码 GlobalParamInfo.PhoneStatus.hasSchoolCirclePhone：查询失败按 false（校内 circleOpen 分支） */
@@ -854,7 +875,7 @@ struct MarketPage {
   }
 
   build() {
-    Stack({ alignContent: Alignment.BottomEnd }) {
+    Stack({ alignContent: this.getFabHandConfig().alignLeft ? Alignment.BottomStart : Alignment.BottomEnd }) {
       Column() {
         TitleBar({ title: '集市', showBack: true })
         this.headerMarket()
@@ -867,7 +888,11 @@ struct MarketPage {
       Image($r('app.media.market_post'))
         .width(50)
         .height(50)
-        .margin({ right: 15, bottom: 15 })
+        .margin({
+          left: this.getFabHandConfig().alignLeft ? this.getFabHandConfig().leftMarginVp : 0,
+          right: this.getFabHandConfig().alignLeft ? 0 : this.getFabHandConfig().rightMarginVp,
+          bottom: 15
+        })
         .onClick(() => {
           router.pushUrl({ url: 'pages/MarketPostPage' });
         })

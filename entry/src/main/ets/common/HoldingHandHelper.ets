@@ -106,6 +106,38 @@ export class HoldingHandHelper {
   }
 
   /**
+   * 纯函数：通用页面悬浮 FAB 的左右边距与对齐计算（保留各页原始右边距语义，不含课表 50vp 节次轴偏移）
+   * - LEFT 且 xs/sm 非双栏：停靠左侧，左边距 = 原始右边距 + avoidLeft + leftAxisOffsetVp（新页面传 0）
+   * - 其它状态/断点/分栏：右侧原位，右边距 = 原始右边距 + avoidRight（与各页原布局公式一致）
+   * - 垂直 bottom 与 FAB 尺寸不在此函数内计算，由页面保持不变
+   */
+  public static computeFabHandAlignmentForPage(
+    holdingStatus: number,
+    breakpoint: string,
+    originalRightMarginVp: number,
+    avoidLeftVp: number = 0,
+    avoidRightVp: number = 0,
+    isSplitTwoPane: boolean = false,
+    leftAxisOffsetVp: number = 0
+  ): FabHandAlignment {
+    const safeBaseRight: number =
+      Number.isFinite(originalRightMarginVp) && originalRightMarginVp > 0 ? originalRightMarginVp : 0;
+    const safeAvoidLeft: number = Number.isFinite(avoidLeftVp) && avoidLeftVp > 0 ? avoidLeftVp : 0;
+    const safeAvoidRight: number = Number.isFinite(avoidRightVp) && avoidRightVp > 0 ? avoidRightVp : 0;
+    const safeAxisOffset: number =
+      Number.isFinite(leftAxisOffsetVp) && leftAxisOffsetVp > 0 ? leftAxisOffsetVp : 0;
+    const alignLeft: boolean = HoldingHandHelper.shouldAlignFabLeft(holdingStatus, breakpoint, isSplitTwoPane);
+    const leftMarginVp: number = safeBaseRight + safeAvoidLeft + safeAxisOffset;
+    const rightMarginVp: number = safeBaseRight + safeAvoidRight;
+    return {
+      alignLeft: alignLeft,
+      leftMarginVp: leftMarginVp,
+      rightMarginVp: rightMarginVp,
+      statusLabel: HoldingHandHelper.getHoldingHandLabel(holdingStatus)
+    };
+  }
+
+  /**
    * 订阅系统智感握姿变化事件并同步至 AppStorage('holdingHandStatus')
    */
   public static subscribeHoldingHandChanged(): boolean {

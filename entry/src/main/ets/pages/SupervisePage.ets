@@ -5,6 +5,8 @@ import { ApiResponse } from '../model/ResponseModel';
 import { SuperviseCourseItem, SuperviseDayGroup } from '../model/SuperviseModel';
 import { EmptyView } from '../components/EmptyView';
 import { BreakpointSystem } from '../common/BreakpointSystem';
+import { AdaptiveLayoutHelper } from '../common/AdaptiveLayoutHelper';
+import { HoldingHandHelper, FabHandAlignment } from '../common/HoldingHandHelper';
 
 /**
  * 督导听课主页 — 源码级翻译 [W21 supervise]（SuperviseMainActivity.java 逐行 → ArkTS）：
@@ -81,9 +83,11 @@ struct SupervisePage {
   /** 源码 tvSelect/layoutTips：搜索或筛选回传后显示，空= gone */
   @State filterLabel: string = '';
   @StorageProp('currentBreakpoint') currentBreakpoint: string = 'sm';
+  @StorageProp('windowWidthVp') windowWidthVp: number = 360;
   @StorageProp('avoidAreaBottomVp') avoidAreaBottomVp: number = 0;
   @StorageProp('avoidAreaLeftVp') avoidAreaLeftVp: number = 0;
   @StorageProp('avoidAreaRightVp') avoidAreaRightVp: number = 0;
+  @StorageProp('holdingHandStatus') holdingHandStatus: number = 16;
   private static readonly SEARCH_RESULT_KEY: string = 'supervise_search_result';
   private static readonly FILTER_RESULT_KEY: string = 'supervise_filter_result';
 
@@ -101,6 +105,21 @@ struct SupervisePage {
       AppStorage.setOrCreate<string>(SupervisePage.FILTER_RESULT_KEY, '');
       this.applyFilterResult(filterResult);
     }
+  }
+
+  /** 智感握姿：我的督导 FAB 原始 right 12+avoidRight / bottom 12+avoidBottom，左手单手握持时移至左侧（无课表轴偏移） */
+  private getFabHandConfig(): FabHandAlignment {
+    const useTwoPane: boolean = AdaptiveLayoutHelper.getSplitPaneConfig(
+      this.currentBreakpoint, this.windowWidthVp
+    ).useTwoPane;
+    return HoldingHandHelper.computeFabHandAlignmentForPage(
+      this.holdingHandStatus,
+      this.currentBreakpoint,
+      12,
+      this.avoidAreaLeftVp,
+      this.avoidAreaRightVp,
+      useTwoPane
+    );
   }
 
   /** 源码 onActivityResult i==120：result XM/GH → 提示行 + type=0 重拉 */
@@ -301,7 +320,7 @@ struct SupervisePage {
       .backgroundColor($r('app.color.main_bg'))
 
       // FrameLayout paddingTop 12：列表（f1() 初始空态；仅搜索/筛选回传后拉取）+ 右下角 imgMy
-      Stack({ alignContent: Alignment.BottomEnd }) {
+      Stack({ alignContent: this.getFabHandConfig().alignLeft ? Alignment.BottomStart : Alignment.BottomEnd }) {
         if (this.listRows.length === 0) {
           Column() {
             EmptyView()
@@ -366,7 +385,11 @@ struct SupervisePage {
         Image($r('app.media.mobile_campus_supervise_supervisor'))
           .width(52)
           .height(52)
-          .margin({ right: 12 + this.avoidAreaRightVp, bottom: 12 + this.avoidAreaBottomVp })
+          .margin({
+            left: this.getFabHandConfig().alignLeft ? this.getFabHandConfig().leftMarginVp : 0,
+            right: this.getFabHandConfig().alignLeft ? 0 : this.getFabHandConfig().rightMarginVp,
+            bottom: 12 + this.avoidAreaBottomVp
+          })
           .onClick(() => {
             // 源码 b.onClick：g2(a.M0) → /supervise/mine
             router.pushUrl({ url: 'pages/SuperviseMinePage' });
