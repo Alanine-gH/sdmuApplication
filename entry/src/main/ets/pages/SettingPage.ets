@@ -27,7 +27,7 @@ import { GithubReleaseInfo, UpdateChecker } from '../common/UpdateChecker';
 struct SettingPage {
   @State cacheSize: string = '0.00M';
   /** 源码 version_name：显示当前版本号，主色红 */
-  @State versionName: string = 'V3.3.0';
+  @State versionName: string = 'V3.4.0';
 
   aboutToAppear(): void {
     try {
@@ -35,7 +35,7 @@ struct SettingPage {
         bundleManager.getBundleInfoForSelfSync(bundleManager.BundleFlag.GET_BUNDLE_INFO_DEFAULT);
       this.versionName = 'V' + info.versionName;
     } catch {
-      this.versionName = 'V3.3.0';
+      this.versionName = 'V3.4.0';
     }
     this.calcCacheSize();
     const ctx = this.getUIContext().getHostContext() as common.UIAbilityContext;
@@ -360,7 +360,7 @@ struct SettingPage {
     this.calcCacheSize();
   }
 
-  /** [2027-01-02] 检测更新接 GitHub Releases（UpdateChecker，Hokit/sdmuApplication）：
+  /** [2027-01-02] 检测更新接 GitHub Releases（UpdateChecker，Alanine-gH/sdmuApplication）：
    *  有新版本 → UpdateGuidePage（版本对比+更新说明+侧载教程）；已最新 → 源码同款 toast；
    *  仓库未建/无 Release/网络异常 → 如实提示（不编造版本号） */
   private checkUpdate(): void {
