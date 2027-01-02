@@ -14,7 +14,9 @@ import { ClassAndId, StudentEntity } from '../model/ScoreModel';
  *   PARAMS = ScoreMainActivity.a 拼接串（"xn_xq,xn_xq"，上学期+本学期）。
  * 【布局】mobile_campus_score_activity_student_list：toolbar_normal（T1"学生成绩单"）
  *   + student_list_search TextView 高 32vp 圆角灰底（hint"输入学生姓名信息搜索..."+search_b 图标）
- *     点击 → StudentSearchActivity{PARAMS}（HAP 未翻译，保留入口样式）
+ *     点击 → StudentSearchActivity{PARAMS}：源码 StudentListActivity.b.onClick 43-54
+ *     （bundle.putString("PARAMS", q) → g2(R0=mobile_campus_score_student_search)），
+ *     HAP 已落地 pages/StudentSearchPage（本页只传同一 PARAMS）。
  *   + divider_horizontal_grey_normal + TabLayout（scrollable，tabPadding 5vp，indicator 高 0，
  *     item=mobile_campus_score_item_tab_view CheckedTextView 14fp 圆角 pill）
  *   + ViewPager（每班 StudentListFragment）。
@@ -135,7 +137,13 @@ struct StudentListPage {
       .backgroundColor('#F2F2F2')
       .margin({ left: 12, right: 12, top: 8, bottom: 8 })
       .onClick((): void => {
-        this.getUIContext().getPromptAction().showToast({ message: '搜索页未在本批范围', duration: 1500 });
+        // 源码 StudentListActivity.b.onClick 43-54：bundle{PARAMS=q} → StudentSearchActivity(R0)
+        router.pushUrl({
+          url: 'pages/StudentSearchPage',
+          params: { 'PARAMS': this.paramsValue } as Record<string, Object>
+        }).catch((error: BusinessError) => {
+          ApiService.logError('open StudentSearchPage fail: ' + error.message);
+        });
       })
       Divider().color($r('app.color.common_color_5')).strokeWidth(0.5).width('100%')
       if (this.classes.length > 0) {
