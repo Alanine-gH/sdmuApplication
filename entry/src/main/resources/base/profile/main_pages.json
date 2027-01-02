@@ -216,6 +216,7 @@
     "pages/ReimburseReceiptListV2Page",
     "pages/ReimburseProjectDetailV2Page",
     "pages/FingerBindDeviceForCdjsPage",
-    "pages/SchoolLocationPage"
+    "pages/SchoolLocationPage",
+    "pages/UserSelectorPage"
   ]
 }

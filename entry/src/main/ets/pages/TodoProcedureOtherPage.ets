@@ -6,6 +6,7 @@ import { HttpClient } from '../network/HttpClient';
 import { LoginSession } from '../network/LoginSession';
 import { OaSubDeptUser, OaReturnToAnyNode, OaTodoOpenProcess, OaCurrentNodeConfig,
   OaNextNodeConfig, OaNextNodeUser, OaProcessButton, OaRunProcessResult } from '../model/OaTodoModel';
+import { UserSelectorApi } from '../network/UserSelectorApi';
 import { TitleBar } from '../components/TitleBar';
 import { LoadingView } from '../components/LoadingView';
 import { EmptyView } from '../components/EmptyView';
@@ -45,7 +46,8 @@ import { AdaptiveLayoutHelper } from '../common/AdaptiveLayoutHelper';
  *   底部 ProcessBtnLayout：buttonId=="BU1001" → 主按钮（226dip primary/灰禁用双态，确认弹窗
  *     "确定办理这条流程吗？"→提交）；无 buttonMapList 且 actionId=="EndUserTask" → 自动
  *     "办理完成"；次按钮（BU1002 保存图标/BU1004·BU1008 回退图标/BU1006 退回图标）→ actionId 分流：
- *     GoToOthers/ReturnToAnyNode → 弹层；passRead → HAP 无 base.i 选择器页保留语义无跳转；
+ *     GoToOthers/ReturnToAnyNode → 弹层；passRead → 通用人员选择器 UserSelectorPage
+ *     （源码 base.i.e.a.n 等价），返回后 runRule R_S017_B075 提交（源码 124 分支）；
  *     GoToNextParallelUser → 直接提交（签章校验）；GoToFirstNode/GoToPrevNode → 确认弹窗→提交；
  *     其他 → toast "暂不支持该操作"
  *   提交 runProcess（POST e.d {docXml:JSON(map+WF_CopyUserList[+WF_ReassignmentFlag|isBackFlag]),
@@ -653,6 +655,12 @@ struct TodoProcedureOtherPage {
       AppStorage.setOrCreate<string>('oa_copy_result', '');
       this.consumeCopyResult(copyResult);
     }
+    // 源码 onActivityResult(124)：通用人员选择器返回 → R_S017_B075 阅办提交
+    const passReadResult: string | undefined = AppStorage.get<string>('user_selector_result');
+    if (passReadResult !== undefined && passReadResult !== '') {
+      AppStorage.setOrCreate<string>('user_selector_result', '');
+      this.submitPassRead(passReadResult);
+    }
     // 源码 onActivityResult(120)：快捷回复返回 fastReply → 输入框
     const fastReply: string | undefined = AppStorage.get<string>('fast_reply_result');
     if (fastReply !== undefined && fastReply !== '') {
@@ -1175,8 +1183,16 @@ struct TodoProcedureOtherPage {
       return;
     }
     if (actionId === 'passRead') {
-      // 源码 base.i.e.a.n（人员选择器）HAP 无对应页：入口语义保留，无跳转
-      this.toast('暂不支持该操作');
+      // 源码 TodoProcedureActivity.java:433-435：
+      //   base.i.e.a.n(activity, "todoitem", null, false, 124) → 通用人员选择器（多选/normalSelect）
+      router.pushUrl({
+        url: 'pages/UserSelectorPage',
+        params: {
+          'selectorMode': 'multipleMode',
+          'selectorActionType': 'normalSelect',
+          'contextYyid': 'todoitem'
+        }
+      });
       return;
     }
     if (actionId === 'GoToNextParallelUser') {
@@ -1204,6 +1220,52 @@ struct TodoProcedureOtherPage {
   private submitDirect(): void {
     const params: Record<string, Object> = { 'processid': this.processid, 'docUnid': this.unid };
     this.submitRunProcess(params);
+  }
+
+  /** 源码 onActivityResult(124)（TodoProcedureActivity.java:1328-1346）：选择器名单 →
+   *  {rule:R_S017_B075, processid, docUnid, isPassRead:"true", userList:USERID 逗号拼接} → D3 → runRule。
+   *  回调 r：成功仅 toast RunRule.msg（非空时），不 finish（源码同）；失败 toast 服务器 message。 */
+  private submitPassRead(json: string): void {
+    const ids: string[] = [];
+    try {
+      const parsed: Object = JSON.parse(json) as Object;
+      for (const one of ApiService.extractArray(parsed)) {
+        const uid: string = ApiService.pick(ApiService.asRecord(one), ['USERID']);
+        if (uid !== '') {
+          ids.push(uid);
+        }
+      }
+    } catch (error) {
+      const err = error as BusinessError;
+      ApiService.logError('passRead result parse fail: ' + err.message);
+      return;
+    }
+    if (ids.length === 0) {
+      return;
+    }
+    const params: Record<string, Object> = {
+      'rule': 'R_S017_B075',
+      'processid': this.processid,
+      'docUnid': this.unid,
+      'isPassRead': 'true',
+      'userList': ids.join(',')
+    };
+    UserSelectorApi.runRule(params)
+      .then((response: ApiResponse<string>) => {
+        if (response.code === 1000) {
+          return;
+        }
+        if (response.code === 0) {
+          if (response.data !== '') {
+            this.toast(response.data);
+          }
+          return;
+        }
+        this.toast(response.message);
+      })
+      .catch((error: BusinessError) => {
+        ApiService.logError('runRule passRead fail: ' + error.message);
+      });
   }
 
   /** 弹层打开（TodoProcedureOtherActivity y() 入参等价） */
