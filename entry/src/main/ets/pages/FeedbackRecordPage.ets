@@ -1,3 +1,4 @@
+import { router } from '@kit.ArkUI';
 import { TitleBar } from '../components/TitleBar';
 import { ApiService, FeedbackRecordEntry } from '../network/ApiService';
 import { EmptyView } from '../components/EmptyView';
@@ -11,7 +12,7 @@ import { EmptyView } from '../components/EmptyView';
  *     → n.j(userId, xxdm) → GET records/ciphertext（data 双重加密，响应明文数组）
  *   a.g()：setData；空列表 → MultiStateView 空态；否则列表
  *   a.f()：toast(msg)；a.b()：刷新结束
- *   item 点击 c → FeedbackDetailActivity（详情页本次任务范围外，见报告说明）
+ *   item 点击 c → FeedbackDetailActivity（bundle "data"=FeedbackRecord）→ HAP FeedbackDetailPage
  *   item（mobile_campus_feedback_item_record.xml）：横向白底 padding 14(px28/2)
  *     左列：content 17fp common_color_1 单行 ellipsize；下行 marginTop 11(px22/2)：
  *       "申请时间" + time（e.f13232a "yyyy-MM-dd HH:mm"，13fp(px26/2) common_color_3）
@@ -59,6 +60,24 @@ struct FeedbackRecordPage {
     };
     return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
       ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  /**
+   * 源码 c.onItemClick（FeedbackRecordActivity L79-L86）：bundle.putParcelable("data", item) →
+   * g2(context, E0="/feedback/detail") → FeedbackDetailActivity。
+   * HAP 以 FeedbackRecord 同名字段平铺传递（详情页再拉 getFeedbackDetail/ciphertext 取 replyList）。
+   */
+  private openDetail(item: FeedbackRecordEntry): void {
+    const data: Record<string, Object> = {
+      'id': item.id,
+      'content': item.content,
+      'time': item.time,
+      'status': item.status,
+      'typeName': item.typeName,
+      'imgs': item.imgs.join(',')
+    };
+    const params: Record<string, Object> = { 'data': data };
+    router.pushUrl({ url: 'pages/FeedbackDetailPage', params: params });
   }
 
   build() {
@@ -115,6 +134,10 @@ struct FeedbackRecordPage {
                 .backgroundColor($r('app.color.white'))
                 .alignItems(VerticalAlign.Center)
               }
+              .onClick(() => {
+                // 源码 c.onItemClick L80-L85
+                this.openDetail(item);
+              })
             }, (item: FeedbackRecordEntry) => String(item.id))
           }
           .width('100%')
