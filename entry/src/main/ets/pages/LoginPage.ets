@@ -91,7 +91,15 @@ struct LoginPage {
         await PreferencesUtil.putString(Constants.KEY_USER_TYPE, LoginSession.userType === '' ? '1' : LoginSession.userType);
         await PreferencesUtil.putString(Constants.KEY_TOKEN, response.data.token);
         this.getUIContext().getPromptAction().showToast({ message: '登录成功' });
-        router.replaceUrl({ url: 'pages/Index' });
+        // 源码 MobileCampusLoginNewActivity.g() L319-324：is_cas_bind_device 为真 → 先做 CDJS 指纹绑定
+        if (LoginSession.isCasBindDevice) {
+          router.replaceUrl({
+            url: 'pages/FingerBindDeviceForCdjsPage',
+            params: { 'jsonStr': LoginSession.rawUserJson } as Record<string, string>
+          });
+        } else {
+          router.replaceUrl({ url: 'pages/Index' });
+        }
       } else {
         this.getUIContext().getPromptAction().showToast({ message: '登录失败: ' + response.message });
       }

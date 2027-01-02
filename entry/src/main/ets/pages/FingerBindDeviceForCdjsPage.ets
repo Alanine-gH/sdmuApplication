@@ -113,10 +113,11 @@ struct FingerBindDeviceForCdjsPage {
     }
     const rec: Record<string, Object> = params as Record<string, Object>;
     const raw: Object = rec['jsonStr'];
-    if (typeof raw !== 'string') {
-      return null;
+    if (typeof raw === 'string') {
+      return FingerCdjsBindModel.parseEntityJson(raw as string);
     }
-    return FingerCdjsBindModel.parseEntityJson(raw as string);
+    // 兼容入口直接传已解析对象（APK extra 为 JSON 字符串；两者语义等价）
+    return FingerCdjsBindModel.parseEntityData(raw);
   }
 
   /** 源码 M2() L168-179：u 非空才赋值（tvPhone=cas_bind_phone，tvAndroidId=K2()） */
@@ -324,7 +325,7 @@ struct FingerBindDeviceForCdjsPage {
 
   /** 绑定成功落库：UserEntity JSON → LoginSession（密钥/用户字段）+ Preferences 登录态键 */
   private async persistLogin(rawJson: string): Promise<void> {
-    await LoginSession.clearSession();
+    // 源码 d.a.f(userEntity)：以新实体整体替换登录信息（parseUserEntity 覆盖全部用户字段）
     const user: UserInfo = LoginSession.parseUserEntity(rawJson);
     await LoginSession.persistSession();
     await PreferencesUtil.putBoolean(Constants.KEY_IS_LOGIN, true);

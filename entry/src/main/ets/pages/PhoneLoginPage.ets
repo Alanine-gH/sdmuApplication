@@ -214,7 +214,15 @@ struct PhoneLoginPage {
           LoginSession.userType === '' ? '1' : LoginSession.userType);
         await PreferencesUtil.putString(Constants.KEY_TOKEN, response.data.token);
         this.toast('登录成功');
-        router.replaceUrl({ url: 'pages/Index' });
+        // 源码 MobileCampusLoginNewActivity.g() L319-324：is_cas_bind_device 为真 → 先做 CDJS 指纹绑定
+        if (LoginSession.isCasBindDevice) {
+          router.replaceUrl({
+            url: 'pages/FingerBindDeviceForCdjsPage',
+            params: { 'jsonStr': LoginSession.rawUserJson } as Record<string, string>
+          });
+        } else {
+          router.replaceUrl({ url: 'pages/Index' });
+        }
       } else {
         this.toast('登录失败: ' + response.message);
         // 验证码错误/过期：清空重输

@@ -45,6 +45,10 @@ export class LoginSession {
   static sessionGrade: string = '';
   static sessionPhone: string = '';
   static step: string = '';
+  /** 登录响应 UserEntity 原始 JSON（仅内存：CDJS 指纹绑定入口参数，不落盘避免敏感信息持久化） */
+  static rawUserJson: string = '';
+  /** UserEntity.is_cas_bind_device：登录成功后需先完成 CDJS 指纹绑定（MobileCampusLoginNewActivity.g L319-324） */
+  static isCasBindDevice: boolean = false;
 
   static log(msg: string): void {
     hilog.info(TAG, DOMAIN, 'login %{public}s', msg);
@@ -362,6 +366,16 @@ export class LoginSession {
     LoginSession.sessionClass = pick('className');
     LoginSession.sessionGrade = pick('grade');
     LoginSession.sessionPhone = pick('mobileNo');
+    // CDJS 绑定入口：保留原始 UserEntity（含 cas_bind_phone/cas_bind_url/ydxy_cas_appid/ydxy_cas_secret）
+    LoginSession.rawUserJson = json;
+    const casRaw: Object = rec['is_cas_bind_device'];
+    if (typeof casRaw === 'boolean') {
+      LoginSession.isCasBindDevice = casRaw as boolean;
+    } else if (typeof casRaw === 'string') {
+      LoginSession.isCasBindDevice = (casRaw as string) === 'true';
+    } else {
+      LoginSession.isCasBindDevice = false;
+    }
     LoginSession.log('parsed sessionKey len=' + LoginSession.sessionKey.length +
       ' userId=' + LoginSession.userId + ' userType=' + LoginSession.userType +
       ' schoolId=' + LoginSession.schoolId);
@@ -452,7 +466,6 @@ export class LoginSession {
     }
   }
 }
-
 
 
 
