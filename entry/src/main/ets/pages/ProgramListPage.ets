@@ -1,4 +1,4 @@
-﻿import { TitleBar } from '../components/TitleBar';
+import { TitleBar } from '../components/TitleBar';
 import { router } from '@kit.ArkUI';
 import { ApiService } from '../network/ApiService';
 import { ApiResponse } from '../model/ResponseModel';
@@ -84,7 +84,14 @@ struct ProgramListPage {
 
   build() {
     Column() {
-      TitleBar({ title: '科研项目', showBack: true })
+      TitleBar({
+        title: '科研项目',
+        showBack: true,
+        rightText: '我的成果',
+        onRightClick: () => {
+          router.pushUrl({ url: 'pages/AchievementDetailPage' });
+        }
+      })
 
       if (this.isLoading) {
         LoadingView()
