@@ -214,8 +214,52 @@ export struct ZhyContent {
       });
   }
 
-  /** 快速应用点击（ZHYFragment L94-L99）：a.f(AppBean{LX:"2",YYID:id,YYMC:name}) → springboard */
+  /**
+   * a.f L191：点击应用先查原生 YYID 映射（app.util.b.e），命中则原生页、否则 LightActivity。
+   * HAP 同口径 = Index.YYID_ROUTES（页面间不互相依赖，AppSearchPage 亦同法复制）。小写入参。
+   */
+  private nativeRoute(yyid: string): string | undefined {
+    if (yyid === '') {
+      return undefined;
+    }
+    const routes: Map<string, string> = new Map([
+      ['timetable', 'pages/SchedulePage'],
+      ['score', 'pages/ScoreHistoryPage'],
+      ['cjcxjsb', 'pages/ScorePage'],
+      ['mylibrary', 'pages/ReadingPage'],
+      ['libraryreport', 'pages/BookBorrowReportPage'],
+      ['campusview', 'pages/SchoolSceneryPage'],
+      ['schoolintro', 'pages/SchoolSituationPage'],
+      ['address_book', 'pages/ContactPage'],
+      ['studyreport', 'pages/StudyReportPage'],
+      ['schedule', 'pages/ScheduleMainActivity'],
+      ['news', 'pages/NewsPage'],
+      ['contact', 'pages/ContactPage'],
+      ['meeting', 'pages/MeetingPage'],
+      ['exam', 'pages/ExamPage'],
+      ['attendance', 'pages/AttendancePage'],
+      ['supervise', 'pages/SupervisePage'],
+      ['workapply', 'pages/WorkApplyPage'],
+      ['receipt', 'pages/ReceiptListPage'],
+      ['market', 'pages/MarketPage'],
+      ['inspection', 'pages/InspectionRecordPage'],
+      ['dormitorycheck', 'pages/InspectionRecordPage'],
+      ['newprojectreimbursement', 'pages/ReimburseProgramListV2Page'],
+      ['ydxyuniontodo', 'pages/UnifyTodoPage']
+    ]);
+    return routes.get(yyid.toLowerCase());
+  }
+
+  /** 快速应用点击（ZHYFragment L94-L99）：a.f(AppBean{LX:"2",YYID:id,YYMC:name}) → 原生优先/springboard */
   private openQuickApp(app: ZhyQuickApp): void {
+    const native: string | undefined = this.nativeRoute(app.id);
+    if (native !== undefined) {
+      router.pushUrl({ url: native })
+        .catch((error: BusinessError) => {
+          ApiService.logError('ZhyContent openQuickApp native fail: ' + error.message);
+        });
+      return;
+    }
     const params: Record<string, string> = { 'title': app.name, 'yyid': app.id, 'lx': '2' };
     router.pushUrl({ url: 'pages/LightAppPage', params: params })
       .catch((error: BusinessError) => {

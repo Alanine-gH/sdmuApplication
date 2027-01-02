@@ -1,4 +1,4 @@
-﻿import { display, router } from '@kit.ArkUI';
+import { display, router } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { BreakpointSystem } from '../common/BreakpointSystem';
 import { AdaptiveLayoutHelper } from '../common/AdaptiveLayoutHelper';
@@ -147,8 +147,52 @@ struct CenterDetailPage {
     return ZhyApi.iconUrl(icon);
   }
 
-  /** type1：a.f(AppBean{LX:"2",YYID:id,YYMC:name}) → springboard 免登 */
+  /**
+   * a.f L191：先查原生 YYID 映射（app.util.b.e），命中原生页、否则 LightActivity（springboard）。
+   * 同 Index.YYID_ROUTES 口径（页面间不互相依赖，小写入参）。
+   */
+  private nativeRoute(yyid: string): string | undefined {
+    if (yyid === '') {
+      return undefined;
+    }
+    const routes: Map<string, string> = new Map([
+      ['timetable', 'pages/SchedulePage'],
+      ['score', 'pages/ScoreHistoryPage'],
+      ['cjcxjsb', 'pages/ScorePage'],
+      ['mylibrary', 'pages/ReadingPage'],
+      ['libraryreport', 'pages/BookBorrowReportPage'],
+      ['campusview', 'pages/SchoolSceneryPage'],
+      ['schoolintro', 'pages/SchoolSituationPage'],
+      ['address_book', 'pages/ContactPage'],
+      ['studyreport', 'pages/StudyReportPage'],
+      ['schedule', 'pages/ScheduleMainActivity'],
+      ['news', 'pages/NewsPage'],
+      ['contact', 'pages/ContactPage'],
+      ['meeting', 'pages/MeetingPage'],
+      ['exam', 'pages/ExamPage'],
+      ['attendance', 'pages/AttendancePage'],
+      ['supervise', 'pages/SupervisePage'],
+      ['workapply', 'pages/WorkApplyPage'],
+      ['receipt', 'pages/ReceiptListPage'],
+      ['market', 'pages/MarketPage'],
+      ['inspection', 'pages/InspectionRecordPage'],
+      ['dormitorycheck', 'pages/InspectionRecordPage'],
+      ['newprojectreimbursement', 'pages/ReimburseProgramListV2Page'],
+      ['ydxyuniontodo', 'pages/UnifyTodoPage']
+    ]);
+    return routes.get(yyid.toLowerCase());
+  }
+
+  /** type1：a.f(AppBean{LX:"2",YYID:id,YYMC:name}) → 原生优先，否则 springboard 免登 */
   private openHallApp(app: ZhyAllApp): void {
+    const native: string | undefined = this.nativeRoute(app.id);
+    if (native !== undefined) {
+      router.pushUrl({ url: native })
+        .catch((error: BusinessError) => {
+          ApiService.logError('CenterDetailPage openHallApp native fail: ' + error.message);
+        });
+      return;
+    }
     const params: Record<string, string> = { 'title': app.name, 'url': app.url, 'yyid': app.id, 'lx': '2' };
     this.pushLightApp(params);
   }
